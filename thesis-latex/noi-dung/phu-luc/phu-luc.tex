@@ -181,7 +181,7 @@ Phụ lục này trình bày bộ sưu tập hình ảnh thực nghiệm chuyên
 
 Giao diện chính của hệ thống (Hình \ref{fig:web_main_interface}) áp dụng bố cục phân tách trực quan (\textit{Spatial Split-screen Layout}):
 \begin{itemize}
-    \item \textbf{Khung bản đồ không gian tương tác (Spatial Map Studio):} Tích hợp nền bản đồ GIS với 158 điểm di tích, cơ sở dịch vụ và quán ăn trọng điểm tại Huế (trích chọn từ 612 thực thể Huế đã chuẩn hóa trong Đồ thị Tri thức; riêng thanh tiến độ Hộ chiếu Khám phá trên giao diện đặt khung mục tiêu mở rộng 200 điểm). Hệ thống tự động phân cụm mật độ điểm (\textit{Marker Clustering}), gắn mã màu trực quan theo danh mục (Di tích - đỏ cam, Ẩm thực - nâu cam, Cà phê - tím, Khách sạn - xanh navy), tích hợp thanh tìm kiếm thông minh và các bộ lọc phân loại nhanh.
+    \item \textbf{Khung bản đồ không gian tương tác (Spatial Map Studio):} Tích hợp nền bản đồ GIS với 200 điểm di tích, cơ sở dịch vụ và quán ăn trọng điểm tại Huế (trích chọn từ 612 thực thể Huế đã chuẩn hóa trong Đồ thị Tri thức, đồng bộ với khung mục tiêu 200 điểm trên thanh tiến độ Hộ chiếu Khám phá). Hệ thống tự động phân cụm mật độ điểm (\textit{Marker Clustering}), gắn mã màu trực quan theo danh mục (Di tích - đỏ cam, Ẩm thực - nâu cam, Cà phê - tím, Khách sạn - xanh navy), tích hợp thanh tìm kiếm thông minh và các bộ lọc phân loại nhanh.
     \item \textbf{Bảng điều khiển Trợ lý AI (Smart Tourism Chatbot):} Nơi du khách tương tác bằng ngôn ngữ tự nhiên để tra cứu lịch sử, tìm quán ăn lân cận, hoặc yêu cầu sinh lịch trình du lịch thông minh.
     \item \textbf{Thanh tiện ích bên (Sidebar):} Cung cấp widget thời tiết động thời gian thực tại thành phố Huế, lối tắt truy cập Sổ tay du lịch, Lịch trình đã lưu, Bảng dự toán chi phí và menu Cài đặt cá nhân hóa.
 \end{itemize}
@@ -198,7 +198,7 @@ Giao diện chính của hệ thống (Hình \ref{fig:web_main_interface}) áp d
 
 Khi du khách đặt câu hỏi truy vấn không gian phức tạp (ví dụ: \textit{«Ăn bún bò ở đâu ngon và gần Đại Nội Huế nhất?»}), hệ thống kích hoạt luồng tác tử truy xuất đồ thị tri thức và hiển thị minh bạch toàn bộ chuỗi lập luận (Hình \ref{fig:web_chat_spatial_rag}):
 \begin{itemize}
-    \item \textbf{Chuỗi lập luận có thể giải thích (Explainable Graph Trace - XAI):} Trình bày trực quan tiến trình xử lý gồm 4 bước: (1) Phân loại ý định ẩm thực; (2) Lọc bán kính không gian ($d \le 1{,}5\text{ km}$); (3) Khai thác liên kết quan hệ trong Đồ thị Tri thức NetworkX; và (4) Đánh giá điểm tin cậy ngữ cảnh với thước đo đồ họa trực quan (đạt $94\%$, vượt ngưỡng kiểm soát nội bộ $0{,}40$ để sinh câu trả lời từ tri thức đồ thị).
+    \item \textbf{Chuỗi lập luận kiểm toán (\texttt{graph\_trace}):} Ở phiên bản kiểm thử XAI (Hình \ref{fig:web_chat_spatial_rag}), giao diện hiển thị trực quan tiến trình xử lý 4 bước (Phân loại ý định, Lọc bán kính $d \le 1{,}5\text{ km}$, Khai thác liên kết Đồ thị Tri thức và Chấm điểm tin cậy). Ở phiên bản vận hành tối giản hiện tại, vết suy luận này được lưu ngầm qua API/Firestore để phục vụ hậu kiểm, nhường không gian chat cho phản hồi SSE Streaming và thẻ địa điểm POI.
     \item \textbf{Thẻ địa điểm gợi ý tương tác (POI Action Cards):} Cung cấp các nút tương tác gắn biểu tượng chuyên biệt (Bún bò Mụ Rơi, Đại Nội Huế, Chợ Đông Ba) cho phép ghim trực tiếp tọa độ lên bản đồ GIS chỉ với một thao tác nhấp chuột.
 \end{itemize}
 
