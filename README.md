@@ -1,18 +1,33 @@
-# 🇻🇳 Spatial GraphRAG Tourism System
+<div align="center">
+  <img src="thesis-latex/img/logo-huet-300x300.png" alt="Logo Khoa Kỹ thuật và Công nghệ - Đại học Huế (HUET)" width="92" />
+  <h1>🇻🇳 Spatial GraphRAG Tourism System</h1>
+  <p>
+    <b>Hệ thống Hỏi đáp và Gợi ý Lịch trình Du lịch Thông minh dựa trên Đồ thị Tri thức Không gian và Mô hình Ngôn ngữ Lớn</b><br>
+    <i>Smart Tourism Q&amp;A and Itinerary Recommendation System based on Spatial Knowledge Graphs and Large Language Models</i>
+  </p>
 
-> **Hệ thống Hỏi đáp và Gợi ý Lịch trình Du lịch Thông minh dựa trên Đồ thị Tri thức Không gian và Mô hình Ngôn ngữ Lớn**  
-> *(Smart Tourism Q&A and Itinerary Recommendation System based on Spatial Knowledge Graphs and Large Language Models)*
+  <p>
+    <img src="https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python Version" />
+    <img src="https://img.shields.io/badge/Framework-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+    <img src="https://img.shields.io/badge/VLM-Qwen2.5--VL--7B-orange?style=for-the-badge" alt="Qwen2.5-VL-7B" />
+    <img src="https://img.shields.io/badge/Vision-CLIP%20ViT--B%2F32-teal?style=for-the-badge" alt="CLIP ViT-B/32" />
+    <img src="https://img.shields.io/badge/VectorDB-ChromaDB-purple?style=for-the-badge" alt="ChromaDB" />
+    <img src="https://img.shields.io/badge/Orchestrator-LangGraph-darkgreen?style=for-the-badge" alt="LangGraph" />
+    <img src="https://img.shields.io/badge/Frontend-Vite%208%20%7C%20Leaflet-blueviolet?style=for-the-badge&logo=vite&logoColor=white" alt="Vite Leaflet" />
+    <img src="https://img.shields.io/badge/Tests-93%20cases-brightgreen?style=for-the-badge" alt="Tests 93 cases" />
+    <img src="https://img.shields.io/badge/Thesis-116%20pages%20(HUET)-darkred?style=for-the-badge&logo=latex&logoColor=white" alt="Thesis 116 pages" />
+    <img src="https://img.shields.io/badge/License-MIT-lightgrey?style=for-the-badge" alt="MIT License" />
+  </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python Version" />
-  <img src="https://img.shields.io/badge/Framework-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/VLM-Qwen2.5--VL--7B-orange?style=for-the-badge" alt="Qwen2.5-VL-7B" />
-  <img src="https://img.shields.io/badge/Vision-CLIP%20ViT--B%2F32-teal?style=for-the-badge" alt="CLIP ViT-B/32" />
-  <img src="https://img.shields.io/badge/VectorDB-ChromaDB-purple?style=for-the-badge" alt="ChromaDB" />
-  <img src="https://img.shields.io/badge/Orchestrator-LangGraph-darkgreen?style=for-the-badge" alt="LangGraph" />
-  <img src="https://img.shields.io/badge/Frontend-Vite%208%20%7C%20Leaflet-blueviolet?style=for-the-badge&logo=vite&logoColor=white" alt="Vite Leaflet" />
-  <img src="https://img.shields.io/badge/LaTeX-HUET%201967%2FHD--%C4%90HH-darkred?style=for-the-badge&logo=latex&logoColor=white" alt="LaTeX HUET" />
-</p>
+  <p>
+    <a href="#-giao-diện-thực-nghiệm-web-showcase">Giao diện Demo</a> ·
+    <a href="#-kết-quả-thực-nghiệm-nổi-bật">Kết quả Benchmark</a> ·
+    <a href="#-kiến-trúc-hệ-thống-4-tầng">Kiến trúc 4 Tầng</a> ·
+    <a href="#-hướng-dẫn-cài-đặt--khởi-chạy">Cài đặt &amp; Chạy</a> ·
+    <a href="#-tổng-quan-api-endpoints-fastapi">API Endpoints</a> ·
+    <a href="#-biên-dịch-báo-cáo-khóa-luận--đồng-bộ-word">Khóa luận LaTeX</a>
+  </p>
+</div>
 
 ---
 
@@ -84,55 +99,54 @@ Hệ thống kết hợp **Đồ thị Tri thức Không gian (Spatial Knowledge
 | **Dish Alignment Rate (%)** $\uparrow$ | 56,9% | 56,2% | **62,5%** | Khớp nối thực đơn ngầm đã xác thực cộng đồng |
 | **Thời gian đáp ứng trung bình** $\downarrow$ | 2,0 s | 1,6 s | **7,7 s** | Chi phí suy luận đa bước LangGraph + Qwen2.5-VL:7B 4-bit |
 
+<p align="center">
+  <img src="thesis-latex/img/benchmark_spatial_comparison.png" alt="Biểu đồ đối sánh định lượng trên bộ Benchmark 100 kịch bản Huế" width="95%" />
+  <br>
+  <em>Biểu đồ đối sánh 4 nhóm chỉ số hiệu năng giữa Zero-shot LLM, Naive RAG (Vector) và Spatial GraphRAG.</em>
+</p>
+
 ### 2. Nhận diện Điểm mốc Thị giác Đa phương thức (Giao thức LOOCV — 77 ảnh / 25 di tích Huế)
 
 * **Top-1 Accuracy:** **98,7%** (`76/77` ảnh)
 * **Top-3 Accuracy:** **100,0%** (`77/77` ảnh)
 * **Độ tương đồng Cosine trung bình:** **0,823** · **Thời gian trích xuất trung bình:** **42,5 ms/ảnh**
 
+> [!NOTE]
+> Chi tiết thiết lập thí nghiệm, phân tích từng ca đối chứng và toàn văn 100 kịch bản kiểm thử xem tại [Báo cáo Khóa luận (PDF)](thesis-latex/main.pdf) và [Báo cáo Benchmark](docs/BAO_CAO_THI_NGHIEM_BENCHMARK.md).
+
 ---
 
 ## 🏗️ Kiến trúc Hệ thống 4 Tầng
 
-```text
-                         [NGƯỜI DÙNG / DU KHÁCH]
-                                    │
-            (Câu hỏi tiếng Việt / Tọa độ GPS / Ảnh chụp thực địa)
-                                    ▼
-  ┌──────────────────────────────────────────────────────────────────────┐
-  │    GIAO DIỆN WEB TƯƠNG TÁC (Vite 8 + Leaflet + Firebase Firestore)   │
-  │  • Chat đa lượt + SSE Streaming + Giải trình XAI + TTS/STT           │
-  │  • Khí tượng Open-Meteo (WMO) + Hộ chiếu Di sản + Dự toán Ngân sách │
-  └─────────────────────────────────┬────────────────────────────────────┘
-                                    │ REST / SSE (/api/v1/*)
-                                    ▼
-  ┌──────────────────────────────────────────────────────────────────────┐
-  │                     FASTAPI MODULAR API GATEWAY                      │
-  │   POST /api/v1/chat         POST /api/v1/chat/stream                 │
-  │   POST /api/v1/itinerary    GET  /api/v1/kg/*     GET /health        │
-  └─────────────────────────────────┬────────────────────────────────────┘
-                                    │
-         ┌──────────────────────────┴──────────────────────────┐
-         ▼                                                     ▼
-  ┌──────────────────────────────────┐  ┌──────────────────────────────────┐
-  │  SPATIAL KNOWLEDGE GRAPH         │  │  MULTIMODAL VECTOR & CACHE       │
-  │  • Huế: 1.183 nodes, 6.527 edges │  │  • ChromaDB Text: MiniLM-L12-v2  │
-  │    (612 POI, 570 Dish, 1 City)   │  │  • ChromaDB Visual: CLIP ViT-B/32│
-  │  • 34 tỉnh: 9.525 nodes,         │  │    (3.528 ảnh mẫu Huế chuẩn hóa) │
-  │    91.124 edges (NetworkX)       │  │  • SQLite (tourism_vietnam.db)   │
-  │  • cKDTree Haversine (<= 1,5 km) │  │  • Culinary Gazetteer (570 món)  │
-  └────────────────┬─────────────────┘  └────────────────┬─────────────────┘
-                   │                                     │
-                   └──────────────────┬──────────────────┘
-                                      ▼
-  ┌──────────────────────────────────────────────────────────────────────┐
-  │               REASONING, ROUTING & VISION-LANGUAGE CORE              │
-  │  • LangGraph StateGraph (5 nút: Phân tích -> KG/Vector -> CRAG ->    │
-  │    Web Fallback -> Sinh câu trả lời XAI & Địa lý)                    │
-  │  • OSRM Routing trên mạng đường bộ OpenStreetMap (phân cụm 2 bờ)    │
-  │  • Qwen2.5-VL:7B qua Ollama (Local GPU hoặc Google Colab + Ngrok)    │
-  └──────────────────────────────────────────────────────────────────────┘
-```
+<p align="center">
+  <img src="thesis-latex/img/system_architecture.png" alt="Kiến trúc 4 Tầng Hệ thống Spatial GraphRAG" width="100%" />
+  <br>
+  <em>Kiến trúc tổng thể 4 tầng: Lưu trữ Đa nguồn → Tri thức & Chỉ mục Không gian → Điều phối LangGraph/VLM → Ứng dụng Web & API.</em>
+</p>
+
+<details>
+<summary><b>🔍 Xem chi tiết các Sơ đồ Chuyên sâu (Đồ thị Tri thức, LangGraph 5 Nút & Thị giác Đa phương thức)</b></summary>
+<br>
+
+<p align="center">
+  <img src="thesis-latex/img/spatial_kg_schema.png" alt="Lược đồ cấu trúc Đồ thị Tri thức Không gian Huế" width="95%" />
+  <br>
+  <em><b>1. Lược đồ Đồ thị Tri thức Không gian:</b> 5 lớp thực thể (Attraction, Restaurant, Hotel, Dish, Locality) và 4 loại cạnh ngữ nghĩa–không gian.</em>
+</p>
+
+<p align="center">
+  <img src="thesis-latex/img/langgraph_architecture.png" alt="Cơ chế điều phối Đồ thị trạng thái LangGraph 5 nút" width="95%" />
+  <br>
+  <em><b>2. Máy trạng thái LangGraph (CRAG):</b> Kiểm soát miền, truy vấn KG/Vector, chấm điểm tin cậy và rẽ nhánh Web Fallback.</em>
+</p>
+
+<p align="center">
+  <img src="thesis-latex/img/visual_processing_pipeline.png" alt="Quy trình xử lý ảnh 2 pha CLIP kết hợp Qwen2.5-VL" width="95%" />
+  <br>
+  <em><b>3. Nhận diện Điểm mốc Thị giác 2 pha:</b> Tiền xử lý 3.528 ảnh mẫu + đối sánh HNSW CLIP ViT-B/32 và dự phòng suy luận Qwen2.5-VL:7B.</em>
+</p>
+
+</details>
 
 ---
 
@@ -193,6 +207,9 @@ Hệ thống kết hợp **Đồ thị Tri thức Không gian (Spatial Knowledge
 * **Node.js** `18+` & `npm`
 * **Ollama** chạy cục bộ (`Qwen2.5-VL:7b`) hoặc GPU Backend trên Google Colab qua [colab_backend_server.ipynb](scripts/colab_backend_server.ipynb)
 * *(Tùy chọn biên dịch báo cáo)* **MiKTeX / TeX Live** hỗ trợ `pdflatex`, `bibtex`, gói tiếng Việt `vntex` (`T5`) và `xurl`
+
+> [!TIP]
+> Nếu máy cá nhân không có GPU rời (>= 6 GB VRAM), bạn có thể mở [scripts/colab_backend_server.ipynb](scripts/colab_backend_server.ipynb) trên Google Colab (GPU T4 miễn phí) để chạy `Ollama + Qwen2.5-VL:7B` và trỏ endpoint về máy qua Ngrok tunnel.
 
 ### 2. Cài đặt Môi trường
 
