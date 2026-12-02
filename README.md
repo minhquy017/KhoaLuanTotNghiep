@@ -1,216 +1,267 @@
 # 🇻🇳 Spatial GraphRAG Tourism System
-### Hệ thống Hỏi đáp và Gợi ý Lịch trình Du lịch Thông minh dựa trên Đồ thị Tri thức Không gian & Vision-Language Model
+
+> **Hệ thống Hỏi đáp và Gợi ý Lịch trình Du lịch Thông minh dựa trên Đồ thị Tri thức Không gian và Mô hình Ngôn ngữ Lớn**  
+> *(Smart Tourism Q&A and Itinerary Recommendation System based on Spatial Knowledge Graphs and Large Language Models)*
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python Version" />
   <img src="https://img.shields.io/badge/Framework-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/LLM-Qwen2.5--VL--7B-orange?style=for-the-badge" alt="Qwen2.5-VL" />
+  <img src="https://img.shields.io/badge/VLM-Qwen2.5--VL--7B-orange?style=for-the-badge" alt="Qwen2.5-VL-7B" />
+  <img src="https://img.shields.io/badge/Vision-CLIP%20ViT--B%2F32-teal?style=for-the-badge" alt="CLIP ViT-B/32" />
   <img src="https://img.shields.io/badge/VectorDB-ChromaDB-purple?style=for-the-badge" alt="ChromaDB" />
   <img src="https://img.shields.io/badge/Orchestrator-LangGraph-darkgreen?style=for-the-badge" alt="LangGraph" />
-  <img src="https://img.shields.io/badge/Frontend-Vite%20%7C%20Leaflet-blueviolet?style=for-the-badge&logo=vite&logoColor=white" alt="Vite Leaflet" />
-  <img src="https://img.shields.io/badge/LaTeX-HUET%20Standard-darkred?style=for-the-badge&logo=latex&logoColor=white" alt="LaTeX HUET" />
+  <img src="https://img.shields.io/badge/Frontend-Vite%208%20%7C%20Leaflet-blueviolet?style=for-the-badge&logo=vite&logoColor=white" alt="Vite Leaflet" />
+  <img src="https://img.shields.io/badge/LaTeX-HUET%201967%2FHD--%C4%90HH-darkred?style=for-the-badge&logo=latex&logoColor=white" alt="LaTeX HUET" />
 </p>
 
 ---
 
-## 📌 GIỚI THIỆU TỔNG QUAN (EXECUTIVE SUMMARY)
+## 📌 Giới thiệu Tổng quan
 
-Đề tài giải quyết triệt để vấn đề **Ảo giác Không gian (Spatial Hallucination)** và **Mù vị trí địa lý (Space-agnostic)** vốn là điểm yếu cố hữu của các mô hình Zero-shot LLM và hệ thống Naive Vector RAG truyền thống khi ứng dụng vào bài toán du lịch. 
+Đề tài giải quyết vấn đề **Ảo giác Thực thể (Entity Hallucination)** và **Vi phạm Không gian (Spatial Violation)** vốn là điểm yếu phổ biến của Zero-shot LLM và Naive Vector RAG khi ứng dụng vào bài toán hỏi đáp, gợi ý ẩm thực và lập lịch trình du lịch tại đô thị di sản có địa hình chia cắt tự nhiên như Thành phố Huế.
 
-Bằng cách tích hợp **Đồ thị Tri thức Không gian (Spatial Knowledge Graph)** với **Mô hình Thị giác - Ngôn ngữ Đa phương thức (Qwen2.5-VL-7B & CLIP)** và cơ chế điều hướng định tuyến đường bộ (OSRM), hệ thống mang lại khả năng truy xuất địa điểm, gợi ý ẩm thực bản địa và lập lộ trình du lịch thực tế với **độ chính xác cự ly tuyệt đối (0% vi phạm không gian)**.
+Hệ thống kết hợp **Đồ thị Tri thức Không gian (Spatial Knowledge Graph)** với **máy trạng thái LangGraph**, **nhận diện thị giác đa phương thức (CLIP ViT-B/32 + Qwen2.5-VL:7B)**, **định tuyến đường bộ OSRM** và **giao diện bản đồ Web GIS tương tác** để đạt **0,0% vi phạm không gian** và **100,0% bảo chứng thực thể** trên bộ chuẩn kiểm thử 100 kịch bản tại Huế.
 
-* **Đề tài:** Khóa luận Tốt nghiệp Đại học — Ngành Khoa học Dữ liệu & Trí tuệ Nhân tạo (DS&AI K3, 2022 - 2026).
-* **Đơn vị:** Khoa Kỹ thuật và Công nghệ — Đại học Huế (HUET).
-* **Tác giả:** Sinh viên **Lê Hoàng Minh Quý** (MSSV: `22E1020018`).
-* **Cán bộ Hướng dẫn:** **TS. Hồ Quốc Dũng**.
-* **Phạm vi thử nghiệm:** Dữ liệu toàn quốc (8.921 POI) & Thực nghiệm chuyên sâu tại Cố đô Huế.
+* **Loại hình:** Khóa luận Tốt nghiệp Đại học — Ngành Khoa học Dữ liệu và Trí tuệ Nhân tạo (`AI-K3`, 2022–2026)
+* **Đơn vị:** Khoa Kỹ thuật và Công nghệ — Đại học Huế (HUET)
+* **Sinh viên thực hiện:** **Lê Hoàng Minh Quý** (MSSV: `22E1020018`)
+* **Giảng viên hướng dẫn:** **TS. Hồ Quốc Dũng**
+* **Phạm vi dữ liệu:** Phân đồ thị thực nghiệm trọng tâm tại **Thành phố Huế** (`1.183` nút thực thể, `6.527` cạnh quan hệ, `44.355` bài đánh giá, `3.528` ảnh mẫu) trên nền kho tham chiếu mở rộng 34 tỉnh, thành (`8.921` địa điểm, `9.525` nút, `91.124` cạnh).
 
 ---
 
-## 🚀 ĐÓNG GÓP & KẾT QUẢ ĐỐI SÁNH NỔI BẬT
+## 🚀 Kết quả Thực nghiệm Nổi bật
 
-Kết quả đánh giá định lượng trên **100 kịch bản du lịch thực tế tại Huế** (đo đạc trên môi trường GPU NVIDIA Tesla T4) cho thấy phương pháp đề xuất vượt trội so với các kỹ thuật hiện hành:
+### 1. Đối sánh Định lượng trên 100 Kịch bản Du lịch Huế (GPU NVIDIA Tesla T4 16GB)
 
-| Chỉ số Đánh giá | Zero-shot LLM | Naive RAG (Vector Only) | Spatial GraphRAG (Đề xuất) | Ý nghĩa Kỹ thuật |
+| Chỉ số Đánh giá | Zero-shot LLM | Naive RAG (Vector) | Spatial GraphRAG (Đề xuất) | Ý nghĩa Thực nghiệm |
 | :--- | :---: | :---: | :---: | :--- |
-| **Bảo chứng Thực thể (Grounding Rate)** | 85,8% | 76,0% | **100,0%** | Khắc phục hoàn toàn tình trạng bịa thực thể |
-| **Tỷ lệ Ảo giác (Hallucination Rate)** | 14,2% | 24,0% | **0,0%** | Mọi địa danh và quán ăn gợi ý đều có thật |
-| **Vi phạm Không gian (Spatial Violation)** | 39,1% | 39,1% | **0,0%** | Triệt tiêu lỗi nhảy bờ sông Hương & đi vòng phi lý |
-| **Cự ly Trung bình đến Anchor POI** | 22,2 km | 42,3 km | **1,2 km** | Rút ngắn **97%** quãng đường tìm kiếm lân cận |
-| **Độ chính xác Món ăn (Dish Alignment)** | 56,9% | 56,2% | **62,5%** | Khớp nối chính xác thực đơn đặc sản |
-| **Độ trễ Suy luận (Inference Latency)** | 2,0s | 1,6s | **7,7s** | Đồ thị suy luận đa bước ổn định và tin cậy |
+| **Grounding Rate (%)** $\uparrow$ | 85,8% | 76,0% | **100,0%** | Bảo chứng hoàn toàn thực thể tồn tại trên KG |
+| **Hallucination Rate (%)** $\downarrow$ | 14,3% | 24,0% | **0,0%** | Triệt tiêu địa danh/quán ăn ngoài cơ sở dữ liệu |
+| **Spatial Violation Rate (%)** $\downarrow$ | 39,1% | 39,1% | **0,0%** | Không gợi ý vượt bán kính đi bộ hay nhảy bờ sông Hương |
+| **Cự ly trung bình đến điểm neo** $\downarrow$ | 22,2 km | 42,3 km | **1,2 km** | Giảm ~94,6% so với Zero-shot LLM và ~97,2% so với Naive RAG |
+| **Dish Alignment Rate (%)** $\uparrow$ | 56,9% | 56,2% | **62,5%** | Khớp nối thực đơn ngầm đã xác thực cộng đồng |
+| **Thời gian đáp ứng trung bình** $\downarrow$ | 2,0 s | 1,6 s | **7,7 s** | Chi phí suy luận đa bước LangGraph + Qwen2.5-VL:7B 4-bit |
+
+### 2. Nhận diện Điểm mốc Thị giác Đa phương thức (Giao thức LOOCV — 77 ảnh / 25 di tích Huế)
+
+* **Top-1 Accuracy:** **98,7%** (`76/77` ảnh)
+* **Top-3 Accuracy:** **100,0%** (`77/77` ảnh)
+* **Độ tương đồng Cosine trung bình:** **0,823** · **Thời gian trích xuất trung bình:** **42,5 ms/ảnh**
 
 ---
 
-## 🏗️ KIẾN TRÚC HỆ THỐNG (SYSTEM ARCHITECTURE)
+## 🏗️ Kiến trúc Hệ thống 4 Tầng
 
-```
+```text
                          [NGƯỜI DÙNG / DU KHÁCH]
                                     │
-               (Câu hỏi tự nhiên / Tọa độ GPS / Ảnh chụp địa danh)
+            (Câu hỏi tiếng Việt / Tọa độ GPS / Ảnh chụp thực địa)
                                     ▼
-       ┌────────────────────────────────────────────────────────┐
-       │   ADAPTIVE WEB STUDIO (Vite + Leaflet + Glassmorphism)   │
-       └────────────────────────────┬───────────────────────────┘
-                                    │ REST API
+  ┌──────────────────────────────────────────────────────────────────────┐
+  │    GIAO DIỆN WEB TƯƠNG TÁC (Vite 8 + Leaflet + Firebase Firestore)   │
+  │  • Chat đa lượt + SSE Streaming + Giải trình XAI + TTS/STT           │
+  │  • Khí tượng Open-Meteo (WMO) + Hộ chiếu Di sản + Dự toán Ngân sách │
+  └─────────────────────────────────┬────────────────────────────────────┘
+                                    │ REST / SSE (/api/v1/*)
                                     ▼
-┌─────────────────────────────────────────────────────────────────────────┐
-│                      FASTAPI MODULAR BACKEND GATEWAY                    │
-│   ├── /api/chat (LangGraph Agent)    ├── /api/itinerary (Routing)       │
-│   ├── /api/kg (Graph Explorer)       └── /api/multimodal (Visual RAG)   │
-└───────────────────────────────────┬─────────────────────────────────────┘
+  ┌──────────────────────────────────────────────────────────────────────┐
+  │                     FASTAPI MODULAR API GATEWAY                      │
+  │   POST /api/v1/chat         POST /api/v1/chat/stream                 │
+  │   POST /api/v1/itinerary    GET  /api/v1/kg/*     GET /health        │
+  └─────────────────────────────────┬────────────────────────────────────┘
                                     │
-      ┌─────────────────────────────┴─────────────────────────────┐
-      ▼                                                           ▼
-┌───────────────────────────────┐           ┌────────────────────────────────┐
-│   SPATIAL KNOWLEDGE GRAPH     │           │     MULTIMODAL VECTOR STORE    │
-│ • 9.582 nodes (POI, Dish, ...)│           │ • ChromaDB Text: 1.7M reviews  │
-│ • 126.313 edges (NEAR_BY,     │           │ • ChromaDB Visual: CLIP ViT    │
-│   SERVES, LOCATED_IN)         │           │ • Gazetteer: 570 món ăn Việt   │
-│ • cKDTree Haversine Indexing  │           │ • MiniLM-L12-v2 Embeddings     │
-└──────────────┬────────────────┘           └───────────────┬────────────────┘
-               │                                            │
-               └──────────────────────┬─────────────────────┘
+         ┌──────────────────────────┴──────────────────────────┐
+         ▼                                                     ▼
+  ┌──────────────────────────────────┐  ┌──────────────────────────────────┐
+  │  SPATIAL KNOWLEDGE GRAPH         │  │  MULTIMODAL VECTOR & CACHE       │
+  │  • Huế: 1.183 nodes, 6.527 edges │  │  • ChromaDB Text: MiniLM-L12-v2  │
+  │    (612 POI, 570 Dish, 1 City)   │  │  • ChromaDB Visual: CLIP ViT-B/32│
+  │  • 34 tỉnh: 9.525 nodes,         │  │    (3.528 ảnh mẫu Huế chuẩn hóa) │
+  │    91.124 edges (NetworkX)       │  │  • SQLite (tourism_vietnam.db)   │
+  │  • cKDTree Haversine (<= 1,5 km) │  │  • Culinary Gazetteer (570 món)  │
+  └────────────────┬─────────────────┘  └────────────────┬─────────────────┘
+                   │                                     │
+                   └──────────────────┬──────────────────┘
                                       ▼
-             ┌─────────────────────────────────────────────────┐
-             │       REASONING ENGINE & AGENTIC WORKFLOW       │
-             │   • LangGraph Multi-step State Machine          │
-             │   • OSRM Engine: Tối ưu lộ trình đường bộ thật  │
-             │   • Vision-Language Model: Qwen2.5-VL-7B (Colab)│
-             └─────────────────────────────────────────────────┘
+  ┌──────────────────────────────────────────────────────────────────────┐
+  │               REASONING, ROUTING & VISION-LANGUAGE CORE              │
+  │  • LangGraph StateGraph (5 nút: Phân tích -> KG/Vector -> CRAG ->    │
+  │    Web Fallback -> Sinh câu trả lời XAI & Địa lý)                    │
+  │  • OSRM Routing trên mạng đường bộ OpenStreetMap (phân cụm 2 bờ)    │
+  │  • Qwen2.5-VL:7B qua Ollama (Local GPU hoặc Google Colab + Ngrok)    │
+  └──────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 📂 CẤU TRÚC THƯ MỤC DỰ ÁN (PROJECT REPOSITORY)
+## 📂 Cấu trúc Kho Lưu trữ
 
 ```text
 .
-├── thesis-latex/                # Báo cáo Khóa luận & Slide thuyết trình LaTeX chuẩn HUET
-│   ├── main.tex                 # File điều phối biên dịch chính (chuẩn 1967/HD-ĐHH)
-│   ├── thong-tin.tex            # Biến thông tin tác giả, đề tài, hội đồng
-│   ├── references.bib           # Danh mục tài liệu tham khảo chuẩn IEEE
-│   ├── noi-dung/                # 5 Phần: Mở đầu, Tổng quan, Phương pháp, Thực nghiệm, Kết luận
-│   └── slide/                   # Slide bảo vệ Beamer 16:9 bộ nhận diện thương hiệu HUET
-│
-├── data/                        # Dữ liệu & Đồ thị tri thức
-│   ├── raw/                     # 1.698.641 reviews TripAdvisor & 8.921 POI toàn quốc
-│   └── processed/               # SQLite, ChromaDB, Spatial KG (.gpickle), Gazetteer 570 món
-│
 ├── src/                         # Mã nguồn hệ thống AI Core & Backend
-│   ├── preprocessing/           # Làm sạch dữ liệu, chuẩn hóa tọa độ không gian
-│   ├── mining/                  # Khai phá thực đơn ngầm bản địa từ 44k+ reviews
-│   ├── graph/                   # Xây dựng Spatial Knowledge Graph & cKDTree
-│   ├── rag/                     # Agentic GraphRAG (LangGraph + CLIP + Qwen2.5-VL)
-│   ├── planner/                 # Thuật toán phân cụm không gian bờ sông Hương & OSRM
-│   └── app/                     # Modular FastAPI REST API Server
+│   ├── preprocessing/           # Làm sạch dữ liệu, chuẩn hóa tọa độ WGS84, nạp SQLite
+│   ├── mining/                  # Bộ từ điển 570 món ăn & khai phá thực đơn ngầm (Conf >= 0,70)
+│   ├── graph/                   # Xây dựng NetworkX Spatial KG & cKDTree Haversine
+│   ├── rag/                     # Agentic GraphRAG (LangGraph, CLIP, MiniLM, Qwen2.5-VL, Weather)
+│   ├── planner/                 # Thuật toán phân cụm bờ sông Hương & định tuyến OSRM
+│   ├── visualization/           # Vẽ biểu đồ phân tích dữ liệu & thực nghiệm
+│   └── app/                     # FastAPI Gateway (main.py, routes/, schemas/)
 │
-├── frontend/                    # Giao diện Web tương tác (Vite + Leaflet + Firebase)
-│   ├── index.html               # Adaptive Studio: Chatbot + Interactive Map + Cost Estimator
-│   └── src/                     # Logic giao diện (main.js, map.js, api.js, budgetEstimator.js)
+├── frontend/                    # Web Studio tương tác (Vite 8 + Leaflet + Firebase)
+│   ├── index.html               # Giao diện Adaptive Studio (bản đồ GIS, chat, hộ chiếu, dự toán)
+│   └── src/                     # main.js, map.js, api.js, auth.js, userStore.js,
+│                                # budgetEstimator.js, weather.js, firebase.js, i18n.js
 │
-├── experiments/                 # Kịch bản thực nghiệm, đối sánh Benchmark 100 test cases
-├── tests/                       # Test suite tự động toàn diện (7 modules, 55 test cases)
-├── docs/                        # Tài liệu đặc tả hệ thống, báo cáo định lượng
-├── requirements.txt             # Danh sách thư viện Python
-├── run_demo.bat                 # Script chạy nhanh 1-click toàn bộ hệ thống
-└── stop_demo.bat                # Script tắt an toàn toàn bộ tiến trình
+├── data/                        # Dữ liệu thô và dữ liệu đã xử lý
+│   ├── raw/                     # Dữ liệu crawl địa điểm & 44.355+ bài nhận xét thực tế
+│   ├── processed/               # knowledge_graph.pkl/.graphml, tourism_vietnam.db,
+│   │                            # chroma_db/, chroma_hue_clean/, visual_database/, gazetteer
+│   └── exports/                 # Tập dữ liệu xuất parquet (hue_reviews.parquet)
+│
+├── experiments/                 # 100 kịch bản Benchmark & script đối sánh định lượng
+├── tests/                       # 12 module kiểm thử (93 test cases); run_all_tests.py (55 ca chuẩn)
+├── scripts/                     # Script build đồ thị, visual index, hình vẽ, Colab & sync DOCX
+│   ├── colab_backend_server.ipynb
+│   ├── build_visual_index.py
+│   ├── build_presentation.py
+│   └── sync_latex_to_docx.py    # Đồng bộ toàn văn LaTeX sang Word (.docx)
+│
+├── thesis-latex/                # Toàn văn Khóa luận & Slide bảo vệ chuẩn HUET
+│   ├── main.tex                 # File biên dịch chính (pdfLaTeX + BibTeX, 116 trang)
+│   ├── thong-tin.tex            # Khai báo tập trung tên đề tài, tác giả, GVHD
+│   ├── references.bib           # 33 tài liệu tham khảo chuẩn IEEE
+│   ├── noi-dung/                # Phần I–V & Phụ lục A–C
+│   ├── slide/                   # Slide bảo vệ Beamer 16:9 theo nhận diện HUET
+│   └── main.pdf                 # Bản PDF hoàn chỉnh đã biên dịch
+│
+├── docs/                        # Toàn văn Word (.docx), báo cáo benchmark & sổ tay phản biện
+├── start_demo.bat               # Khởi chạy nhanh Ollama + FastAPI + Vite Frontend trên Windows
+├── stop_demo.bat                # Tắt an toàn các tiến trình demo
+├── requirements.txt             # Danh sách phụ thuộc Python
+└── LICENSE                      # Giấy phép MIT
 ```
 
 ---
 
-## ⚡ HƯỚNG DẪN KHỞI CHẠY NHANH (QUICK START)
+## ⚡ Hướng dẫn Cài đặt & Khởi chạy
 
 ### 1. Yêu cầu Tiên quyết
-* Python `3.10` trở lên.
-* Node.js `18.x` trở lên & npm.
-* GPU Colab / Ollama Local (chạy `Qwen2.5-VL:7b`).
+
+* **Python** `3.10+` (khuyến nghị tạo môi trường ảo `.venv` khớp với `start_demo.bat`)
+* **Node.js** `18+` & `npm`
+* **Ollama** chạy cục bộ (`Qwen2.5-VL:7b`) hoặc GPU Backend trên Google Colab qua [colab_backend_server.ipynb](scripts/colab_backend_server.ipynb)
+* *(Tùy chọn biên dịch báo cáo)* **MiKTeX / TeX Live** hỗ trợ `pdflatex`, `bibtex`, gói tiếng Việt `vntex` (`T5`) và `xurl`
 
 ### 2. Cài đặt Môi trường
+
 ```bash
 # Clone kho lưu trữ
-git clone https://github.com/lehoangminhquy/Spatial-GraphRAG-Tourism.git
-cd Spatial-GraphRAG-Tourism
+git clone https://github.com/minhquy017/KhoaLuanTotNghiep.git
+cd KhoaLuanTotNghiep
 
-# Tạo môi trường ảo và cài đặt thư viện Python
-python -m venv venv
-venv\Scripts\activate       # Trên Windows (hoặc `source venv/bin/activate` trên Linux)
+# Tạo và kích hoạt môi trường ảo Python (.venv)
+python -m venv .venv
+.venv\Scripts\activate      # Windows (Linux/macOS: source .venv/bin/activate)
 pip install -r requirements.txt
+
+# Cài đặt thư viện Frontend
+cd frontend
+npm install
+cd ..
 ```
 
-### 3. Kiểm thử Toàn hệ thống
-Chạy bộ kiểm thử tự động 7 phân hệ (55 test cases) để bảo đảm toàn bộ dữ liệu, đồ thị và API hoạt động ổn định:
-```bash
-python tests/run_all_tests.py
-```
+### 3. Khởi chạy Hệ thống
 
-### 4. Khởi chạy Ứng dụng
-Bạn có thể khởi chạy nhanh bằng script tự động trên Windows:
+**Cách 1 — Khởi chạy nhanh 1-click trên Windows:**
+
 ```cmd
-run_demo.bat
+start_demo.bat
 ```
-Hoặc khởi chạy từng phân hệ thủ công:
+
+Script sẽ tự kiểm tra Ollama, khởi chạy FastAPI Gateway tại cổng `8000` và Vite Web Studio tại cổng `5173`. Dùng `stop_demo.bat` để dừng toàn bộ dịch vụ.
+
+**Cách 2 — Khởi chạy thủ công từng thành phần:**
+
 ```bash
 # Terminal 1: Khởi chạy FastAPI Backend
-python -m src.app.main
-# Swagger API Docs: http://localhost:8000/docs
+.venv\Scripts\python.exe -m src.app.main
+# Tài liệu OpenAPI (Swagger): http://localhost:8000/docs
 
 # Terminal 2: Khởi chạy Frontend Web Studio
 cd frontend
-npm install
 npm run dev
-# Giao diện tương tác: http://localhost:5173
+# Giao diện Web: http://localhost:5173
+```
+
+### 4. Kiểm thử Tự động
+
+```bash
+# Chạy bộ kiểm thử tổng hợp 7 phân hệ cốt lõi (55 test cases)
+.venv\Scripts\python.exe tests/run_all_tests.py
+
+# Hoặc chạy toàn bộ 12 module kiểm thử (93 test cases)
+.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py"
 ```
 
 ---
 
-## 📡 TỔNG QUAN API ENDPOINTS (FASTAPI)
+## 📡 Tổng quan API Endpoints (FastAPI)
 
-| Phương thức | Endpoint | Mô tả Chức năng |
-| :--- | :--- | :--- |
-| `POST` | `/api/chat` | Hỏi đáp tự nhiên & truy vấn du lịch đa bước qua LangGraph |
-| `POST` | `/api/itinerary` | Lập lịch trình phân bổ thời gian & định tuyến cự ly ngắn nhất OSRM |
-| `POST` | `/api/multimodal/identify` | Nhận diện địa danh qua hình ảnh chụp thực tế bằng CLIP & Qwen-VL |
-| `GET` | `/api/kg/subgraph` | Trích xuất đồ thị con cục bộ xung quanh một địa danh/món ăn |
-| `GET` | `/api/system/health` | Kiểm tra trạng thái kết nối SQLite, ChromaDB và LLM Backend |
+| Phương thức | Đường dẫn | Chức năng chính |
+| :---: | :--- | :--- |
+| `POST` | `/api/v1/chat` | Hỏi đáp du lịch đa lượt qua LangGraph, hỗ trợ ảnh Base64 (CLIP + Qwen2.5-VL) |
+| `POST` | `/api/v1/chat/stream` | Truyền phát câu trả lời và tiến trình suy luận theo luồng Server-Sent Events (SSE) |
+| `POST` | `/api/v1/itinerary` | Lập lịch trình đa ngày phân cụm không gian 2 bờ sông Hương & tối ưu đường bộ OSRM |
+| `GET` | `/api/v1/kg/places/nearby` | Tra cứu địa điểm du lịch, ăn uống, lưu trú trong bán kính Haversine quanh tọa độ |
+| `GET` | `/api/v1/kg/dishes/search` | Tìm quán ăn phục vụ món đặc sản đã bảo chứng qua cạnh `SERVES` trên KG |
+| `GET` | `/api/v1/kg/places/detail` | Truy xuất hồ sơ thuộc tính bản thể học và đánh giá thực địa của một địa điểm |
+| `GET` | `/health`, `/api/v1/health` | Kiểm tra trạng thái sống và kết nối KG, ChromaDB, LLM Backend |
 
-Chi tiết các tham số và schema dữ liệu có thể tham khảo trực tiếp tại `http://localhost:8000/docs`.
+Chi tiết schema request/response xem trực tiếp tại `http://localhost:8000/docs`.
 
 ---
 
-## 🎓 BIÊN DỊCH BÁO CÁO KHÓA LUẬN (LATEX THESIS)
+## 🎓 Biên dịch Báo cáo Khóa luận & Đồng bộ Word
 
-Báo cáo khóa luận được soạn thảo hoàn toàn bằng LaTeX, tuân thủ tuyệt đối quy định trình bày khóa luận tốt nghiệp của Đại học Huế (*Văn bản số 1967/HD-ĐHH*):
+Báo cáo khóa luận tuân thủ quy chuẩn trình bày của Đại học Huế (*Văn bản số 1967/HD-ĐHH*), soạn thảo bằng **pdfLaTeX** (`inputenc` + `T5` + `mathptmx`) tại thư mục [thesis-latex/](thesis-latex/):
 
 ```bash
 cd thesis-latex
-# Biên dịch tài liệu chính
-xelatex -synctex=1 -interaction=nonstopmode main.tex
+pdflatex -interaction=nonstopmode main.tex
 bibtex main
-xelatex -synctex=1 -interaction=nonstopmode main.tex
-xelatex -synctex=1 -interaction=nonstopmode main.tex
+pdflatex -interaction=nonstopmode main.tex
+pdflatex -interaction=nonstopmode main.tex
 ```
-* Bản PDF sau khi xuất sẽ được tạo tại [thesis-latex/main.pdf](file:///d:/Khóa%20luận/thesis-latex/main.pdf).
+
+* PDF đầu ra: [thesis-latex/main.pdf](thesis-latex/main.pdf) (116 trang).
+* Đồng bộ toàn văn LaTeX sang Word chuẩn HUET:
+
+```bash
+python -X utf8 scripts/sync_latex_to_docx.py
+```
+
+File Word cập nhật sẽ được xuất tại [docs/KHOA_LUAN_TOT_NGHIEP_TOAN_VAN.docx](docs/KHOA_LUAN_TOT_NGHIEP_TOAN_VAN.docx).
 
 ---
 
-## 📜 GIẤY PHÉP & BẢN QUYỀN (LICENSE)
+## 📜 Giấy phép & Trích dẫn
 
-Dự án được phân phối dưới giấy phép **MIT License**. Mọi mã nguồn và dữ liệu thực nghiệm phục vụ mục đích nghiên cứu học thuật và giảng dạy đều được hoan nghênh trích dẫn theo định dạng:
+Dự án được phát hành theo giấy phép **MIT License** ([LICENSE](LICENSE)). Nếu bạn sử dụng mã nguồn, bộ dữ liệu hoặc phương pháp nghiên cứu, vui lòng trích dẫn:
 
 ```bibtex
-@mastersthesis{quy2026spatialgraphrag,
+@misc{quy2026spatialgraphrag,
   author       = {Lê Hoàng Minh Quý},
-  title        = {Hệ thống Hỏi đáp và Gợi ý Lịch trình Du lịch Thông minh dựa trên Spatial GraphRAG và LLM},
-  school       = {Khoa Kỹ thuật và Công nghệ, Đại học Huế},
+  title        = {Hệ thống Hỏi đáp và Gợi ý Lịch trình Du lịch Thông minh dựa trên Đồ thị Tri thức Không gian và Mô hình Ngôn ngữ Lớn},
   year         = {2026},
-  type         = {Khóa luận Tốt nghiệp Đại học},
-  address      = {Thừa Thiên Huế, Việt Nam}
+  howpublished = {Khóa luận Tốt nghiệp Đại học, Khoa Kỹ thuật và Công nghệ, Đại học Huế},
+  address      = {Thành phố Huế, Việt Nam}
 }
 ```
 
 ---
+
 <p align="center">
   <b>Khoa Kỹ thuật và Công nghệ — Đại học Huế (HUET)</b><br>
-  <i>Ngành Khoa học Dữ liệu & Trí tuệ Nhân tạo · Niên khóa 2022 - 2026</i>
+  <i>Ngành Khoa học Dữ liệu và Trí tuệ Nhân tạo · Niên khóa 2022–2026</i>
 </p>

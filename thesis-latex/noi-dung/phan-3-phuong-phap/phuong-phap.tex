@@ -1,5 +1,11 @@
 \phan{PHẦN III. ĐỐI TƯỢNG, PHẠM VI VÀ PHƯƠNG PHÁP NGHIÊN CỨU}
 \label{phan:phuong-phap}
+\renewcommand{\thefigure}{III.\arabic{figure}}
+\renewcommand{\thetable}{III.\arabic{table}}
+\renewcommand{\theHfigure}{III.\arabic{figure}}
+\renewcommand{\theHtable}{III.\arabic{table}}
+\setcounter{figure}{0}
+\setcounter{table}{0}
 
 \section*{1. Đối tượng và Thực trạng các nguồn dữ liệu nghiên cứu}
 \phantomsection
@@ -32,7 +38,7 @@ Hình ảnh Di tích \& Điểm mốc & JPEG / RGB & 3.528 tệp & Kho ảnh th�
 \end{tabularx}
 \end{table}
 
-Từ số liệu tại Bảng \ref{tab:dataset-summary}, việc kết hợp đa nguồn dữ liệu cho phép hệ thống khắc phục các hạn chế của từng nguồn đơn lẻ: dữ liệu bản đồ số bảo đảm độ chính xác cao về mặt tọa độ trắc địa, kho ngữ liệu hàng chục ngàn bài đánh giá cung cấp nguồn tri thức sống động về chất lượng dịch vụ và thị hiếu ẩm thực thực tế, trong khi bộ tư liệu hình ảnh di sản tạo tiền đề vững chắc cho các tác vụ nhận diện thị giác đa phương thức trực tiếp từ ảnh chụp của du khách.
+Từ số liệu tại Bảng \ref{tab:dataset-summary}, việc kết hợp đa nguồn dữ liệu cho phép hệ thống khắc phục các hạn chế của từng nguồn đơn lẻ: dữ liệu bản đồ số bảo đảm độ chính xác cao về mặt tọa độ trắc địa, kho ngữ liệu hàng chục ngàn bài đánh giá cung cấp nguồn tri thức thực tế về chất lượng dịch vụ và thị hiếu ẩm thực, trong khi bộ tư liệu hình ảnh di sản tạo tiền đề cho các tác vụ nhận diện thị giác đa phương thức từ ảnh chụp của du khách. Lưu ý rằng trong tổng số 612 thực thể địa điểm tại Huế, 500 địa điểm có dữ liệu nhận xét trên TripAdvisor, còn 112 thực thể bổ sung được trích từ OpenStreetMap và Google Maps nhằm bảo đảm độ phủ không gian toàn diện trên bản đồ số.
 
 \subsection*{1.2. Giải phẫu cấu trúc tập dữ liệu 44.355 bài đánh giá thực tế tại Huế}
 \phantomsection
@@ -51,17 +57,17 @@ Phân tích định lượng về phân bố điểm số đánh giá của tậ
 \hline
 \textbf{Mức xếp hạng} & \textbf{Số lượng bài viết} & \textbf{Tỷ lệ phần trăm} & \textbf{Ý nghĩa đánh giá và phân cực cảm xúc} \\
 \hline
-5,0 sao (Tuyệt hảo) & 31.877 bài & 71,87\% & Trải nghiệm rất hài lòng, khen ngợi sâu sắc về món ăn và dịch vụ \\
+5,0 sao (Tuyệt hảo) & 31.877 bài & 71,87\% & Trải nghiệm rất hài lòng, đánh giá tích cực về món ăn và dịch vụ \\
 4,0 sao (Rất tốt) & 7.867 bài & 17,74\% & Trải nghiệm tích cực, đánh giá cao chất lượng tổng thể \\
 3,0 sao (Trung bình) & 2.747 bài & 6,19\% & Mức độ hài lòng vừa phải, có một số điểm chưa ưng ý \\
 2,0 sao (Kém) & 974 bài & 2,20\% & Trải nghiệm không tốt về giá cả, vệ sinh hoặc thời gian chờ \\
 1,0 sao (Rất tệ) & 890 bài & 2,00\% & Đánh giá tiêu cực, phản ánh sự thất vọng nghiêm trọng \\
 \hline
-\textbf{Tổng cộng} & \textbf{44.355 bài} & \textbf{100,00\%} & \textbf{Điểm đánh giá trung bình toàn tập đạt 4,51 / 5,0 sao} \\
+\textbf{Tổng cộng} & \textbf{44.355 bài} & \textbf{100,00\%} & \textbf{Điểm đánh giá trung bình toàn tập đạt 4,55 / 5,0 sao} \\
 \hline
 \end{tabularx}
 \end{table}
-Các số liệu thống kê tại Bảng \ref{tab:rating-distribution} cho thấy một đặc tính thực nghiệm nổi bật: tỷ lệ bài đánh giá tích cực từ 4,0 sao trở lên chiếm tới 89,61\% tổng số bài nhận xét, đưa điểm trung bình toàn mạng lưới đạt mức 4,51 / 5,0 sao. Đồng thời, tỷ lệ 71,87\% bài viết ở mức 5,0 sao cũng phản ánh xu hướng lệch dương phổ biến trên các nền tảng đánh giá trực tuyến. Do đó, thuật toán khai phá thực đơn ngầm không chỉ dựa vào xếp hạng sao tổng thể của quán mà kết hợp đồng thời ngưỡng đồng thuận cộng đồng ($\text{Conf} \ge 0{,}70$) và bộ đếm lượt nhắc độc lập để bóc tách chính xác các món ăn đặc trưng của từng cơ sở ẩm thực.
+Các số liệu thống kê tại Bảng \ref{tab:rating-distribution} cho thấy một đặc tính thực nghiệm nổi bật: tỷ lệ bài đánh giá tích cực từ 4,0 sao trở lên chiếm tới 89,61\% tổng số bài nhận xét, đưa điểm trung bình toàn mạng lưới đạt mức 4,55 / 5,0 sao. Đồng thời, tỷ lệ 71,87\% bài viết ở mức 5,0 sao cũng phản ánh xu hướng lệch dương phổ biến trên các nền tảng đánh giá trực tuyến. Do đó, thuật toán khai phá thực đơn ngầm không chỉ dựa vào xếp hạng sao tổng thể của quán mà kết hợp đồng thời ngưỡng đồng thuận cộng đồng ($\text{Conf} \ge 0{,}70$) và bộ đếm lượt nhắc độc lập để bóc tách chính xác các món ăn đặc trưng của từng cơ sở ẩm thực.
 
 Song song với xếp hạng sao, thông tin về kiểu hình chuyến đi của du khách phản ánh cơ cấu hành vi lữ hành tại Cố đô, được thống kê định lượng tại Bảng \ref{tab:trip-type-distribution}.
 
@@ -79,7 +85,7 @@ Nhóm bạn bè & 6.427 lượt & 14,49\% & Ưu tiên ẩm thực đường ph�
 Gia đình & 4.281 lượt & 9,65\% & Chú trọng sự tiện lợi, an toàn, lịch trình thong thả và quán ăn lớn \\
 Đi một mình & 2.766 lượt & 6,24\% & Khám phá văn hóa sâu sắc, linh hoạt di chuyển bằng xe máy \\
 Công tác & 368 lượt & 0,83\% & Thời gian lưu trú ngắn, yêu cầu vị trí gần trung tâm hội nghị \\
-Không khai báo / Khác & 16.519 lượt & 37,24\% & Du khách không cung cấp phân loại nhóm chuyến đi \\
+Chưa phân loại & 16.519 lượt & 37,24\% & Du khách không cung cấp phân loại nhóm chuyến đi \\
 \hline
 \textbf{Tổng cộng} & \textbf{44.355 lượt} & \textbf{100,00\%} & \textbf{Bao phủ 500 địa điểm dịch vụ du lịch trọng điểm tại Huế} \\
 \hline
@@ -118,24 +124,24 @@ Các vùng phụ cận tại Huế & 39 địa điểm & Lăng Cô (Phú Lộc),
 \end{tabularx}
 \end{table}
 
-Số liệu tại Bảng \ref{tab:hue-places-distribution} làm sáng tỏ sự phân hóa địa lý sâu sắc của dịch vụ du lịch Huế: Quận Thuận Hóa ở bờ Nam sông Hương tập trung tới 63,56\% tổng số cơ sở dịch vụ (389/612 cơ sở, chủ yếu là các nhà hàng, quán cà phê hiện đại và khách sạn cao tầng), trong khi Quận Phú Xuân ở bờ Bắc là cái nôi di sản chiếm 30,07\% (184/612 cơ sở) với mật độ dày đặc của các di tích triều Nguyễn và các quán ẩm thực truyền thống lâu đời. Sự phân bố này được trực quan hóa chi tiết thông qua biểu đồ cơ cấu tại Hình \ref{fig:hue-places-category}.
+Số liệu tại Bảng \ref{tab:hue-places-distribution} làm sáng tỏ sự phân hóa địa lý rõ nét của dịch vụ du lịch Huế: Quận Thuận Hóa ở bờ Nam sông Hương tập trung tới 63,56\% tổng số cơ sở dịch vụ (389/612 cơ sở, chủ yếu là các nhà hàng, quán cà phê hiện đại và khách sạn cao tầng), trong khi Quận Phú Xuân ở bờ Bắc tập trung dày đặc các di tích triều Nguyễn và các quán ẩm thực truyền thống lâu đời, chiếm 30,07\% (184/612 cơ sở). Sự phân bố này được trực quan hóa chi tiết thông qua biểu đồ cơ cấu tại Hình \ref{fig:hue-places-category}.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.75\textwidth]{img/hue_places_category.png}
+\includegraphics[width=0.84\textwidth]{img/hue_places_category.png}
 \caption{Cơ cấu phân bố các danh mục địa điểm du lịch và dịch vụ tại thành phố Huế}
 \label{fig:hue-places-category}
 \end{figure}
 
-Từ Hình \ref{fig:hue-places-category}, sự áp đảo của phân khúc ẩm thực (chiếm gần 80\% tổng số cơ sở dịch vụ) khẳng định vị thế của Huế như một kinh đô ẩm thực hàng đầu Việt Nam. Đi sâu vào phân tích 44.355 bài nhận xét, kết quả khai phá dữ liệu đã bóc tách được tần suất nhắc đến của các món ăn đặc sản tiêu biểu nhất tại Huế, được tổng hợp trên biểu đồ Hình \ref{fig:top10-dishes-hue}.
+Từ Hình \ref{fig:hue-places-category}, sự áp đảo của phân khúc ẩm thực (chiếm gần 80\% tổng số cơ sở dịch vụ) phản ánh mật độ dịch vụ ăn uống dày đặc tại Thành phố Huế. Đi sâu vào phân tích 44.355 bài nhận xét, kết quả khai phá dữ liệu đã bóc tách được tần suất nhắc đến của các món ăn đặc sản tiêu biểu nhất tại Huế, được tổng hợp trên biểu đồ Hình \ref{fig:top10-dishes-hue}.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.82\textwidth]{img/top10_dishes_hue.png}
+\includegraphics[width=0.84\textwidth]{img/top10_dishes_hue.png}
 \caption{Top 10 món ăn đặc sản Huế được du khách nhắc đến nhiều nhất trong tập ngữ liệu}
 \label{fig:top10-dishes-hue}
 \end{figure}
-Quan sát Hình \ref{fig:top10-dishes-hue}, Bún bò Huế dẫn đầu áp đảo về số lượt bảo chứng với gần 1.200 lượt nhắc đến tích cực (chính xác 1.184 lượt), tiếp theo sau lần lượt là Nem lụi Huế, Bánh bèo Huế, Bánh bột lọc Huế, Chè bắp Cồn Hến, Cơm hến Huế, Bánh nậm và Bánh khoái. Sự định lượng khách quan này cung cấp cơ sở dữ liệu xác thực để hệ thống tự động ưu tiên gợi ý đúng những món ăn đặc sản tiêu biểu nhất của Cố đô khi du khách đưa ra các câu hỏi mở về ẩm thực.
+Quan sát Hình \ref{fig:top10-dishes-hue}, tính trên các món đặc sản gốc Cố đô Huế trong tập dữ liệu đánh giá, Bún bò Huế dẫn đầu áp đảo về số lượt nhắc đến tích cực (chính xác 1.194 lượt), tiếp theo sau lần lượt là Nem lụi Huế, Bánh bèo Huế, Bánh bột lọc Huế, Chè bắp Cồn Hến, Cơm hến Huế, Bánh nậm và Bánh khoái. Sự định lượng khách quan này cung cấp cơ sở dữ liệu xác thực để hệ thống tự động ưu tiên gợi ý đúng những món ăn đặc sản tiêu biểu nhất của Cố đô khi du khách đưa ra các câu hỏi mở về ẩm thực.
 
 \subsection*{1.4. Bộ từ điển Ẩm thực và Đặc sản Cố đô Huế}
 \phantomsection
@@ -162,10 +168,23 @@ Bánh bột lọc gói & Bánh truyền thống & banh loc, banh bot loc la chuo
 \end{tabularx}
 \end{table}
 
+Cấu trúc định danh tại Bảng \ref{tab:culinary-sample} cho thấy mỗi món đặc sản được ánh xạ kèm nhiều biến thể viết tắt, không dấu và tên địa phương quen thuộc (như ``\textit{banh loc}'', ``\textit{banh bot loc la chuoi}''), giúp bước đối sánh thực đơn ngầm trên dữ liệu nhận xét đa dạng tránh bỏ sót thực thể.
+
 
 \section*{2. Quy trình thu thập và Tiền xử lý dữ liệu}
 \phantomsection
 \addcontentsline{toc}{section}{2. Quy trình thu thập và Tiền xử lý dữ liệu}
+
+Để chuyển hóa dữ liệu thô phân tán từ nhiều nguồn thành hệ thống tri thức có cấu trúc phục vụ suy luận không gian và truy xuất đa phương thức, đề tài thiết kế quy trình thu thập và tiền xử lý dữ liệu khép kín gồm bốn giai đoạn nối tiếp (Hình~\ref{fig:data-preprocessing-pipeline}). Từ dữ liệu gốc thu thập qua TripAdvisor, OpenStreetMap, Google Maps và kho ảnh di sản, chuỗi xử lý lần lượt kiểm toán khuyết thiếu, lọc hộp giới hạn địa lý Huế, khử trùng lặp thực thể và phân nhánh biểu diễn thành Đồ thị Tri thức NetworkX, chỉ mục ngữ nghĩa văn bản cùng chỉ mục thị giác trên ChromaDB.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{img/data_preprocessing_pipeline.png}
+\caption{Quy trình thu thập, kiểm toán và tiền xử lý dữ liệu tổng thể tại địa bàn Thành phố Huế}
+\label{fig:data-preprocessing-pipeline}
+\end{figure}
+
+Theo sơ đồ tại Hình~\ref{fig:data-preprocessing-pipeline}, các bước chuẩn hóa dữ liệu không gian (hộp giới hạn, khử trùng lặp bán kính $d < 50\text{ m}$ và tái lập chỉ mục $\text{NEAR\_BY}$) đóng vai trò lọc sạch đầu vào trước khi phân nhánh sang tầng đồ thị và hai kho chỉ mục véc-tơ. Chi tiết từng giai đoạn được trình bày cụ thể trong các tiểu mục dưới đây.
 
 \subsection*{2.1. Quy trình Thu thập dữ liệu Tự động}
 \phantomsection
@@ -197,15 +216,15 @@ Bước 2 -- Kiểm toán tính hợp lệ của tọa độ trắc địa: Đ�
     \end{cases}
     \label{eq:bounding-box}
 \end{equation}
-Hộp giới hạn tại Công thức (\ref{eq:bounding-box}) ôm sát phạm vi địa lý của Thành phố Huế, trong đó kinh độ cực đông được khống chế chặt chẽ tại $108{,}15^{\circ}\text{E}$ (ngay đỉnh đèo Hải Vân tại $108{,}13^{\circ}\text{E}$) nhằm tránh nguy cơ chồng lấn sang địa phận thành phố Đà Nẵng (vốn nằm từ $108{,}18^{\circ}\text{E}$ đến $108{,}25^{\circ}\text{E}$). Đồng thời, hệ thống kết hợp bộ lọc nhãn địa giới hành chính thuộc địa bàn Thành phố Huế từ dữ liệu thuộc tính của OpenStreetMap và Google Maps để bảo đảm 100\% thực thể nằm đúng phạm vi nghiên cứu. Qua rà soát hậu kỳ trên 612 địa điểm tại Huế, nhóm nghiên cứu phát hiện và hiệu chỉnh 53 bản ghi có sai lệch tọa độ gốc từ dữ liệu thu thập tự động, gồm 9 điểm khuyết tọa độ $(0{,}0;\ 0{,}0)$, 8 điểm lệch sang địa bàn tỉnh khác hoặc ngoại ô cách xa tuyến đường thực tế, 16 điểm trùng lắp vào các cụm tọa độ đại diện giả (như khu vực Đại Nội hoặc điểm làm tròn trung tâm) và 20 điểm lệch trục đường nội đô. Sau khi hiệu chỉnh tọa độ chuẩn WGS84 cho toàn bộ các điểm này, ma trận cạnh lân cận không gian $\text{NEAR\_BY}$ được tái tính toán bằng cấu trúc chỉ mục không gian cKDTree, qua đó loại bỏ hoàn toàn các liên kết lân cận sai lệch (như việc kéo các cơ sở tại khu phố Tây Phú Hội hoặc phường Phú Bài vào vùng lân cận Đại Nội).
+Hộp giới hạn tại Công thức (\ref{eq:bounding-box}) ôm sát phạm vi địa lý của Thành phố Huế, trong đó kinh độ cực đông được khống chế chặt chẽ tại $108{,}15^{\circ}\text{E}$ (ngay đỉnh đèo Hải Vân tại $108{,}13^{\circ}\text{E}$) nhằm tránh nguy cơ chồng lấn sang địa phận thành phố Đà Nẵng (vốn nằm từ $108{,}18^{\circ}\text{E}$ đến $108{,}25^{\circ}\text{E}$). Đồng thời, hệ thống kết hợp bộ lọc nhãn địa giới hành chính thuộc địa bàn Thành phố Huế từ dữ liệu thuộc tính của OpenStreetMap và Google Maps để bảo đảm 100\% thực thể nằm đúng phạm vi nghiên cứu. Qua rà soát hậu kỳ trên 612 địa điểm tại Huế, nhóm nghiên cứu phát hiện và hiệu chỉnh 53 bản ghi có sai lệch tọa độ gốc từ dữ liệu thu thập tự động, gồm 9 điểm khuyết tọa độ $(0{,}0;\ 0{,}0)$, 8 điểm lệch sang địa bàn tỉnh khác hoặc ngoại ô cách xa tuyến đường thực tế, 16 điểm trùng lặp vào các cụm tọa độ đại diện giả (như khu vực Đại Nội hoặc điểm làm tròn trung tâm) và 20 điểm lệch trục đường nội đô. Sau khi hiệu chỉnh tọa độ chuẩn WGS84 cho toàn bộ các điểm này, ma trận cạnh lân cận không gian $\text{NEAR\_BY}$ được tái tính toán bằng cấu trúc chỉ mục không gian cKDTree, qua đó loại bỏ hoàn toàn các liên kết lân cận sai lệch (như việc kéo các cơ sở tại khu phố Tây Phú Hội hoặc phường Phú Bài vào vùng lân cận Đại Nội).
 
-Bước 3 -- Khử trùng lặp thực thể: Bằng cách kết hợp bán kính không gian nhỏ ($d < 50\text{ mét}$) với độ đo tương đồng chuỗi Levenshtein trên tên gọi chuẩn hóa, hệ thống đã loại bỏ các bản ghi trùng lặp trên địa bàn Huế từ nguồn hợp nhất OpenStreetMap và Google Maps ban đầu, thu được tập dữ liệu chuẩn hóa gồm 612 thực thể du lịch -- dịch vụ duy nhất tại Huế.
+Bước 3 -- Khử trùng lặp thực thể: Bằng cách kết hợp bán kính không gian nhỏ ($d < 50\text{ m}$) với độ đo tương đồng chuỗi Levenshtein trên tên gọi chuẩn hóa, hệ thống đã loại bỏ các bản ghi trùng lặp trên địa bàn Huế từ nguồn hợp nhất OpenStreetMap và Google Maps ban đầu, thu được tập dữ liệu chuẩn hóa gồm 612 thực thể du lịch -- dịch vụ duy nhất tại Huế.
 
 \subsection*{2.3. Phân mảnh Văn bản theo Đơn nguyên Ngữ nghĩa}
 \phantomsection
 \addcontentsline{toc}{subsection}{2.3. Phân mảnh Văn bản theo Đơn nguyên Ngữ nghĩa}
 
-Trong các bài nhận xét của du khách, một văn bản có thể kéo dài hàng nghìn từ và đề cập đồng thời đến nhiều khía cạnh khác nhau như chất lượng món ăn, thái độ phục vụ của nhân viên, giá cả và vị trí cảnh quan. Nếu áp dụng kỹ thuật cắt đoạn cố định theo số lượng ký tự thông thường của Naive RAG, một câu nhận xét về món ăn có thể bị cắt làm đôi, làm phân mảnh ngữ cảnh và giảm độ chính xác của mô hình nhúng véc-tơ.
+Trong các bài nhận xét của du khách, một văn bản có thể kéo dài vài trăm từ và đề cập đồng thời đến nhiều khía cạnh khác nhau như chất lượng món ăn, thái độ phục vụ của nhân viên, giá cả và vị trí cảnh quan. Nếu áp dụng kỹ thuật cắt đoạn cố định theo số lượng ký tự thông thường của Naive RAG, một câu nhận xét về món ăn có thể bị cắt làm đôi, làm phân mảnh ngữ cảnh và giảm độ chính xác của mô hình nhúng véc-tơ.
 
 Để khắc phục rào cản này, nghiên cứu phát triển quy trình phân mảnh văn bản theo đơn nguyên ngữ nghĩa (Atomic Chunking), được minh họa chi tiết trên Hình \ref{fig:atomic-chunking}.
 

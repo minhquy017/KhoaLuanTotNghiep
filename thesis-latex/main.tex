@@ -24,6 +24,7 @@
 \usepackage{tocloft}
 \usepackage{indentfirst}
 \usepackage[top=3cm, bottom=3cm, left=3cm, right=2cm]{geometry}
+\usepackage{xurl}
 \usepackage[unicode,hypertexnames=false,hidelinks]{hyperref}
 \usepackage{cite}
 \usepackage{tikz}
@@ -83,6 +84,8 @@
 \renewcommand{\cftsubsubsecaftersnum}{.}
 \setlength{\cftsubsubsecnumwidth}{1.8cm}
 \setlength{\cftsubsubsecindent}{2.2cm}
+\setlength{\cftfignumwidth}{1.35cm}
+\setlength{\cfttabnumwidth}{1.35cm}
 
 % Đổi tên các danh mục in hoa chuẩn HUET Mẫu 6, 8, 9
 \addto\captionsvietnamese{%
@@ -145,11 +148,13 @@
 \setcounter{page}{1}
 \renewcommand{\theequation}{\arabic{equation}}
 
-% Thiết lập đánh số Bảng và Hình liên tục xuyên suốt khóa luận (Hình 1..10, Bảng 1..13)
+% Thiết lập đánh số Bảng và Hình theo từng Phần/Chương chuẩn HUET 1967/HD-ĐHH (I.x, III.x, 1.x, 2.x, C.x)
 \counterwithout{figure}{chapter}
 \counterwithout{table}{chapter}
-\renewcommand{\thefigure}{\arabic{figure}}
-\renewcommand{\thetable}{\arabic{table}}
+\renewcommand{\thefigure}{I.\arabic{figure}}
+\renewcommand{\thetable}{I.\arabic{table}}
+\renewcommand{\theHfigure}{I.\arabic{figure}}
+\renewcommand{\theHtable}{I.\arabic{table}}
 \setcounter{table}{0}
 \setcounter{figure}{0}
 
