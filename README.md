@@ -30,6 +30,47 @@ Hệ thống kết hợp **Đồ thị Tri thức Không gian (Spatial Knowledge
 
 ---
 
+## 🖥️ Giao diện Thực nghiệm (Web Showcase)
+
+<p align="center">
+  <img src="thesis-latex/img/web_main_interface.png" alt="Giao diện chính Adaptive Web Studio Spatial GraphRAG Cố đô Huế" width="100%" />
+  <br>
+  <em><b>Adaptive Web Studio:</b> Bản đồ GIS tương tác (Leaflet), Trợ lý Hỏi đáp AI và Tiện ích Khí tượng Du lịch Huế thời gian thực.</em>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="thesis-latex/img/web_chat_spatial_rag.png" alt="Luồng suy luận Agentic Spatial GraphRAG và XAI" width="100%" />
+      <br>
+      <b>Hỏi đáp Spatial GraphRAG & Giải trình XAI</b><br>
+      <sub>Hiển thị trực quan 4 bước suy luận LangGraph + lọc bán kính không gian và độ tin cậy 94%.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="thesis-latex/img/web_route_itinerary_map.png" alt="Điều hướng tuyến tour tối ưu trên bản đồ OSRM" width="100%" />
+      <br>
+      <b>Định tuyến Tour Thông minh qua OSRM</b><br>
+      <sub>Vẽ tuyến đường thực tế qua từng điểm dừng (<code>A → 2 → 3 → 4</code>) bám sát mạng đường bộ & cầu sông Hương.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="thesis-latex/img/web_trip_budget.png" alt="Bảng dự toán ngân sách chuyến đi và vé tuyến gộp" width="100%" />
+      <br>
+      <b>Dự toán Ngân sách & Vé Tuyến Gộp Di tích</b><br>
+      <sub>Tự động khớp vé tuyến gộp ưu đãi (tiết kiệm 80.000–160.000 đ), bóc tách chi phí và xuất PDF A4.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="thesis-latex/img/web_heritage_passport.png" alt="Sổ tay Du lịch và Hộ chiếu Khám phá Di sản" width="100%" />
+      <br>
+      <b>Sổ tay Du lịch & Hộ chiếu Khám phá Di sản</b><br>
+      <sub>Theo dõi tiến độ check-in di sản theo cấp bậc và đồng bộ địa điểm yêu thích trên Cloud Firestore.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 🚀 Kết quả Thực nghiệm Nổi bật
 
 ### 1. Đối sánh Định lượng trên 100 Kịch bản Du lịch Huế (GPU NVIDIA Tesla T4 16GB)
