@@ -13,7 +13,7 @@ Nếu du khách hoặc các trợ lý ảo lập lịch trình di chuyển xen k
 
 Quy trình phân luồng và trải nghiệm thực tế của người dùng được mô tả trực quan trên Hình \ref{fig:user-scenario-flow}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.92\textwidth]{img/user_scenario_demo_flow.png}
 \caption{Kịch bản luồng tương tác và gợi ý lịch trình phân cụm không gian của hệ thống}
@@ -25,7 +25,7 @@ Từ luồng kịch bản tại Hình \ref{fig:user-scenario-flow}, giải thu�
 \subsection{Giải thuật tối ưu hóa lịch trình đa ngày}
 \label{subsec:ch2-algorithm}
 
-Thuật toán lập lịch trình tiếp nhận đầu vào gồm số ngày lưu trú $K \in \{1, 2, 3\}$, danh sách sở thích của du khách cùng tọa độ xuất phát từ cơ sở lưu trú. Quá trình tính toán vận hành tuần tự qua ba giai đoạn liên hoàn. Khởi đầu, hệ thống lựa chọn cụm không gian tối ưu cho từng ngày tham quan, trong đó các chuyến đi một ngày được ưu tiên phân bổ khám phá cụm bờ Bắc vào buổi sáng và cụm bờ Nam vào buổi chiều, còn các chuyến đi hai hoặc ba ngày sẽ gán trọn vẹn mỗi cụm địa lý cho một ngày độc lập. Sau khi xác lập tập hợp các điểm đến trong ngày, ở lõi lập lịch trình (\texttt{SpatialItineraryPlanner}), hệ thống tính khoảng cách kết nối và chọn quán ăn lân cận qua đồ thị Haversine (\texttt{NEAR\_BY} và \texttt{SERVES}); còn khi dẫn đường chi tiết cho du khách (tại nhánh điều hướng của \texttt{agent\_graph.py} và khi vẽ tuyến đa chặng trên bản đồ số Leaflet), hệ thống gọi công cụ Open Source Routing Machine (OSRM)~\cite{luxen2011osrm} trên mạng lưới OpenStreetMap (kèm hệ số quy đổi đường bộ dự phòng $1{,}6$ khi mất kết nối máy chủ định tuyến). So với khoảng cách trắc địa đường chim bay Haversine truyền thống $d_{\text{Haversine}}$, định tuyến đường bộ OSRM phản ánh hệ số uốn khúc đô thị tham chiếu ($\kappa = D_{\text{OSRM}} / d_{\text{Haversine}} \approx 1{,}35\text{--}1{,}42$) và điều hướng các phương tiện qua các cây cầu bắc qua sông Hương (cầu Dã Viên, cầu Phú Xuân, cầu Trường Tiền). Cuối cùng, hệ thống ghép nối ẩm thực tự động tại các mốc nghỉ trưa và buổi chiều bằng cách truy vấn đồng thời quan hệ lân cận $\text{NEAR\_BY}$ và quan hệ phục vụ món $\text{SERVES}$ đã xác thực cộng đồng trên Đồ thị Tri thức.
+Thuật toán lập lịch trình tiếp nhận đầu vào gồm số ngày lưu trú $K \in \{1, 2, 3\}$, danh sách sở thích của du khách cùng tọa độ xuất phát từ cơ sở lưu trú. Quá trình tính toán vận hành tuần tự qua ba giai đoạn liên hoàn. Khởi đầu, hệ thống lựa chọn cụm không gian tối ưu cho từng ngày tham quan, trong đó các chuyến đi một ngày được ưu tiên phân bổ khám phá cụm bờ Bắc vào buổi sáng và cụm bờ Nam vào buổi chiều, còn các chuyến đi hai hoặc ba ngày sẽ gán trọn vẹn mỗi cụm địa lý cho một ngày độc lập. Sau khi xác lập tập hợp các điểm đến trong ngày, ở tầng lõi lập lịch trình, hệ thống tính khoảng cách kết nối và chọn quán ăn lân cận qua đồ thị Haversine ($\text{NEAR\_BY}$ và $\text{SERVES}$); còn khi dẫn đường chi tiết cho du khách ở nhánh điều hướng tác tử và khi vẽ tuyến đa chặng trên bản đồ số, hệ thống gọi công cụ định tuyến đường bộ OSRM~\cite{luxen2011osrm} trên mạng lưới OpenStreetMap (kèm hệ số quy đổi đường bộ dự phòng $1{,}6$ khi mất kết nối máy chủ định tuyến). So với khoảng cách trắc địa đường chim bay Haversine truyền thống $d_{\text{Haversine}}$, định tuyến đường bộ OSRM phản ánh hệ số uốn khúc đô thị tham chiếu ($\kappa = D_{\text{OSRM}} / d_{\text{Haversine}} \approx 1{,}35\text{--}1{,}42$) và điều hướng các phương tiện qua các cây cầu bắc qua sông Hương (cầu Dã Viên, cầu Phú Xuân, cầu Trường Tiền). Cuối cùng, hệ thống ghép nối ẩm thực tự động tại các mốc nghỉ trưa và buổi chiều bằng cách truy vấn đồng thời quan hệ lân cận $\text{NEAR\_BY}$ và quan hệ phục vụ món $\text{SERVES}$ đã xác thực cộng đồng trên Đồ thị Tri thức.
 
 \section{Thiết lập thực nghiệm và Bộ dữ liệu kiểm thử chuẩn}
 \label{sec:ch2-setup}
@@ -35,24 +35,24 @@ Thuật toán lập lịch trình tiếp nhận đầu vào gồm số ngày lư
 
 Toàn bộ các thí nghiệm kiểm chứng định lượng được triển khai trên nền tảng tính toán Google Colab với cấu hình phần cứng: bộ xử lý đồ họa NVIDIA Tesla T4 trang bị 16~GB VRAM, bộ nhớ hệ thống 12,7~GB RAM, hệ điều hành Ubuntu Linux, môi trường thực thi Python 3.12 và máy chủ suy luận Ollama phiên bản 0.4.
 
-Mô hình nền tảng được sử dụng là mô hình thị giác -- ngôn ngữ lớn Qwen2.5-VL:7B (phiên bản định lượng Q4\_K\_M có dung lượng trọng số xấp xỉ 4,7~GB vận hành qua Ollama). Với dung lượng 16~GB VRAM của GPU NVIDIA Tesla T4, toàn bộ trọng số mô hình và bộ đệm ngữ cảnh (KV Cache) được nạp trọn vẹn trong bộ nhớ đồ họa mà không cần chia tải sang CPU; kiến trúc đóng gói qua Ollama không phụ thuộc API thương mại (Zero API Cost) và có thể triển khai tại chỗ trên máy chủ nội bộ khi đưa vào vận hành thực tế.
+Mô hình nền tảng được sử dụng là mô hình thị giác -- ngôn ngữ lớn Qwen2.5-VL:7B (phiên bản định lượng 4-bit có dung lượng trọng số xấp xỉ 4,7~GB vận hành qua Ollama). Với dung lượng 16~GB VRAM của GPU NVIDIA Tesla T4, toàn bộ trọng số mô hình và bộ đệm ngữ cảnh được nạp trọn vẹn trong bộ nhớ đồ họa mà không cần chia tải sang bộ xử lý trung tâm; kiến trúc đóng gói qua Ollama không phụ thuộc API thương mại và có thể triển khai tại chỗ trên máy chủ nội bộ khi đưa vào vận hành thực tế.
 
-\subsection{Bộ kiểm thử Benchmark 100 kịch bản du lịch Huế}
+\subsection{Bộ kiểm thử 100 kịch bản du lịch Huế}
 \label{subsec:ch2-benchmark-suite}
 
-Khác với các bộ dữ liệu kiểm thử hỏi đáp du lịch thông thường trên thế giới vốn chỉ tập trung vào sự tương đồng ngữ nghĩa từ vựng mà bỏ qua yếu tố không gian, nghiên cứu này xây dựng Bộ dữ liệu kiểm thử chuẩn (Benchmark Test Suite) gồm 100 kịch bản thực tế đại diện tại Cố đô Huế. Bộ kiểm thử được thiết kế dựa trên sự khảo sát hành vi truy vấn thực tế của du khách, mô phỏng các tình huống đời thực khi du khách di chuyển trong đô thị di sản đặc thù bị chia cắt bởi dòng sông Hương.
+Khác với các bộ dữ liệu kiểm thử hỏi đáp du lịch thông thường vốn chỉ tập trung vào sự tương đồng ngữ nghĩa từ vựng mà bỏ qua yếu tố không gian, nghiên cứu này xây dựng Bộ dữ liệu kiểm thử chuẩn gồm 100 kịch bản thực tế đại diện tại Cố đô Huế. Bộ kiểm thử được thiết kế dựa trên sự khảo sát hành vi truy vấn thực tế của du khách, mô phỏng các tình huống đời thực khi du khách di chuyển trong đô thị di sản đặc thù bị chia cắt bởi dòng sông Hương.
 
 Mỗi kịch bản trong bộ kiểm thử đòi hỏi hệ thống phải đồng thời giải quyết ba tầng bài toán kỹ thuật: bóc tách chính xác thực thể địa danh và món ăn đặc sản từ ngôn ngữ tự nhiên tiếng Việt; định vị và tra cứu đồ thị không gian trong bán kính vật lý cho phép; và lập luận đề xuất lời giải tối ưu không vi phạm các rào cản địa lý tự nhiên. Toàn bộ 100 kịch bản được phân bổ có chủ đích vào ba nhóm bài toán nghiệp vụ cốt lõi:
 
-Thứ nhất, Nhóm bài toán truy vấn ẩm thực kết hợp ràng buộc không gian (Spatial Culinary Retrieval -- từ TC-01 đến TC-40, gồm 40 kịch bản) nhằm đánh giá năng lực liên kết thực thể món ăn với các cơ sở ẩm thực lân cận trong bán kính đi bộ $d \le 1{,}5\text{ km}$, đồng thời kiểm tra khả năng khống chế hiện tượng gợi ý nhảy qua cầu Trường Tiền hay cầu Phú Xuân sang bờ đối diện. Nhóm này bao phủ đầy đủ các món đặc sản làm nên bản sắc ẩm thực Huế (Bún bò Huế, Cơm hến, Bánh bèo, Bánh nậm, Bánh lọc, Bánh khoái, Nem lụi, Chè hẻm, Chè heo quay, Bún mắm nêm, Bánh canh Nam Phổ, Vả trộn, Cơm chay Huế, Trà cung đình...) tại cả hai bờ sông Hương.
+Thứ nhất, Nhóm bài toán truy vấn ẩm thực kết hợp ràng buộc không gian (từ TC-01 đến TC-40, gồm 40 kịch bản) nhằm đánh giá năng lực liên kết thực thể món ăn với các cơ sở ẩm thực lân cận trong bán kính đi bộ $d \le 1{,}5\text{ km}$, đồng thời kiểm tra khả năng khống chế hiện tượng gợi ý nhảy qua cầu Trường Tiền hay cầu Phú Xuân sang bờ đối diện. Nhóm này bao phủ đầy đủ các món đặc sản làm nên bản sắc ẩm thực Huế (Bún bò Huế, Cơm hến, Bánh bèo, Bánh nậm, Bánh lọc, Bánh khoái, Nem lụi, Chè hẻm, Chè heo quay, Bún mắm nêm, Bánh canh Nam Phổ, Vả trộn, Cơm chay Huế, Trà cung đình...) tại cả hai bờ sông Hương.
 
-Thứ hai, Nhóm bài toán khám phá danh thắng không gian lân cận (Spatial POI Discovery -- từ TC-41 đến TC-75, gồm 35 kịch bản) hướng đến việc khám phá danh thắng không gian lân cận thông qua cơ chế duyệt đồ thị topo để xác định các điểm đến di sản, cảnh quan sinh thái hoặc làng nghề truyền thống nằm trên cùng trục giao thông quanh một điểm neo ban đầu. Nhóm bao phủ từ Quần thể di tích Kinh thành (Đại Nội, Bảo tàng Cổ vật Cung đình, Cửa Thượng Tứ, Kỳ Đài), hệ thống Lăng tẩm triều Nguyễn (Lăng Gia Long, Minh Mạng, Thiệu Trị, Tự Đức, Đồng Khánh, Khải Định), danh lam cổ tự (Chùa Thiên Mụ, Từ Hiếu, Báo Quốc, Huyền Không Sơn Thượng), đến các danh thắng sinh thái và làng nghề ngoại ô (Đồi Vọng Cảnh, Đồi Thiên An, Rú Chá, Đầm Chuồn -- Phá Tam Giang, Làng hương Thủy Xuân, Làng hoa Thủy Biều, Cầu ngói Thanh Toàn, Làng gốm Phước Tích...).
+Thứ hai, Nhóm bài toán khám phá danh thắng không gian lân cận (từ TC-41 đến TC-75, gồm 35 kịch bản) hướng đến việc khám phá danh thắng không gian lân cận thông qua cơ chế duyệt đồ thị tô-pô để xác định các điểm đến di sản, cảnh quan sinh thái hoặc làng nghề truyền thống nằm trên cùng trục giao thông quanh một điểm neo ban đầu. Nhóm bao phủ từ Quần thể di tích Kinh thành (Đại Nội, Bảo tàng Cổ vật Cung đình, Cửa Thượng Tứ, Kỳ Đài), hệ thống Lăng tẩm triều Nguyễn (Lăng Gia Long, Minh Mạng, Thiệu Trị, Tự Đức, Đồng Khánh, Khải Định), danh lam cổ tự (Chùa Thiên Mụ, Từ Hiếu, Báo Quốc, Huyền Không Sơn Thượng), đến các danh thắng sinh thái và làng nghề ngoại ô (Đồi Vọng Cảnh, Đồi Thiên An, Rú Chá, Đầm Chuồn -- Phá Tam Giang, Làng hương Thủy Xuân, Làng hoa Thủy Biều, Cầu ngói Thanh Toàn, Làng gốm Phước Tích...).
 
-Thứ ba, Nhóm bài toán lập lịch trình du lịch tổng hợp (Multi-day \& Half-day Itinerary Planning -- từ TC-76 đến TC-100, gồm 25 kịch bản) giải quyết bài toán lập lịch trình du lịch đa ngày tổng hợp dựa trên mô hình Orienteering Problem, kết hợp phân cụm địa lý hai bờ sông Hương và ghép nối các bữa ăn đặc sản chuẩn vị cho các khung thời gian linh hoạt từ tour nửa ngày (ngắm hoàng hôn, ẩm thực đêm) đến các tour 1 ngày, 2 ngày, 3 ngày cho đa dạng đối tượng du khách (cặp đôi, gia đình, thanh niên trải nghiệm).
+Thứ ba, Nhóm bài toán lập lịch trình du lịch tổng hợp (từ TC-76 đến TC-100, gồm 25 kịch bản) giải quyết bài toán lập lịch trình du lịch đa ngày tổng hợp dựa trên mô hình tối ưu hành trình có ràng buộc, kết hợp phân cụm địa lý hai bờ sông Hương và ghép nối các bữa ăn đặc sản chuẩn vị cho các khung thời gian linh hoạt từ tour nửa ngày (ngắm hoàng hôn, ẩm thực đêm) đến các tour 1 ngày, 2 ngày, 3 ngày cho đa dạng đối tượng du khách (cặp đôi, gia đình, thanh niên trải nghiệm).
 
 Để minh họa cấu trúc chi tiết của bộ dữ liệu, Bảng \ref{tab:benchmark-suite-specs} trình bày đặc tả 6 kịch bản đại diện tiêu biểu trích xuất từ 3 nhóm bài toán của bộ 100 kịch bản kiểm thử chuẩn (toàn văn 100 kịch bản được lưu trữ trong cơ sở dữ liệu kiểm thử và tóm lược tại Phụ lục A).
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Đặc tả 6 kịch bản đại diện tiêu biểu trong Bộ dữ liệu kiểm thử chuẩn 100 kịch bản du lịch Huế}
 \label{tab:benchmark-suite-specs}
@@ -90,37 +90,37 @@ Thứ ba, đối với nhóm bài toán lập lịch trình đa ngày (tiêu bi�
 \subsection{Hệ thống các mô hình đối chuẩn và Tiêu chí đo lường}
 \label{subsec:ch2-metrics}
 
-Nghiên cứu tiến hành đo lường và đối sánh định lượng giữa ba phương pháp đại diện gồm mô hình suy luận trực tiếp Qwen2.5-VL:7B không có cơ chế tăng cường tri thức (Zero-shot LLM), hệ thống RAG véc-tơ truyền thống kết hợp ChromaDB dựa trên độ đo tương đồng Cosine (Naive RAG), và giải pháp đề xuất Spatial GraphRAG kết hợp Đồ thị Tri thức Không gian với máy trạng thái LangGraph.
+Nghiên cứu tiến hành đo lường và đối sánh định lượng giữa ba phương pháp đại diện gồm mô hình ngôn ngữ lớn hoạt động độc lập (Zero-shot LLM), hệ thống RAG véc-tơ truyền thống dựa trên độ đo tương đồng cô-sin với ChromaDB (Naive RAG), và giải pháp đề xuất Spatial GraphRAG kết hợp Đồ thị Tri thức Không gian với máy trạng thái LangGraph.
 
-Hiệu năng của từng phương pháp được phân tích chi tiết dựa trên sáu chỉ số định lượng trọng tâm. Về độ tin cậy tri thức, nghiên cứu đo lường tỷ lệ thực thể đối chiếu được với cơ sở dữ liệu địa phương (Grounding Rate) và tỷ lệ thực thể ngoài danh mục hoặc địa danh bịa đặt (Hallucination Rate). Về tính chính xác không gian, hệ thống đánh giá tỷ lệ vi phạm ngưỡng cự ly $d_{\max}$ gán theo từng kịch bản (Spatial Violation Rate -- mặc định $1{,}5\text{ km}$ cho nhóm ẩm thực nội đô và theo định mức từng ca tại Phụ lục A) cùng khoảng cách trắc địa trung bình đến điểm neo Anchor POI trên các gợi ý lân cận. Mức độ phù hợp ẩm thực (Dish Alignment Rate) được đo bằng tỷ lệ quán ăn gợi ý thực sự phục vụ đúng món đặc sản yêu cầu (kiểm chứng qua cạnh $\text{SERVES}$ trên đồ thị hoặc thông tin thực tế đã xác minh của cơ sở ẩm thực đó đối với các mô hình baseline), kết hợp cùng thời gian đáp ứng trung bình tính bằng giây (Inference Latency).
+Hiệu năng của từng phương pháp được phân tích chi tiết dựa trên sáu chỉ số định lượng trọng tâm. Về độ tin cậy tri thức, nghiên cứu đo lường tỷ lệ thực thể đối chiếu được với cơ sở dữ liệu địa phương (Grounding Rate) và tỷ lệ thực thể ngoài danh mục hoặc địa danh bịa đặt (Hallucination Rate). Về tính chính xác không gian, hệ thống đánh giá tỷ lệ vi phạm ngưỡng cự ly $d_{\max}$ gán theo từng kịch bản (Spatial Violation Rate -- mặc định $1{,}5\text{ km}$ cho nhóm ẩm thực nội đô và theo định mức từng ca tại Phụ lục A) cùng khoảng cách trắc địa trung bình đến điểm neo trên các gợi ý lân cận. Mức độ phù hợp ẩm thực (Dish Alignment Rate) được đo bằng tỷ lệ quán ăn gợi ý thực sự phục vụ đúng món đặc sản yêu cầu (kiểm chứng qua cạnh $\text{SERVES}$ trên đồ thị hoặc thông tin thực tế đã xác minh của cơ sở ẩm thực đó đối với các mô hình đối sánh), kết hợp cùng thời gian đáp ứng trung bình tính bằng giây.
 
 \subsection{Bảng kết quả đối sánh định lượng và Phân tích chuyên sâu}
 \label{subsec:ch2-benchmark-table}
 
 Kết quả thực nghiệm đối sánh định lượng chi tiết giữa ba phương pháp trên toàn bộ 100 kịch bản kiểm thử được tổng hợp tại Bảng \ref{tab:benchmark-results}.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Bảng đối sánh hiệu năng định lượng giữa các phương pháp trên bộ Benchmark 100 kịch bản du lịch Huế}
 \label{tab:benchmark-results}
 \small
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c c}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{2.35cm} >{\centering\arraybackslash}p{2.65cm} >{\centering\arraybackslash}p{2.75cm}}
 \hline
 \textbf{Chỉ số đánh giá định lượng} & \textbf{Zero-shot LLM} & \textbf{Naive RAG (Vector)} & \textbf{Spatial GraphRAG} \\
 \hline
-Grounding Rate (\%) $\uparrow$ & 85,8\% & 76,0\% & \textbf{100,0\%} \\
-Hallucination Rate (\%) $\downarrow$ & 14,3\% & 24,0\% & \textbf{0,0\%} \\
-Spatial Violation Rate (\%) $\downarrow$ & 39,1\% & 39,1\% & \textbf{0,0\%} \\
-Cự ly trung bình đến Anchor (km) $\downarrow$ & 22,2 km & 42,3 km & \textbf{1,2 km} \\
-Dish Alignment Rate (\%) $\uparrow$ & 56,9\% & 56,2\% & \textbf{62,5\%} \\
-Thời gian đáp ứng (Latency) $\downarrow$ & 2,0s & 1,6s & \textbf{7,7s} \\
+Grounding Rate (\%)~$\uparrow$ & 85,8\% & 76,0\% & \textbf{100,0\%} \\
+Hallucination Rate (\%)~$\downarrow$ & 14,3\% & 24,0\% & \textbf{0,0\%} \\
+Spatial Violation Rate (\%)~$\downarrow$ & 39,1\% & 39,1\% & \textbf{0,0\%} \\
+Cự ly trung bình đến Anchor (km)~$\downarrow$ & 22,2 km & 42,3 km & \textbf{1,2 km} \\
+Dish Alignment Rate (\%)~$\uparrow$ & 56,9\% & 56,2\% & \textbf{62,5\%} \\
+Thời gian đáp ứng (Latency)~$\downarrow$ & 2,0s & 1,6s & \textbf{7,7s} \\
 \hline
 \end{tabularx}
 \end{table}
 
 Sự so sánh trực quan đa chiều giữa các phương pháp được thể hiện rõ nét qua biểu đồ đối sánh tại Hình \ref{fig:benchmark-comparison}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.88\textwidth]{img/benchmark_spatial_comparison.png}
 \caption{Biểu đồ đối sánh định lượng các chỉ số hiệu năng giữa Zero-shot LLM, Naive RAG và Spatial GraphRAG}
@@ -129,19 +129,19 @@ Sự so sánh trực quan đa chiều giữa các phương pháp được thể 
 
 Từ kết quả thực nghiệm tại Bảng \ref{tab:benchmark-results} và biểu đồ đối sánh trên Hình \ref{fig:benchmark-comparison}, nghiên cứu rút ra ba nhận định chính. Trước hết, về độ tin cậy thực thể, mô hình Zero-shot ghi nhận tỷ lệ địa danh ngoài cơ sở dữ liệu ở mức 14,3\% (giá trị gốc 14,25\% so với 85,75\% Grounding) và Naive RAG ở mức 24,0\% do nhiễu ngữ cảnh từ các đoạn nhận xét ở địa bàn khác; trong khi đó, Spatial GraphRAG duy trì tỷ lệ thực thể xác thực 100,0\% (không phát sinh tên quán ngoài đồ thị) trên các kịch bản thuộc phạm vi tri thức nội bộ nhờ cơ chế thiết kế khóa chặt đầu ra vào tập ứng viên thực thể đã xác minh tọa độ trên đồ thị. Tiếp theo, về ràng buộc cự ly, tỷ lệ vi phạm ngưỡng không gian giảm từ 39,1\% ở cả Zero-shot và Naive RAG (cách đo tính tỷ lệ địa điểm vượt ngưỡng $d_{\max}$ trên từng kịch bản rồi lấy trung bình cộng trên toàn bộ 100 kịch bản; trên tập kiểm thử, hai phương pháp đạt giá trị gốc lần lượt là 39,118\% và 39,116\%, cùng làm tròn hai chữ số về 39,12\% từ hai phân bố lỗi khác nhau: Zero-shot phát sinh lỗi trên 58/100 ca với tỷ lệ trung bình theo 3 nhóm lần lượt là 49,1\% / 34,9\% / 29,1\%, còn Naive RAG phát sinh lỗi trên 59/100 ca ở mức 52,8\% / 33,9\% / 24,5\% và kéo các bài đánh giá ở xa làm cự ly trung bình vọt lên 42,3~km) xuống 0,0\% ở Spatial GraphRAG, với cự ly trung bình đạt 1,2~km (1,24~km) nhờ lọc topo $\text{NEAR\_BY}$ và loại bỏ hoàn toàn lỗi điều hướng chéo bờ sông Hương. Cuối cùng, việc tích hợp tri thức thực đơn ngầm giúp Spatial GraphRAG đạt tỷ lệ khớp món đặc sản 62,5\%, cao hơn mức 56,9\% của Zero-shot và 56,2\% của Naive RAG. Cần lưu ý rằng Zero-shot vẫn đạt 56,9\% nhờ mô hình nêu trực tiếp các quán ăn biểu tượng ở trung tâm từ trí nhớ tiền huấn luyện, nhưng phải đánh đổi bằng 39,1\% vi phạm không gian; ngược lại, trong 37,5\% kịch bản biên ngoại ô của Spatial GraphRAG (như Lăng Gia Long, rừng ngập mặn Rú Chá, đồi Vọng Cảnh -- nơi không tồn tại cơ sở phục vụ đúng món đặc sản hiếm trong bán kính $d \le 1{,}5\text{ km}$), hệ thống ưu tiên giữ kỷ luật cự ly thay vì phá vỡ bán kính đi bộ để gợi ý quán ở xa. Thời gian đáp ứng trung bình của Spatial GraphRAG là 7,7 giây (7,68 giây), phản ánh đúng chi phí suy luận đa bước (bóc tách thực thể, truy vấn đồ thị, chấm điểm tin cậy và sinh câu trả lời tiếng Việt có cấu trúc) khi vận hành mô hình 7B trên GPU NVIDIA Tesla T4 (16~GB VRAM).
 
-\subsection{Đánh giá Thực nghiệm Nhận diện Điểm mốc Thị giác (Visual Landmark Recognition)}
+\subsection{Đánh giá Thực nghiệm Nhận diện Điểm mốc Thị giác}
 \label{subsec:ch2-visual-evaluation}
 
-Để kiểm chứng tính hiệu quả của phân hệ nhận diện đa phương thức và ngăn ngừa rủi ro rò rỉ dữ liệu kiểm thử (Data Leakage hay Train-on-Test), nghiên cứu thiết lập quy trình thực nghiệm dựa trên phương pháp Kiểm định chéo loại từng phần tử (Leave-One-Out Cross-Validation -- LOOCV) trên bộ dữ liệu hình ảnh gồm 77 ảnh mẫu chụp thực địa tại 25 danh lam thắng cảnh và di tích Cố đô Huế. Trong giao thức LOOCV, với mỗi ảnh truy vấn kiểm thử $x_i$ ($i = 1, \dots, 77$), véc-tơ đặc trưng của chính ảnh $x_i$ sẽ bị loại bỏ tạm thời khỏi không gian tìm kiếm của ChromaDB collection \texttt{hue\_landmarks\_visual}; mô hình chỉ thực hiện truy vấn $k$ láng giềng gần nhất ($k$-NN) với 76 hình ảnh còn lại trong tập dữ liệu. Hiệu năng nhận diện được định lượng qua độ chính xác Top-1 (Top-1 Accuracy), độ chính xác Top-3 (Top-3 Accuracy) và thời gian trích xuất véc-tơ trung bình, được tổng hợp chi tiết tại Bảng \ref{tab:visual-benchmark-results}.
+Để kiểm chứng tính hiệu quả của phân hệ nhận diện đa phương thức và ngăn ngừa rủi ro rò rỉ dữ liệu kiểm thử, nghiên cứu thiết lập quy trình thực nghiệm dựa trên phương pháp Kiểm định chéo loại từng phần tử (LOOCV) trên bộ dữ liệu hình ảnh gồm 77 ảnh mẫu chụp thực địa tại 25 danh lam thắng cảnh và di tích Cố đô Huế. Trong giao thức LOOCV, với mỗi ảnh truy vấn kiểm thử $x_i$ ($i = 1, \dots, 77$), véc-tơ đặc trưng của chính ảnh $x_i$ sẽ bị loại bỏ tạm thời khỏi không gian tìm kiếm chỉ mục thị giác trong cơ sở dữ liệu ChromaDB; mô hình chỉ thực hiện truy vấn $k$ láng giềng gần nhất với 76 hình ảnh còn lại trong tập dữ liệu. Hiệu năng nhận diện được định lượng qua độ chính xác Top-1, độ chính xác Top-3 và thời gian trích xuất véc-tơ trung bình, được tổng hợp chi tiết tại Bảng \ref{tab:visual-benchmark-results}.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Kết quả đánh giá định lượng phân hệ Nhận diện Điểm mốc Thị giác đa phương thức (Giao thức LOOCV)}
 \label{tab:visual-benchmark-results}
 \footnotesize
 \singlespacing
 \renewcommand{\arraystretch}{1.0}
-\begin{tabularx}{\textwidth}{l c c c X}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.3cm} >{\centering\arraybackslash}p{1.65cm} >{\centering\arraybackslash}p{1.75cm} >{\centering\arraybackslash}p{1.75cm} >{\raggedright\arraybackslash}X}
 \hline
 \textbf{Nhóm di tích kiểm thử} & \textbf{Số lượng ảnh} & \textbf{Top-1 Acc (\%)} & \textbf{Top-3 Acc (\%)} & \textbf{Độ tương đồng Cosine trung bình} \\
 \hline
@@ -160,9 +160,9 @@ Số liệu thực nghiệm tại Bảng \ref{tab:visual-benchmark-results} cho 
 \subsection{Đánh giá Hiệu quả Định tuyến Đường bộ OSRM và Tối ưu hóa Ngân sách}
 \label{subsec:ch2-budget-osrm-evaluation}
 
-Ở tầng dẫn đường và trực quan hóa bản đồ, nghiên cứu tích hợp công cụ OSRM (\texttt{router.project-osrm.org}) dựa trên mạng lưới OpenStreetMap để thay thế đường nối thẳng Haversine giữa hai điểm xuất phát và đích đến. So với đường chim bay vốn có thể cắt ngang tường thành Đại Nội hoặc băng qua khúc sông không có cầu, lộ trình OSRM điều hướng phương tiện bám sát mạng lưới đường phố và các cây cầu hợp lệ bắc qua sông Hương (cầu Phú Xuân, Trường Tiền, Dã Viên), phản ánh hệ số uốn khúc đô thị tham chiếu $\kappa \in [1{,}35; 1{,}42]$ (mức điển hình $\kappa \approx 1{,}38$ trên các tuyến nội đô qua sông, và sử dụng hệ số quy đổi dự phòng $1{,}60$ khi mất kết nối tới máy chủ OSRM) để ước lượng thời gian di chuyển sát thực tế hơn.
+Ở tầng dẫn đường và trực quan hóa bản đồ, nghiên cứu tích hợp công cụ định tuyến đường bộ OSRM dựa trên mạng lưới OpenStreetMap để thay thế đường nối thẳng Haversine giữa hai điểm xuất phát và đích đến. So với đường chim bay vốn có thể cắt ngang tường thành Đại Nội hoặc băng qua khúc sông không có cầu, lộ trình OSRM điều hướng phương tiện bám sát mạng lưới đường phố và các cây cầu hợp lệ bắc qua sông Hương (cầu Phú Xuân, Trường Tiền, Dã Viên), phản ánh hệ số uốn khúc đô thị tham chiếu $\kappa \in [1{,}35; 1{,}42]$ (mức điển hình $\kappa \approx 1{,}38$ trên các tuyến nội đô qua sông, và sử dụng hệ số quy đổi dự phòng $1{,}60$ khi mất kết nối tới máy chủ định tuyến) để ước lượng thời gian di chuyển sát thực tế hơn.
 
-Về khía cạnh kinh tế, công cụ Dự toán Ngân sách Chuyến đi (Trip Budget Calculator) đã phát huy tối đa lợi thế khi áp dụng trên các kịch bản lập lịch trình đa ngày. Trong kịch bản tour 2 ngày (TC-77), hệ thống tự động nhận diện tuyến tham quan gồm ba di tích Đại Nội, Lăng Tự Đức và Lăng Khải Định, từ đó kích hoạt chính sách vé gộp tuyến ưu đãi 420.000 VNĐ thay vì mua vé đơn lẻ với tổng giá 500.000 VNĐ. Sự tối ưu hóa tự động này giúp du khách tiết kiệm trực tiếp 80.000 VNĐ (tương đương 16,0\% chi phí vé tham quan), đồng thời cung cấp bảng dự toán chi tiết về ngân sách ăn uống, thuê xe máy và lưu trú, củng cố tính thực tiễn cao của khóa luận trong việc hỗ trợ du khách lên kế hoạch tài chính chi tiết.
+Về khía cạnh kinh tế, công cụ Dự toán Ngân sách Chuyến đi đã phát huy tối đa lợi thế khi áp dụng trên các kịch bản lập lịch trình đa ngày. Trong kịch bản tour 2 ngày (TC-77), hệ thống tự động nhận diện tuyến tham quan gồm ba di tích Đại Nội, Lăng Tự Đức và Lăng Khải Định, từ đó kích hoạt chính sách vé gộp tuyến ưu đãi 420.000 VNĐ thay vì mua vé đơn lẻ với tổng giá 500.000 VNĐ. Sự tối ưu hóa tự động này giúp du khách tiết kiệm trực tiếp 80.000 VNĐ (tương đương 16,0\% chi phí vé tham quan), đồng thời cung cấp bảng dự toán chi tiết về ngân sách ăn uống, thuê xe máy và lưu trú, củng cố tính thực tiễn cao của khóa luận trong việc hỗ trợ du khách lên kế hoạch tài chính chi tiết.
 
 \section{Hiện thực hóa Cổng API RESTful và Sẵn sàng Tích hợp Hue-S}
 \label{sec:ch2-api-hues}
@@ -170,13 +170,12 @@ Về khía cạnh kinh tế, công cụ Dự toán Ngân sách Chuyến đi (Tri
 \subsection{Kiến trúc Cổng API chuẩn hóa trên FastAPI}
 \label{subsec:ch2-api-architecture}
 
-Nhằm chuyển giao kết quả nghiên cứu thành một sản phẩm phần mềm có tính ứng dụng thực tiễn cao, hệ thống được đóng gói thành Cổng API RESTful chuẩn công nghiệp bằng thư viện FastAPI. Cổng API cung cấp hệ thống điểm cuối chuyên biệt bao gồm: điểm cuối \texttt{/api/v1/chat} và luồng truyền phát thời gian thực \texttt{/api/v1/chat/stream} (Server-Sent Events) tiếp nhận câu hỏi tự nhiên và ảnh chụp thực địa (\texttt{image\_base64}) để thực thi nhận diện điểm mốc di sản đa phương thức bằng CLIP ViT-B/32, kích hoạt tìm kiếm lân cận và phản hồi văn bản đã được neo giữ tri thức kèm danh sách tọa độ địa lý; điểm cuối \texttt{/api/v1/itinerary} tự động khởi tạo cấu trúc lịch trình tối ưu theo từng buổi dựa trên quỹ thời gian và sở thích cá nhân để chuyển giao cho bộ dự toán ngân sách lộ trình (vé tham quan theo chính sách vé gộp di tích, lưu trú, ăn uống và đi lại); điểm cuối \texttt{/api/v1/kg/places/nearby} phục vụ tra cứu tức thời các dịch vụ ẩm thực và tham quan trong bán kính định sẵn quanh tọa độ người dùng; điểm cuối \texttt{/api/v1/kg/dishes/search} tra cứu các cơ sở ẩm thực bảo chứng phục vụ món đặc sản; cùng điểm cuối \texttt{/api/v1/kg/place/detail} truy xuất hồ sơ chuyên sâu 1-hop trên Đồ thị Tri thức Không gian.
-
-Dữ liệu đầu ra của Cổng API tuân thủ nghiêm ngặt chuẩn GeoJSON, trả về mảng tọa độ các điểm đến theo thứ tự (Polyline Coordinate Array). Thiết kế này cho phép các ứng dụng giao diện phía người dùng (Frontend Web hoặc Mobile) có thể dễ dàng vẽ trực tiếp tuyến đường di chuyển lên nền bản đồ số vệ tinh mà không cần qua bất kỳ bước tiền xử lý phức tạp nào.
+Nhằm chuyển giao kết quả nghiên cứu thành một sản phẩm phần mềm có tính ứng dụng thực tiễn cao, hệ thống được đóng gói thành Cổng API RESTful chuẩn công nghiệp bằng thư viện FastAPI. Cổng API cung cấp hệ thống điểm cuối chuyên biệt bao gồm: điểm cuối \texttt{/api/v1/chat} và luồng truyền phát thời gian thực \texttt{/api/v1/chat/stream} theo giao thức SSE tiếp nhận câu hỏi tự nhiên cùng dữ liệu ảnh chụp thực địa mã hóa văn bản để thực thi nhận diện điểm mốc di sản đa phương thức bằng CLIP ViT-B/32, kích hoạt tìm kiếm lân cận và phản hồi nội dung đã được neo giữ tri thức kèm danh sách tọa độ địa lý; điểm cuối \texttt{/api/v1/itinerary} tự động khởi tạo cấu trúc lịch trình tối ưu theo từng buổi dựa trên quỹ thời gian và sở thích cá nhân để chuyển giao cho bộ dự toán ngân sách lộ trình (vé tham quan theo chính sách vé gộp di tích, lưu trú, ăn uống và đi lại); điểm cuối \texttt{/api/v1/kg/places/nearby} phục vụ tra cứu tức thời các dịch vụ ẩm thực và tham quan trong bán kính định sẵn quanh tọa độ người dùng; điểm cuối \texttt{/api/v1/kg/dishes/search} tra cứu các cơ sở ẩm thực bảo chứng phục vụ món đặc sản; cùng điểm cuối \texttt{/api/v1/kg/place/detail} truy xuất hồ sơ chuyên sâu trên Đồ thị Tri thức Không gian.
+Dữ liệu đầu ra của Cổng API tuân thủ nghiêm ngặt chuẩn GeoJSON, trả về chuỗi tọa độ các điểm đến theo đúng thứ tự hành trình. Thiết kế này cho phép các ứng dụng giao diện phía người dùng trên nền tảng web hoặc di động dễ dàng vẽ trực tiếp tuyến đường di chuyển lên bản đồ số mà không cần qua bước tiền xử lý phức tạp nào.
 
 \subsection{Kịch bản tích hợp vào Hệ sinh thái Đô thị Thông minh Hue-S}
 \label{subsec:ch2-hues-integration}
 
 Nền tảng Hue-S~\cite{hues2024} là ứng dụng di động công dân số chính thức của Thành phố Huế phục vụ người dân và du khách. Ở phạm vi hiện tại của khóa luận, hệ thống mới dừng ở nguyên mẫu thử nghiệm độc lập và chưa kết nối vào hạ tầng vận hành của Hue-S; tuy nhiên, việc đóng gói Cổng API chuẩn mở giúp phác thảo kịch bản định hướng tích hợp vào phân hệ ``Du lịch Huế'' trong các bước triển khai tiếp theo:
 
-Trong kịch bản kết nối định hướng đó, khi người dùng mở phân hệ du lịch trên Hue-S tại bất kỳ vị trí nào ở Huế, ứng dụng có thể gọi tính năng ``Trợ lý ảo Du lịch Cố đô'' qua API để lấy tọa độ GPS hiện tại làm Anchor POI, qua đó gợi ý các quán ăn đặc sản và di tích văn hóa trong bán kính đi bộ lân cận. Ngoài ra, dữ liệu thống kê nhu cầu tra cứu theo cụm di sản còn đóng vai trò thông tin tham khảo hỗ trợ Trung tâm Giám sát Điều hành Đô thị Thông minh (IOC) Thành phố Huế theo dõi xu hướng tham quan và điều tiết dòng khách hợp lý vào các dịp lễ hội.
+Trong kịch bản kết nối định hướng đó, khi người dùng mở phân hệ du lịch trên Hue-S tại bất kỳ vị trí nào ở Huế, ứng dụng có thể gọi tính năng ``Trợ lý ảo Du lịch Cố đô'' qua API để lấy tọa độ GPS hiện tại làm điểm neo tham chiếu, qua đó gợi ý các quán ăn đặc sản và di tích văn hóa trong bán kính đi bộ lân cận. Ngoài ra, dữ liệu thống kê nhu cầu tra cứu theo cụm di sản còn đóng vai trò thông tin tham khảo hỗ trợ Trung tâm Giám sát Điều hành Đô thị Thông minh Thành phố Huế theo dõi xu hướng tham quan và điều tiết dòng khách hợp lý vào các dịp lễ hội.
