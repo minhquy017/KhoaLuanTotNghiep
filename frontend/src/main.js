@@ -2457,14 +2457,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     const openProfileModal = () => {
       closeUserPopover();
       const currentUser = window.authController?.currentUser;
-      const displayName = currentUser?.displayName || localStorage.getItem('hue_demo_user_name') || 'Minh Quý - DEMO';
-      const email = currentUser?.email || 'minhquy017@gmail.com';
+      const displayName = currentUser?.displayName || localStorage.getItem('hue_demo_user_name') || 'Khách tham quan';
+      const email = currentUser?.email || 'Chưa đăng nhập';
       const photoURL = currentUser?.photoURL || null;
 
       if (nameEl) nameEl.textContent = displayName;
       if (emailEl) emailEl.textContent = email;
       if (badgeEl) {
-        badgeEl.textContent = currentUser?.isAnonymous ? 'Demo' : (currentUser ? 'Thành viên' : 'Khảo nghiệm');
+        badgeEl.textContent = currentUser?.isAnonymous ? 'Demo' : (currentUser ? 'Thành viên' : 'Khách');
       }
 
       if (avatarImg && avatarFallback) {
@@ -2475,16 +2475,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         } else {
           avatarImg.classList.add('hidden');
           avatarFallback.classList.remove('hidden');
-          avatarFallback.textContent = (displayName.trim()[0] || 'M').toUpperCase();
+          avatarFallback.textContent = (displayName.trim()[0] || 'K').toUpperCase();
         }
       }
 
-      // Thống kê hành trình
-      const sessionCount = chatSessionsList?.querySelectorAll('.chat-session-item')?.length ||
-        (window.chatSessions ? window.chatSessions.length : 26);
+      // Thống kê hành trình (dữ liệu thực, không dùng số liệu giả)
+      const sessionCount = chatSessionsList?.querySelectorAll('.chat-session-item')?.length ??
+        (Array.isArray(window.chatSessions) ? window.chatSessions.length : 0);
       if (statSessions) statSessions.textContent = sessionCount;
 
-      const favCount = userStore?.getFavorites?.()?.length ?? 4;
+      const favCount = userStore?.getFavorites?.()?.length ?? 0;
       if (statFavorites) statFavorites.textContent = favCount;
 
       const checkinCount = userStore?.getCheckins?.()?.length ?? 0;
@@ -2495,7 +2495,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const savedTours = JSON.parse(localStorage.getItem('hue_saved_itineraries') || '[]');
         toursCount = Array.isArray(savedTours) ? savedTours.length : 0;
       } catch { }
-      if (statTours) statTours.textContent = toursCount || 2;
+      if (statTours) statTours.textContent = toursCount;
 
       // Cấp bậc
       const explorerStats = userStore?.getExplorerStats?.();
@@ -3851,9 +3851,18 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
 
+    const sanitizePhotoUrl = (raw) => {
+      if (typeof raw !== 'string') return '';
+      const trimmed = raw.trim();
+      if (!/^https?:\/\/[^\s"'<>\\]+$/i.test(trimmed)) return '';
+      return escapeHtml(trimmed);
+    };
+
     poiReviewsList.innerHTML = filteredList.map(r => {
       const upvoted = hasUserUpvoted(r.id);
-      const initial = (r.author || 'D').charAt(0).toUpperCase();
+      const safeId = escapeHtml(String(r.id ?? ''));
+      const initial = escapeHtml((r.author || 'D').charAt(0).toUpperCase());
+      const safePhoto = sanitizePhotoUrl(r.author_photo);
       const starsHtml = '★'.repeat(Math.round(r.rating)) + '☆'.repeat(5 - Math.round(r.rating));
       const badgeHtml = r.is_user_review
         ? `<span class="author-badge-community">Du khách thực tế</span>`
@@ -3863,10 +3872,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         : '';
 
       return `
-        <div class="poi-review-card" data-review-id="${r.id}">
+        <div class="poi-review-card" data-review-id="${safeId}">
           <div class="review-author-row">
             <div class="author-meta">
-              <div class="author-avatar">${r.author_photo ? `<img src="${r.author_photo}" alt="${escapeHtml(r.author)}"/>` : initial}</div>
+              <div class="author-avatar">${safePhoto ? `<img src="${safePhoto}" alt="${escapeHtml(r.author)}"/>` : initial}</div>
               <div>
                 <div style="display: flex; align-items: center; gap: 5px;">
                   <span class="author-name">${escapeHtml(r.author)}</span>
@@ -3887,7 +3896,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           ${tagsHtml}
 
           <div class="review-card-footer">
-            <button type="button" class="btn-review-helpful ${upvoted ? 'active' : ''}" data-review-id="${r.id}" title="Đánh giá nhận xét này hữu ích">
+            <button type="button" class="btn-review-helpful ${upvoted ? 'active' : ''}" data-review-id="${safeId}" title="Đánh giá nhận xét này hữu ích">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="${upvoted ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
                 <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
               </svg>

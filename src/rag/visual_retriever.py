@@ -96,29 +96,46 @@ class VisualRetriever:
         """Kiểm tra xem hệ thống Visual RAG đã sẵn sàng hoạt động hay chưa."""
         return self.collection is not None and self.model is not None and self.collection.count() > 0
 
-    def _decode_image_input(self, image_input: Union[str, Image.Image]) -> Optional[Image.Image]:
-        """Chuyển đổi file path, chuỗi base64 hoặc PIL Image thành đối tượng PIL Image chuẩn RGB."""
+    MAX_BASE64_CHARS = 14_000_000  # ~10 MB ảnh sau giải mã
+    MAX_IMAGE_PIXELS = 25_000_000  # Chống Decompression Bomb (Pillow)
+
+    def _decode_image_input(
+        self,
+        image_input: Union[str, Image.Image],
+        allow_local_path: bool = False,
+    ) -> Optional[Image.Image]:
+        """Chuyển đổi chuỗi base64 hoặc PIL Image (tùy chọn file path nội bộ) thành PIL Image RGB an toàn."""
         if isinstance(image_input, Image.Image):
             return image_input.convert("RGB")
-        
+
         if isinstance(image_input, str):
-            # 1. Nếu là đường dẫn file ảnh cục bộ
-            if os.path.exists(image_input):
+            # 1. Chỉ cho phép đọc file cục bộ khi caller nội bộ chủ động bật allow_local_path=True
+            # (chặn LFI / rò rỉ NTLM qua UNC path từ payload API).
+            if allow_local_path and not image_input.startswith("\\\\") and os.path.isfile(image_input):
                 try:
-                    return Image.open(image_input).convert("RGB")
+                    Image.MAX_IMAGE_PIXELS = self.MAX_IMAGE_PIXELS
+                    with Image.open(image_input) as img:
+                        return img.convert("RGB")
                 except Exception as e:
                     print(f"⚠️ [VisualRetriever] Lỗi đọc file ảnh {image_input}: {e}")
                     return None
 
-            # 2. Nếu là chuỗi Base64
+            # 2. Giải mã chuỗi Base64 có giới hạn dung lượng và kích thước pixel
             try:
-                raw_b64 = image_input
+                raw_b64 = image_input.strip()
                 if "base64," in raw_b64:
-                    raw_b64 = raw_b64.split("base64,")[1]
-                
-                img_bytes = base64.b64decode(raw_b64)
-                img = Image.open(io.BytesIO(img_bytes)).convert("RGB")
-                return img
+                    raw_b64 = raw_b64.split("base64,", 1)[1]
+                if not raw_b64 or len(raw_b64) > self.MAX_BASE64_CHARS:
+                    print("⚠️ [VisualRetriever] Chuỗi ảnh base64 rỗng hoặc vượt giới hạn 10MB.")
+                    return None
+
+                img_bytes = base64.b64decode(raw_b64, validate=True)
+                Image.MAX_IMAGE_PIXELS = self.MAX_IMAGE_PIXELS
+                with Image.open(io.BytesIO(img_bytes)) as img:
+                    if img.width * img.height > self.MAX_IMAGE_PIXELS:
+                        print("⚠️ [VisualRetriever] Ảnh vượt quá giới hạn pixel an toàn.")
+                        return None
+                    return img.convert("RGB")
             except Exception as e:
                 print(f"⚠️ [VisualRetriever] Lỗi giải mã chuỗi ảnh base64: {e}")
                 return None

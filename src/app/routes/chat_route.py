@@ -256,9 +256,14 @@ def _build_chat_response(req: ChatRequest, query_text: str, res: dict) -> ChatRe
     # 3. Đảm bảo Graph Trace và Confidence Score luôn được truyền đầy đủ về Frontend
     trace = res.get("graph_trace") or []
     raw_conf = res.get("confidence_score")
-    if raw_conf is not None and float(raw_conf) > 0.0:
+    route_taken = res.get("route_taken", "local_knowledge")
+    if route_taken == "out_of_scope":
+        conf = 0.0
+    elif raw_conf is not None and float(raw_conf) > 0.0:
         conf = float(raw_conf)
-    elif res.get("route_taken") == "web_fallback":
+    elif raw_conf is not None and float(raw_conf) == 0.0:
+        conf = 0.0
+    elif route_taken == "web_fallback":
         conf = 0.35
     else:
         conf = 0.88

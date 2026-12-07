@@ -245,7 +245,8 @@ class VectorRetriever:
         max_confidence = 0.0
 
         for doc, meta, dist in zip(docs, metas, dists):
-            similarity = max(0.0, min(1.0, 1.0 - (dist / 2.0) if dist > 1.0 else 1.0 - dist))
+            # ChromaDB cosine distance d = 1 - cos(theta) in [0, 2] -> cos(theta) = 1 - d
+            similarity = max(0.0, min(1.0, 1.0 - float(dist)))
             # Chỉ lấy các review có độ tương đồng tối thiểu để tránh kéo review rác
             if similarity < 0.40:
                 continue

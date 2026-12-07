@@ -800,8 +800,10 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
         except Exception as e:
             print(f"⚠️ [AgentGraph] Lỗi Visual Retriever: {e}")
 
-        # 2. VISION LLM: Nhận diện thực thể ảnh chi tiết (món ăn, góc chụp, chi tiết kiến trúc)
-        img_info = recognize_image_entity(image_base64, query)
+        # 2. VISION LLM: Chỉ gọi fallback khi CLIP không đạt ngưỡng 0.60 (tránh tốn 3-5s và ghi đè kết quả CLIP đúng)
+        img_info = None
+        if not vis_matched_place_id:
+            img_info = recognize_image_entity(image_base64, query)
         if img_info and img_info.get("name"):
             image_detected_info = img_info
             det_name = img_info["name"]
@@ -1342,8 +1344,8 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
                 if near:
                     nearby_map[pid] = near
 
-    # Nếu có thực thể nhận diện từ ảnh, đảm bảo đưa vào danh sách địa điểm khớp ở vị trí đầu tiên (Index 0)
-    if image_detected_info and image_detected_info.get("name"):
+    # Chỉ chèn thực thể VLM lên vị trí đầu tiên khi CLIP chưa định danh được mốc tin cậy (>= 0.60)
+    if image_detected_info and image_detected_info.get("name") and not (visual_matches and visual_confidence >= 0.60):
         det_name = image_detected_info["name"]
         norm_det = strip_accents(det_name)
         det_pid = alias_dict.get(norm_det)
@@ -1454,7 +1456,7 @@ def node_retrieve_vector_reviews(state: TourismAgentState) -> Dict[str, Any]:
     pure_fact_triggers = ["may gio", "mo cua", "dong cua", "bao nhieu tien", "o dau", "dia chi"]
     is_pure_fact = any(f in norm_q for f in pure_fact_triggers) and not any(k in norm_q for k in ["review", "danh gia", "ngon", "kinh nghiem", "khen", "che"])
 
-    if is_pure_fact:
+    if is_pure_fact and matched_places:
         trace_steps.append({
             "step": "vector_search",
             "icon": "⚡",
@@ -1994,15 +1996,25 @@ def _prepare_generation_inputs(state: TourismAgentState) -> Dict[str, Any]:
    - Thời gian di chuyển: khoảng {dur_drive} phút (xe máy / ô tô) hoặc {dur_walk} phút (đi bộ).
    - NGUYÊN TẮC BẮT BUỘC: Khi trả lời về khoảng cách hay thời gian di chuyển, BẮT BUỘC dùng đúng con số ~{road_dist} km và thời gian trên. TUYỆT ĐỐI KHÔNG tự bịa đặt hay ước lượng con số khác! Hãy nhắc du khách xem lộ trình chi tiết đã được vẽ trên bản đồ bên cạnh và bấm 'Mở Google Maps' để nghe dẫn đường trực tiếp."""
 
-    # Cá nhân hóa theo Hồ sơ Gu Du Lịch của Người dùng
-    preferences = state.get("preferences") or {}
+    # Cá nhân hóa theo Hồ sơ Gu Du Lịch của Người dùng (sanitize chống Prompt Injection & TypeError)
+    def _clean_pref_text(val: Any, max_len: int = 40) -> str:
+        if not isinstance(val, str):
+            return ""
+        cleaned = re.sub(r"[\r\n\t<>`\[\]{}]", " ", val)
+        cleaned = re.sub(r"\s+", " ", cleaned).strip()
+        return cleaned[:max_len]
+
+    preferences = state.get("preferences") if isinstance(state.get("preferences"), dict) else {}
     pref_rules = []
     if preferences:
-        styles = preferences.get("styles") or []
+        raw_styles = preferences.get("styles")
+        styles = [_clean_pref_text(s) for s in (raw_styles if isinstance(raw_styles, list) else []) if isinstance(s, str)]
+        styles = [s for s in styles if s][:5]
         if styles:
             style_str = ", ".join(styles)
             pref_rules.append(f"- Preferred style: {style_str}. Prioritize destinations matching this taste." if lang == "en" else f"- Phong cách ưa thích: {style_str}. Ưu tiên các điểm đến và trải nghiệm đúng gu này.")
-        dietary = preferences.get("dietary") or []
+        raw_dietary = preferences.get("dietary")
+        dietary = [d for d in (raw_dietary if isinstance(raw_dietary, list) else []) if isinstance(d, str)]
         if "Ăn chay" in dietary or "Vegetarian" in dietary:
             pref_rules.append("- Dietary: Visitor is VEGETARIAN. Prioritize vegetarian eateries, vegetarian Huế specialties, and peaceful pagodas." if lang == "en" else "- Khẩu vị: Du khách ĂN CHAY. Tuyệt đối ưu tiên các quán chay, món chay, danh lam chùa chiền thanh tịnh ở Cố đô.")
         if "Không ăn cay / Ít ớt" in dietary or "Non-spicy" in dietary:
@@ -2011,10 +2023,10 @@ def _prepare_generation_inputs(state: TourismAgentState) -> Dict[str, Any]:
             pref_rules.append("- Dietary: Visitor ENJOYS AUTHENTIC SPICY HUẾ FOOD." if lang == "en" else "- Khẩu vị: Du khách thích ĂN CAY ĐẬM ĐÀ, chuẩn phong vị cay xé lưỡi đặc trưng của xứ Huế.")
         if "Dị ứng hải sản" in dietary or "Seafood allergy" in dietary:
             pref_rules.append("- Allergy: Visitor has SEAFOOD ALLERGY. Warn about avoiding shrimp, crab, or traditional fermented shrimp paste." if lang == "en" else "- Dị ứng: Du khách DỊ ỨNG HẢI SẢN. Cảnh báo tránh các món tôm cá, mắm ruốc truyền thống nếu có thể.")
-        party = preferences.get("party")
+        party = _clean_pref_text(preferences.get("party"), max_len=50)
         if party:
             pref_rules.append(f"- Traveling group: {party}." if lang == "en" else f"- Nhóm đồng hành: {party}. Điều chỉnh nhịp độ di chuyển và không gian phù hợp với nhóm này.")
-        transport = preferences.get("transport")
+        transport = _clean_pref_text(preferences.get("transport"), max_len=50)
         if transport:
             pref_rules.append(f"- Transportation: {transport}." if lang == "en" else f"- Phương tiện di chuyển: {transport}.")
 
@@ -2225,7 +2237,7 @@ def _build_generation_fallback(prep: Dict[str, Any]) -> str:
                 f"{places_bullets}\n\n"
                 f"You can click on the cards below to locate them on the interactive map!"
             )
-        if image_base64 and visual_matches and visual_confidence >= 0.70:
+        if image_base64 and visual_matches and visual_confidence >= 0.60:
             top_v = visual_matches[0]
             matched_p = matched_places[0] if matched_places else {}
             desc = matched_p.get("description") or matched_p.get("desc") or top_v.get("caption", "")
@@ -2290,7 +2302,7 @@ def _build_generation_fallback(prep: Dict[str, Any]) -> str:
             f"{places_bullets}\n\n"
             f"Bạn có thể nhấp vào các nút bên dưới để ghim vị trí và mở hồ sơ chi tiết trên bản đồ nhé!"
         )
-    if image_base64 and visual_matches and visual_confidence >= 0.70:
+    if image_base64 and visual_matches and visual_confidence >= 0.60:
         top_v = visual_matches[0]
         matched_p = matched_places[0] if matched_places else {}
         desc = matched_p.get("description") or matched_p.get("desc") or top_v.get("caption", "")

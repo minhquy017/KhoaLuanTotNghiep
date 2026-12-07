@@ -10,7 +10,7 @@ rules_version = '2';
 //   - uid: string (required, immutable, == userId)
 //   - displayName: string (required, 1..120 chars)
 //   - email: string (required, valid email, <= 254 chars)
-//   - photoURL: string (required, '' or http(s) URL <= 2048 chars)
+//   - photoURL: string (required, '' or clean http(s) URL <= 500 chars)
 //   - lastLoginAt: timestamp (required)
 //
 // Subcollection: users/{userId}/itineraries/{itineraryId}
@@ -63,14 +63,14 @@ rules_version = '2';
 // Subcollection: places/{placeKey}/user_reviews/{reviewId}
 // Document ID: reviewId (e.g., rev_<timestamp>_<rand>)
 // Fields:
-//   - id: string (required, immutable, == reviewId, <= 128 chars)
+//   - id: string (required, immutable, == reviewId, [a-zA-Z0-9_-]{1,128})
 //   - place_id: string | int (required)
-//   - place_key: string (required, 1..128 chars; == placeKey under places/)
+//   - place_key: string (required, [a-zA-Z0-9_-]{1,128}; == placeKey under places/)
 //   - place_name: string (required, 0..200 chars)
 //   - rating: number (required, 1..5)
 //   - author: string (required, 1..100 chars)
 //   - author_uid: string (required, immutable; auth.uid or 'guest'/'demo_*')
-//   - author_photo: string | null (required, '' or http(s) URL <= 2048 chars)
+//   - author_photo: string | null (required, null, '' or clean http(s) URL <= 500 chars)
 //   - trip_type: string (required, 1..100 chars)
 //   - title: string (required, 0..200 chars)
 //   - comment: string (required, 0..3000 chars)
@@ -118,8 +118,17 @@ service cloud.firestore {
       return (val is int || val is float) && val >= minVal && val <= maxVal;
     }
 
+    function isSafeId(val) {
+      return val is string && val.matches("^[a-zA-Z0-9_-]{1,128}$");
+    }
+
     function isValidUrl(url) {
-      return url is string && (url.matches("^https://.*") || url.matches("^http://.*"));
+      return url is string &&
+        url.size() <= 500 &&
+        (
+          url == '' ||
+          url.matches("^https?://[a-zA-Z0-9]([a-zA-Z0-9.-]*[a-zA-Z0-9])?(:[0-9]{1,5})?([/?#][A-Za-z0-9._~:/?#@!$&()*+,;=%-]*)?$")
+        );
     }
 
     function isValidEmail(email) {
@@ -138,9 +147,7 @@ service cloud.firestore {
         data.uid == userId &&
         isStringLen(data.displayName, 1, 120) &&
         isValidEmail(data.email) &&
-        data.photoURL is string &&
-        data.photoURL.size() <= 2048 &&
-        (data.photoURL == '' || isValidUrl(data.photoURL)) &&
+        isValidUrl(data.photoURL) &&
         data.lastLoginAt is timestamp;
     }
 
@@ -233,17 +240,14 @@ service cloud.firestore {
           'tags', 'upvotes', 'verified', 'created_at', 'visit_date', 'createdAt'
         ]) &&
         data.id == reviewId &&
-        isStringLen(data.id, 1, 128) &&
+        isSafeId(data.id) &&
         (isStringLen(data.place_id, 1, 128) || data.place_id is int) &&
-        isStringLen(data.place_key, 1, 128) &&
+        isSafeId(data.place_key) &&
         isStringLen(data.place_name, 0, 200) &&
         isNumberInRange(data.rating, 1, 5) &&
         isStringLen(data.author, 1, 100) &&
         isStringLen(data.author_uid, 1, 128) &&
-        (data.author_photo == null ||
-          (data.author_photo is string &&
-           data.author_photo.size() <= 2048 &&
-           (data.author_photo == '' || isValidUrl(data.author_photo)))) &&
+        (data.author_photo == null || isValidUrl(data.author_photo)) &&
         isStringLen(data.trip_type, 1, 100) &&
         isStringLen(data.title, 0, 200) &&
         isStringLen(data.comment, 0, 3000) &&
@@ -330,7 +334,7 @@ service cloud.firestore {
       allow create: if isValidAiFeedback(request.resource.data, feedbackId) &&
         (
           (isAuthenticated() && request.resource.data.userId == request.auth.uid) ||
-          (!isAuthenticated() && (request.resource.data.userId == 'anonymous' || request.resource.data.userId.matches("^demo_.*")))
+          (!isAuthenticated() && (request.resource.data.userId == 'anonymous' || request.resource.data.userId.matches("^demo_[a-zA-Z0-9_-]{1,64}$")))
         );
       allow update, delete: if false;
     }
@@ -349,7 +353,7 @@ service cloud.firestore {
         request.resource.data.upvotes == 0 &&
         (
           (isAuthenticated() && request.resource.data.author_uid == request.auth.uid) ||
-          (!isAuthenticated() && (request.resource.data.author_uid == 'guest' || request.resource.data.author_uid.matches("^demo_.*")))
+          (!isAuthenticated() && (request.resource.data.author_uid == 'guest' || request.resource.data.author_uid.matches("^demo_[a-zA-Z0-9_-]{1,64}$")))
         );
 
       // Allow atomic +/-1 upvote-only updates OR signed-in author edits (with immutable metadata)

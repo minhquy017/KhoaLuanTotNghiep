@@ -45,16 +45,13 @@ export class SpatialMapStudio {
 
     window.addEventListener('hue:language-change', () => {
       if (this.currentTileLayer && this.currentTileStyle) {
-        this.setTileLayer(this.currentTileStyle);
+        this.setMapStyle(this.currentTileStyle);
       }
       if (this.currentItinerary) {
         if (this.routeDisplayMode === 'all') {
           this.updateLegStepperForFullView(this.currentItineraryDay === 'all');
-        } else {
-          const leg = this.currentDayLegs[this.activeLegIndex];
-          if (leg) {
-            this.updateLegStepperUI(leg);
-          }
+        } else if (this._lastLegStepperInfo) {
+          this.showLegStepper(this._lastLegStepperInfo);
         }
       }
     });
@@ -163,6 +160,7 @@ export class SpatialMapStudio {
    */
   setMapStyle(styleName = 'google_streets') {
     if (!this.map) return;
+    this.currentTileStyle = styleName;
     const config = this.getTileUrlConfig(styleName);
 
     if (this.currentTileLayer) {
@@ -955,6 +953,7 @@ export class SpatialMapStudio {
   }
 
   showLegStepper(info) {
+    this._lastLegStepperInfo = info;
     const stepper = document.getElementById('map-leg-stepper');
     if (!stepper) return;
     stepper.style.display = 'flex';

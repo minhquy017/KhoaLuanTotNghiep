@@ -7,12 +7,12 @@ from pydantic import BaseModel, Field
 
 
 class ChatRequest(BaseModel):
-    query: Optional[str] = Field("", examples=["Tôi vừa tham quan Đại Nội xong, muốn ăn bún bò gần đây thì đi quán nào?"])
-    locality: Optional[str] = Field("Thành phố Huế", examples=["Thành phố Huế"])
+    query: Optional[str] = Field("", max_length=2000, examples=["Tôi vừa tham quan Đại Nội xong, muốn ăn bún bò gần đây thì đi quán nào?"])
+    locality: Optional[str] = Field("Thành phố Huế", max_length=120, examples=["Thành phố Huế"])
     user_lat: Optional[float] = Field(None, examples=[16.4674])
     user_lng: Optional[float] = Field(None, examples=[107.5905])
     preferences: Optional[Dict[str, Any]] = Field(None, description="Hồ sơ gu du lịch cá nhân hóa của du khách")
-    image_base64: Optional[str] = Field(None, description="Dữ liệu ảnh dạng chuỗi Base64 (hỗ trợ JPG/PNG) để AI nhận diện thị giác")
+    image_base64: Optional[str] = Field(None, max_length=14_000_000, description="Dữ liệu ảnh dạng chuỗi Base64 (hỗ trợ JPG/PNG, tối đa ~10MB) để AI nhận diện thị giác")
     # --- Trí nhớ phiên chat đa lượt ---
     session_id: Optional[str] = Field(None, max_length=80, examples=["session_1741165890"])
     language: Optional[str] = Field("auto", description="Ngôn ngữ phản hồi: 'vi', 'en', hoặc 'auto' (tự động nhận diện theo câu hỏi)")

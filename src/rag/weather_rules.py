@@ -145,7 +145,7 @@ def classify_weather(raw: Any) -> Optional[Dict[str, Any]]:
         level = LEVEL_STORM
     elif (code is not None and 51 <= code <= 67) or 0 < precip < HEAVY_RAIN_MM:
         level = LEVEL_DRIZZLE
-    elif precip == 0 and temp is not None and temp > HOT_TEMP_C and (code is None or code in (0, 1)):
+    elif precip == 0 and temp is not None and temp > HOT_TEMP_C and (code is None or code in (0, 1, 2, 3)):
         level = LEVEL_HOT
     elif precip == 0 and code in (0, 1, 2) and (temp is None or temp <= HOT_TEMP_C):
         level = LEVEL_CLEAR
