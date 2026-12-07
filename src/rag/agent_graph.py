@@ -782,7 +782,9 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
 
         # 1. VISUAL IMAGE RAG: So khớp Cosine đặc trưng thị giác 512D với kho ảnh mẫu địa danh Huế trong ChromaDB
         try:
-            vis_matches, vis_conf = visual_retriever.query_by_image(image_base64, n_results=3)
+            vis_matches, vis_conf = visual_retriever.query_by_image(
+                image_base64, n_results=3, allow_local_path=False
+            )
             if vis_matches and vis_conf >= 0.60:
                 top_vis = vis_matches[0]
                 vis_matched_place_id = top_vis.get("place_id")
@@ -802,9 +804,9 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
         except Exception as e:
             print(f"⚠️ [AgentGraph] Lỗi Visual Retriever: {e}")
 
-        # 2. VISION LLM: Chỉ gọi fallback khi CLIP không đạt ngưỡng 0.60 (tránh tốn 3-5s và ghi đè kết quả CLIP đúng)
+        # 2. VISION LLM: Vẫn gọi xác thực khi CLIP chưa đạt ngưỡng chắc chắn (>= 0.80) để tránh nhầm lẫn các công trình kiến trúc gần giống nhau (VD: Ngọ Môn vs Điện Thái Hòa)
         img_info = None
-        if not vis_matched_place_id:
+        if not vis_matched_place_id or visual_confidence < 0.80:
             img_info = recognize_image_entity(image_base64, query)
         if img_info and img_info.get("name"):
             image_detected_info = img_info
@@ -847,7 +849,14 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
 
         if focus_name:
             norm_orig = strip_accents(query)
-            if not query or len(query.strip()) < 8 or any(q in norm_orig for q in ["day la dau", "day la gi", "mon gi", "cho toi biet", "anh nay", "day o dau", "chup o dau"]):
+            has_extra_intent = any(k in norm_orig for k in [
+                "gan ", "quanh", "mon ", "an gi", "an uong", "quan ", "nha hang",
+                "gia ve", "mo cua", "chi duong", "duong di", "khach san", "luu tru", "cafe", "food", "eat", "near"
+            ])
+            if not query or len(query.strip()) < 8 or (
+                not has_extra_intent
+                and any(q in norm_orig for q in ["day la dau", "day la gi", "cho toi biet", "anh nay", "day o dau", "chup o dau"])
+            ):
                 if "AM_THUC" in focus_cat:
                     query = f"Giới thiệu món {focus_name} trong ảnh và gợi ý những quán ăn ngon nổi tiếng nhất tại Huế để thưởng thức món này"
                 else:
@@ -1346,8 +1355,8 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
                 if near:
                     nearby_map[pid] = near
 
-    # Chỉ chèn thực thể VLM lên vị trí đầu tiên khi CLIP chưa định danh được mốc tin cậy (>= 0.60)
-    if image_detected_info and image_detected_info.get("name") and not (visual_matches and visual_confidence >= 0.60):
+    # Chỉ chèn thực thể VLM lên vị trí đầu tiên khi CLIP chưa đạt ngưỡng chắc chắn (>= 0.80)
+    if image_detected_info and image_detected_info.get("name") and not (visual_matches and visual_confidence >= 0.80):
         det_name = image_detected_info["name"]
         norm_det = strip_accents(det_name)
         det_pid = alias_dict.get(norm_det)
@@ -2456,15 +2465,20 @@ def stream_tourism_agent_response(initial_state: Dict[str, Any]):
             if not answer_text:
                 answer_text = _build_generation_fallback(prep)
                 yield ("token", answer_text)
-        except Exception:
-            if chunks:
-                answer_text = "".join(chunks).strip()
-            else:
-                try:
-                    answer_text = llm.invoke(messages).content.strip()
-                except Exception:
-                    answer_text = _build_generation_fallback(prep)
+        except Exception as e_stream:
+            print(f"⚠️ [AgentGraph] Lỗi giữa chừng khi stream LLM: {e_stream}")
+            try:
+                answer_text = llm.invoke(messages).content.strip()
+            except Exception:
+                answer_text = "".join(chunks).strip() or _build_generation_fallback(prep)
+            if not chunks:
                 yield ("token", answer_text)
+            elif answer_text and answer_text.startswith("".join(chunks)):
+                tail = answer_text[len("".join(chunks)):]
+                if tail:
+                    yield ("token", tail)
+            elif answer_text:
+                yield ("token", "\n\n" + answer_text)
 
     state.update(_finalize_generation_output(state, prep, answer_text))
     yield ("final", state)

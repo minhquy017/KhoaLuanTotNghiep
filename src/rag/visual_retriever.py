@@ -142,13 +142,15 @@ class VisualRetriever:
         return None
 
     def query_by_image(self, image_input: Union[str, Image.Image], 
-                       n_results: int = 3) -> Tuple[List[Dict[str, Any]], float]:
+                       n_results: int = 3,
+                       allow_local_path: bool = True) -> Tuple[List[Dict[str, Any]], float]:
         """
         Truy vấn các địa danh Huế có đặc trưng thị giác tương đồng nhất với ảnh đầu vào.
         
         Args:
-            image_input: Chuỗi Base64 hoặc PIL Image
+            image_input: Chuỗi Base64 hoặc PIL Image (hoặc file path nội bộ khi allow_local_path=True)
             n_results: Số lượng địa danh gần nhất cần lấy
+            allow_local_path: Phải đặt False khi nhận input trực tiếp từ API để chặn LFI
             
         Returns:
             - List[Dict]: Danh sách top địa danh khớp kèm place_id, similarity, metadata
@@ -157,7 +159,7 @@ class VisualRetriever:
         if not self.is_ready():
             return [], 0.0
 
-        pil_img = self._decode_image_input(image_input)
+        pil_img = self._decode_image_input(image_input, allow_local_path=allow_local_path)
         if pil_img is None:
             return [], 0.0
 
