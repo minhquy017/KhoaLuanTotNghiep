@@ -271,6 +271,8 @@ llm = ChatOllama(
     model=OLLAMA_MODEL,
     temperature=0.3,
     num_ctx=4096,
+    num_predict=1024,
+    timeout=90,
     keep_alive="24h"
 )
 
