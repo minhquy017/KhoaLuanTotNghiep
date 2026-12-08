@@ -126,6 +126,32 @@ class TestQuyfixBackendRegressions(unittest.TestCase):
         resp = _build_chat_response(req, req.query, res)
         self.assertEqual(resp.confidence_score, 0.0)
 
+    def test_dual_intent_anaphora_tu_lang_minh_mang_to_cau_truong_tien(self):
+        from src.rag.agent_graph import node_extract_and_retrieve_kg
+
+        q = "Ở đó có gần quán ăn nào ngon không, chỉ đường từ đó về Cầu Trường Tiền giúp tôi?"
+        state = {
+            "query": q,
+            "locality": "Thành phố Huế",
+            "history": [],
+            "preferences": None,
+            "session_context": {
+                "anchor_place_id": "place_8878",
+                "anchor_place_label": "Lăng Minh Mạng",
+                "anchor_place_kind": "site",
+            },
+            "image_base64": None,
+            "user_lat": None,
+            "user_lng": None,
+            "weather_context": None,
+            "language": "vi",
+        }
+        res = node_extract_and_retrieve_kg(state)
+        place_ids = [p.get("node_id") for p in res.get("matched_places", [])]
+        self.assertIn("place_8878", place_ids)
+        self.assertIn("place_8919", place_ids)
+        self.assertNotIn("place_8881", place_ids)
+
 
 if __name__ == "__main__":
     unittest.main()

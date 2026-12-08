@@ -964,19 +964,31 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
     matched_spans = []
     ordered_place_ids = []
 
+    norm_q_lower = unicodedata.normalize("NFC", query).lower()
     for alias, pid in sorted_aliases:
-        pos = norm_q.find(alias)
-        if pos != -1:
-            prev_ok = (pos == 0) or (not norm_q[pos - 1].isalnum())
+        # Tránh nhầm giới từ "từ Lăng ..." thành "Tư Lăng" (Lăng Đồng Khánh) khi câu có dấu tiếng Việt
+        if alias == "tu lang" and "từ lăng" in norm_q_lower and "tư lăng" not in norm_q_lower:
+            continue
+        start_search = 0
+        first_valid_pos = None
+        while True:
+            pos = norm_q.find(alias, start_search)
+            if pos == -1:
+                break
             end_pos = pos + len(alias)
+            start_search = pos + 1
+            prev_ok = (pos == 0) or (not norm_q[pos - 1].isalnum())
             next_ok = (end_pos >= len(norm_q)) or (not norm_q[end_pos].isalnum())
             if not (prev_ok and next_ok):
                 continue
-            # Kiểm tra tránh trùng lặp span (ví dụ 'chua thien mu' đã chứa 'thien mu')
+            # Kiểm tra tránh trùng lặp span cho MỌI lần xuất hiện (VD: "Lăng Minh Mạng" lần 2 vẫn chặn "tu lang")
             overlaps = any(pos < end and end_pos > start for start, end in matched_spans)
             if not overlaps:
                 matched_spans.append((pos, end_pos))
-                ordered_place_ids.append((pos, pid))
+                if first_valid_pos is None:
+                    first_valid_pos = pos
+        if first_valid_pos is not None and pid not in [x[1] for x in ordered_place_ids]:
+            ordered_place_ids.append((first_valid_pos, pid))
 
     ordered_place_ids.sort(key=lambda x: x[0])
     extracted_place_ids = [pid for _, pid in ordered_place_ids]

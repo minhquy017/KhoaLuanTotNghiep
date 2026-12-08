@@ -355,6 +355,18 @@ export class HueBudgetEstimator {
     const isEn = i18n.currentLang === 'en';
 
     stops.forEach(({ name, slot }) => {
+      // Bỏ qua các điểm ăn uống, lưu trú, điểm xuất phát để tránh trùng tên đường/khu vực (VD: "Không Gian Xưa 98 Minh Mạng")
+      const slotCat = String(slot?.category || '').toLowerCase();
+      const slotType = String(slot?.activity_type || '').toLowerCase();
+      const slotLabel = String(slot?.slot_name || '').toLowerCase();
+      const isNonSightseeingSlot =
+        slotCat.includes('restaurant') || slotCat.includes('nhà hàng') || slotCat.includes('quán') ||
+        slotCat.includes('hotel') || slotCat.includes('lưu trú') || slotCat.includes('khách sạn') ||
+        slotCat.includes('userlocation') ||
+        slotType.includes('ẩm thực') || slotType.includes('khởi hành') ||
+        slotLabel.includes('bữa trưa') || slotLabel.includes('bữa tối') || slotLabel.includes('xuất phát');
+      if (isNonSightseeingSlot) return;
+
       const lower = name.toLowerCase();
 
       // Kiểm tra có phải di tích thu vé không
