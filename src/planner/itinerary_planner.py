@@ -37,6 +37,7 @@ HUB_EXPOSURE = {
     "dai_noi": "indoor",
     "cung_an_dinh": "indoor",
     "cho_dong_ba": "indoor",
+    "khong_gian_tra_hue": "indoor",
     "chua_thien_mu": "outdoor",
     "lang_tu_duc": "outdoor",
     "lang_khai_dinh": "outdoor",
@@ -45,6 +46,7 @@ HUB_EXPOSURE = {
     "song_huong": "exposed",
     "cau_ngoi_thanh_toan": "exposed",
 }
+EVENING_OPEN_HUBS = {"song_huong", "cau_trang_tien", "khong_gian_tra_hue"}
 WARM_DISH_FALLBACKS = ["Bún bò Huế", "Bánh canh", "Bánh khoái"]
 
 
@@ -142,11 +144,19 @@ class SpatialItineraryPlanner:
             },
             "cung_an_dinh": {
                 "node_id": "custom_local_31",
-                "name": "Cung An Định & Không gian Đêm Hoàng gia",
+                "name": "Cung An Định",
+                "cluster": "Trung tâm Bờ Nam",
+                "suggested_duration_hours": 1.5,
+                "preferred_time": "afternoon",
+                "desc": "Viên ngọc kiến trúc tân cổ điển bên dòng sông An Cựu (mở cửa 07:00 - 17:30)."
+            },
+            "khong_gian_tra_hue": {
+                "node_id": "place_8919",
+                "name": "Phố Tây Huế & Không gian Trà Cung đình – Cà phê Đêm",
                 "cluster": "Trung tâm Bờ Nam",
                 "suggested_duration_hours": 1.5,
                 "preferred_time": "evening",
-                "desc": "Viên ngọc kiến trúc tân cổ điển bên dòng sông An Cựu lung linh về đêm."
+                "desc": "Thưởng trà cung đình, cà phê nhạc Trịnh trong nhà và dạo khu phố đêm sôi động mở cửa tới 22:30."
             },
             "cau_ngoi_thanh_toan": {
                 "node_id": "place_8885",
@@ -229,15 +239,29 @@ class SpatialItineraryPlanner:
             return key
 
         time_pref = {"morning_hub": "morning", "afternoon_hub": "afternoon", "evening_hub": "evening"}[slot]
-        indoor_free = [k for k, t in HUB_EXPOSURE.items() if t == "indoor" and k not in used_hub_keys]
+        is_evening = slot == "evening_hub"
+        def _slot_allowed(k: str) -> bool:
+            if is_evening:
+                return k in EVENING_OPEN_HUBS
+            return k != "khong_gian_tra_hue"
+
+        indoor_free = [
+            k for k, t in HUB_EXPOSURE.items()
+            if t == "indoor" and k not in used_hub_keys and _slot_allowed(k)
+        ]
         indoor_free.sort(key=lambda k: 0 if self.core_hubs[k].get("preferred_time") == time_pref else 1)
         if indoor_free:
             return indoor_free[0]
         if tag == "exposed":
-            outdoor_free = [k for k, t in HUB_EXPOSURE.items() if t == "outdoor" and k not in used_hub_keys]
+            outdoor_free = [
+                k for k, t in HUB_EXPOSURE.items()
+                if t == "outdoor" and k not in used_hub_keys and _slot_allowed(k)
+            ]
             outdoor_free.sort(key=lambda k: 0 if self.core_hubs[k].get("preferred_time") == time_pref else 1)
             if outdoor_free:
                 return outdoor_free[0]
+            if is_evening:
+                return "khong_gian_tra_hue"
         return key
 
     def _adapt_template_to_weather(self, tpl: Dict[str, Any], level: int, used_hub_keys: set,
@@ -321,7 +345,7 @@ class SpatialItineraryPlanner:
                 "theme": "Trải nghiệm Cảnh quan Sinh thái & Làng quê Cố Đô",
                 "morning_hub": "lang_minh_mang",
                 "afternoon_hub": "cau_ngoi_thanh_toan",
-                "evening_hub": "cho_dong_ba",
+                "evening_hub": "khong_gian_tra_hue",
                 "lunch_dish": dish_queue[4] if len(dish_queue) > 4 else "Bánh ép",
                 "dinner_dish": dish_queue[5] if len(dish_queue) > 5 else "Chè Huế"
             }

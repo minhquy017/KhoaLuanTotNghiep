@@ -150,6 +150,14 @@ const WMO_MAP = {
       vi: 'Thời tiết dông mưa, tạm dừng các hoạt động chèo SUP sông Hương và leo núi Bạch Mã.',
       en: 'Stormy weather, suspend river SUP paddle activities and Bach Ma mountain trekking.'
     }
+  },
+  99: {
+    label: { vi: 'Dông kèm mưa đá nặng', en: 'Thunderstorm with heavy hail' },
+    icon: 'thunder',
+    advice: {
+      vi: 'Cảnh báo dông lốc và mưa đá nguy hiểm, tuyệt đối ở trong nhà và tránh di chuyển ngoài trời.',
+      en: 'Severe thunderstorm with hail warning, stay indoors and avoid outdoor travel.'
+    }
   }
 };
 
@@ -190,16 +198,18 @@ export class HueWeatherService {
       const current = raw.current || {};
       const daily = raw.daily || {};
       const code = current.weather_code || 0;
-      const meta = WMO_MAP[code] || WMO_MAP[0];
+      const meta = WMO_MAP[code] || (code >= 95 ? WMO_MAP[95] : (code >= 80 ? WMO_MAP[80] : WMO_MAP[0]));
 
       const temp = Math.round(current.temperature_2m || 28);
+      const precipVal = Number(current.precipitation) || 0;
+      const isRainOrStorm = code >= 51 || precipVal > 0;
       let adviceVi = meta.advice.vi;
       let adviceEn = meta.advice.en;
 
-      if (temp >= 33) {
+      if (!isRainOrStorm && temp >= 33) {
         adviceVi = 'Trời khá oi bức (>33°C), nên tham quan di tích vào sáng sớm (trước 9h) hoặc chiều sau 15h30, nhớ mang nón và nước lọc.';
         adviceEn = 'Hot weather (>33°C), visit monuments early in the morning (before 9 AM) or after 3:30 PM, carry water and hats.';
-      } else if (temp <= 21) {
+      } else if (!isRainOrStorm && temp <= 21) {
         adviceVi = 'Tiết trời se lạnh se sắt rất tình, đừng quên khoác thêm áo ấm nhẹ khi dạo Cố đô về đêm.';
         adviceEn = 'Pleasantly chilly weather, remember to bring a light jacket when touring Hue at night.';
       }

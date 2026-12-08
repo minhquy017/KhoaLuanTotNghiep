@@ -247,36 +247,48 @@ export class TourismApiClient {
       let fullText = '';
       let finalResponse = null;
 
+      const processSseBlock = (block) => {
+        if (!block || !block.trim()) return;
+        let eventName = 'message';
+        const dataLines = [];
+        for (const line of block.split(/\r?\n/)) {
+          if (line.startsWith('event:')) eventName = line.slice(6).trim();
+          else if (line.startsWith('data:')) dataLines.push(line.slice(5).trimStart());
+        }
+        if (!dataLines.length) return;
+        const rawData = dataLines.join('\n');
+        if (eventName === 'token') {
+          const parsed = JSON.parse(rawData);
+          const chunk = parsed?.text || '';
+          if (chunk) {
+            fullText += chunk;
+            onToken?.(chunk, fullText);
+          }
+        } else if (eventName === 'done') {
+          finalResponse = JSON.parse(rawData);
+        } else if (eventName === 'error') {
+          const parsed = JSON.parse(rawData);
+          throw new Error(parsed?.detail || 'Stream error');
+        }
+      };
+
       while (true) {
         const { value, done } = await reader.read();
-        if (done) break;
+        if (done) {
+          buffer += decoder.decode();
+          if (buffer.trim()) {
+            for (const tailBlock of buffer.split(/\r?\n\r?\n/)) {
+              processSseBlock(tailBlock);
+            }
+          }
+          break;
+        }
         buffer += decoder.decode(value, { stream: true });
 
         const blocks = buffer.split(/\r?\n\r?\n/);
         buffer = blocks.pop() || '';
         for (const block of blocks) {
-          if (!block.trim()) continue;
-          let eventName = 'message';
-          const dataLines = [];
-          for (const line of block.split(/\r?\n/)) {
-            if (line.startsWith('event:')) eventName = line.slice(6).trim();
-            else if (line.startsWith('data:')) dataLines.push(line.slice(5).trimStart());
-          }
-          if (!dataLines.length) continue;
-          const rawData = dataLines.join('\n');
-          if (eventName === 'token') {
-            const parsed = JSON.parse(rawData);
-            const chunk = parsed?.text || '';
-            if (chunk) {
-              fullText += chunk;
-              onToken?.(chunk, fullText);
-            }
-          } else if (eventName === 'done') {
-            finalResponse = JSON.parse(rawData);
-          } else if (eventName === 'error') {
-            const parsed = JSON.parse(rawData);
-            throw new Error(parsed?.detail || 'Stream error');
-          }
+          processSseBlock(block);
         }
       }
       clearTimeout(timeoutId);

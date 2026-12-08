@@ -271,6 +271,8 @@ llm = ChatOllama(
     model=OLLAMA_MODEL,
     temperature=0.3,
     num_ctx=4096,
+    num_predict=1024,
+    timeout=90,
     keep_alive="24h"
 )
 
@@ -780,7 +782,9 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
 
         # 1. VISUAL IMAGE RAG: So khớp Cosine đặc trưng thị giác 512D với kho ảnh mẫu địa danh Huế trong ChromaDB
         try:
-            vis_matches, vis_conf = visual_retriever.query_by_image(image_base64, n_results=3)
+            vis_matches, vis_conf = visual_retriever.query_by_image(
+                image_base64, n_results=3, allow_local_path=False
+            )
             if vis_matches and vis_conf >= 0.60:
                 top_vis = vis_matches[0]
                 vis_matched_place_id = top_vis.get("place_id")
@@ -800,8 +804,10 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
         except Exception as e:
             print(f"⚠️ [AgentGraph] Lỗi Visual Retriever: {e}")
 
-        # 2. VISION LLM: Nhận diện thực thể ảnh chi tiết (món ăn, góc chụp, chi tiết kiến trúc)
-        img_info = recognize_image_entity(image_base64, query)
+        # 2. VISION LLM: Vẫn gọi xác thực khi CLIP chưa đạt ngưỡng chắc chắn (>= 0.80) để tránh nhầm lẫn các công trình kiến trúc gần giống nhau (VD: Ngọ Môn vs Điện Thái Hòa)
+        img_info = None
+        if not vis_matched_place_id or visual_confidence < 0.80:
+            img_info = recognize_image_entity(image_base64, query)
         if img_info and img_info.get("name"):
             image_detected_info = img_info
             det_name = img_info["name"]
@@ -843,7 +849,14 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
 
         if focus_name:
             norm_orig = strip_accents(query)
-            if not query or len(query.strip()) < 8 or any(q in norm_orig for q in ["day la dau", "day la gi", "mon gi", "cho toi biet", "anh nay", "day o dau", "chup o dau"]):
+            has_extra_intent = any(k in norm_orig for k in [
+                "gan ", "quanh", "mon ", "an gi", "an uong", "quan ", "nha hang",
+                "gia ve", "mo cua", "chi duong", "duong di", "khach san", "luu tru", "cafe", "food", "eat", "near"
+            ])
+            if not query or len(query.strip()) < 8 or (
+                not has_extra_intent
+                and any(q in norm_orig for q in ["day la dau", "day la gi", "cho toi biet", "anh nay", "day o dau", "chup o dau"])
+            ):
                 if "AM_THUC" in focus_cat:
                     query = f"Giới thiệu món {focus_name} trong ảnh và gợi ý những quán ăn ngon nổi tiếng nhất tại Huế để thưởng thức món này"
                 else:
@@ -951,19 +964,31 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
     matched_spans = []
     ordered_place_ids = []
 
+    norm_q_lower = unicodedata.normalize("NFC", query).lower()
     for alias, pid in sorted_aliases:
-        pos = norm_q.find(alias)
-        if pos != -1:
-            prev_ok = (pos == 0) or (not norm_q[pos - 1].isalnum())
+        # Tránh nhầm giới từ "từ Lăng ..." thành "Tư Lăng" (Lăng Đồng Khánh) khi câu có dấu tiếng Việt
+        if alias == "tu lang" and "từ lăng" in norm_q_lower and "tư lăng" not in norm_q_lower:
+            continue
+        start_search = 0
+        first_valid_pos = None
+        while True:
+            pos = norm_q.find(alias, start_search)
+            if pos == -1:
+                break
             end_pos = pos + len(alias)
+            start_search = pos + 1
+            prev_ok = (pos == 0) or (not norm_q[pos - 1].isalnum())
             next_ok = (end_pos >= len(norm_q)) or (not norm_q[end_pos].isalnum())
             if not (prev_ok and next_ok):
                 continue
-            # Kiểm tra tránh trùng lặp span (ví dụ 'chua thien mu' đã chứa 'thien mu')
+            # Kiểm tra tránh trùng lặp span cho MỌI lần xuất hiện (VD: "Lăng Minh Mạng" lần 2 vẫn chặn "tu lang")
             overlaps = any(pos < end and end_pos > start for start, end in matched_spans)
             if not overlaps:
                 matched_spans.append((pos, end_pos))
-                ordered_place_ids.append((pos, pid))
+                if first_valid_pos is None:
+                    first_valid_pos = pos
+        if first_valid_pos is not None and pid not in [x[1] for x in ordered_place_ids]:
+            ordered_place_ids.append((first_valid_pos, pid))
 
     ordered_place_ids.sort(key=lambda x: x[0])
     extracted_place_ids = [pid for _, pid in ordered_place_ids]
@@ -1342,8 +1367,8 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
                 if near:
                     nearby_map[pid] = near
 
-    # Nếu có thực thể nhận diện từ ảnh, đảm bảo đưa vào danh sách địa điểm khớp ở vị trí đầu tiên (Index 0)
-    if image_detected_info and image_detected_info.get("name"):
+    # Chỉ chèn thực thể VLM lên vị trí đầu tiên khi CLIP chưa đạt ngưỡng chắc chắn (>= 0.80)
+    if image_detected_info and image_detected_info.get("name") and not (visual_matches and visual_confidence >= 0.80):
         det_name = image_detected_info["name"]
         norm_det = strip_accents(det_name)
         det_pid = alias_dict.get(norm_det)
@@ -1454,7 +1479,7 @@ def node_retrieve_vector_reviews(state: TourismAgentState) -> Dict[str, Any]:
     pure_fact_triggers = ["may gio", "mo cua", "dong cua", "bao nhieu tien", "o dau", "dia chi"]
     is_pure_fact = any(f in norm_q for f in pure_fact_triggers) and not any(k in norm_q for k in ["review", "danh gia", "ngon", "kinh nghiem", "khen", "che"])
 
-    if is_pure_fact:
+    if is_pure_fact and matched_places:
         trace_steps.append({
             "step": "vector_search",
             "icon": "⚡",
@@ -1994,15 +2019,25 @@ def _prepare_generation_inputs(state: TourismAgentState) -> Dict[str, Any]:
    - Thời gian di chuyển: khoảng {dur_drive} phút (xe máy / ô tô) hoặc {dur_walk} phút (đi bộ).
    - NGUYÊN TẮC BẮT BUỘC: Khi trả lời về khoảng cách hay thời gian di chuyển, BẮT BUỘC dùng đúng con số ~{road_dist} km và thời gian trên. TUYỆT ĐỐI KHÔNG tự bịa đặt hay ước lượng con số khác! Hãy nhắc du khách xem lộ trình chi tiết đã được vẽ trên bản đồ bên cạnh và bấm 'Mở Google Maps' để nghe dẫn đường trực tiếp."""
 
-    # Cá nhân hóa theo Hồ sơ Gu Du Lịch của Người dùng
-    preferences = state.get("preferences") or {}
+    # Cá nhân hóa theo Hồ sơ Gu Du Lịch của Người dùng (sanitize chống Prompt Injection & TypeError)
+    def _clean_pref_text(val: Any, max_len: int = 40) -> str:
+        if not isinstance(val, str):
+            return ""
+        cleaned = re.sub(r"[\r\n\t<>`\[\]{}]", " ", val)
+        cleaned = re.sub(r"\s+", " ", cleaned).strip()
+        return cleaned[:max_len]
+
+    preferences = state.get("preferences") if isinstance(state.get("preferences"), dict) else {}
     pref_rules = []
     if preferences:
-        styles = preferences.get("styles") or []
+        raw_styles = preferences.get("styles")
+        styles = [_clean_pref_text(s) for s in (raw_styles if isinstance(raw_styles, list) else []) if isinstance(s, str)]
+        styles = [s for s in styles if s][:5]
         if styles:
             style_str = ", ".join(styles)
             pref_rules.append(f"- Preferred style: {style_str}. Prioritize destinations matching this taste." if lang == "en" else f"- Phong cách ưa thích: {style_str}. Ưu tiên các điểm đến và trải nghiệm đúng gu này.")
-        dietary = preferences.get("dietary") or []
+        raw_dietary = preferences.get("dietary")
+        dietary = [d for d in (raw_dietary if isinstance(raw_dietary, list) else []) if isinstance(d, str)]
         if "Ăn chay" in dietary or "Vegetarian" in dietary:
             pref_rules.append("- Dietary: Visitor is VEGETARIAN. Prioritize vegetarian eateries, vegetarian Huế specialties, and peaceful pagodas." if lang == "en" else "- Khẩu vị: Du khách ĂN CHAY. Tuyệt đối ưu tiên các quán chay, món chay, danh lam chùa chiền thanh tịnh ở Cố đô.")
         if "Không ăn cay / Ít ớt" in dietary or "Non-spicy" in dietary:
@@ -2011,10 +2046,10 @@ def _prepare_generation_inputs(state: TourismAgentState) -> Dict[str, Any]:
             pref_rules.append("- Dietary: Visitor ENJOYS AUTHENTIC SPICY HUẾ FOOD." if lang == "en" else "- Khẩu vị: Du khách thích ĂN CAY ĐẬM ĐÀ, chuẩn phong vị cay xé lưỡi đặc trưng của xứ Huế.")
         if "Dị ứng hải sản" in dietary or "Seafood allergy" in dietary:
             pref_rules.append("- Allergy: Visitor has SEAFOOD ALLERGY. Warn about avoiding shrimp, crab, or traditional fermented shrimp paste." if lang == "en" else "- Dị ứng: Du khách DỊ ỨNG HẢI SẢN. Cảnh báo tránh các món tôm cá, mắm ruốc truyền thống nếu có thể.")
-        party = preferences.get("party")
+        party = _clean_pref_text(preferences.get("party"), max_len=50)
         if party:
             pref_rules.append(f"- Traveling group: {party}." if lang == "en" else f"- Nhóm đồng hành: {party}. Điều chỉnh nhịp độ di chuyển và không gian phù hợp với nhóm này.")
-        transport = preferences.get("transport")
+        transport = _clean_pref_text(preferences.get("transport"), max_len=50)
         if transport:
             pref_rules.append(f"- Transportation: {transport}." if lang == "en" else f"- Phương tiện di chuyển: {transport}.")
 
@@ -2225,7 +2260,7 @@ def _build_generation_fallback(prep: Dict[str, Any]) -> str:
                 f"{places_bullets}\n\n"
                 f"You can click on the cards below to locate them on the interactive map!"
             )
-        if image_base64 and visual_matches and visual_confidence >= 0.70:
+        if image_base64 and visual_matches and visual_confidence >= 0.60:
             top_v = visual_matches[0]
             matched_p = matched_places[0] if matched_places else {}
             desc = matched_p.get("description") or matched_p.get("desc") or top_v.get("caption", "")
@@ -2290,7 +2325,7 @@ def _build_generation_fallback(prep: Dict[str, Any]) -> str:
             f"{places_bullets}\n\n"
             f"Bạn có thể nhấp vào các nút bên dưới để ghim vị trí và mở hồ sơ chi tiết trên bản đồ nhé!"
         )
-    if image_base64 and visual_matches and visual_confidence >= 0.70:
+    if image_base64 and visual_matches and visual_confidence >= 0.60:
         top_v = visual_matches[0]
         matched_p = matched_places[0] if matched_places else {}
         desc = matched_p.get("description") or matched_p.get("desc") or top_v.get("caption", "")
@@ -2442,15 +2477,20 @@ def stream_tourism_agent_response(initial_state: Dict[str, Any]):
             if not answer_text:
                 answer_text = _build_generation_fallback(prep)
                 yield ("token", answer_text)
-        except Exception:
-            if chunks:
-                answer_text = "".join(chunks).strip()
-            else:
-                try:
-                    answer_text = llm.invoke(messages).content.strip()
-                except Exception:
-                    answer_text = _build_generation_fallback(prep)
+        except Exception as e_stream:
+            print(f"⚠️ [AgentGraph] Lỗi giữa chừng khi stream LLM: {e_stream}")
+            try:
+                answer_text = llm.invoke(messages).content.strip()
+            except Exception:
+                answer_text = "".join(chunks).strip() or _build_generation_fallback(prep)
+            if not chunks:
                 yield ("token", answer_text)
+            elif answer_text and answer_text.startswith("".join(chunks)):
+                tail = answer_text[len("".join(chunks)):]
+                if tail:
+                    yield ("token", tail)
+            elif answer_text:
+                yield ("token", "\n\n" + answer_text)
 
     state.update(_finalize_generation_output(state, prep, answer_text))
     yield ("final", state)

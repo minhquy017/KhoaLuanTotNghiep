@@ -53,7 +53,7 @@ export const HUE_MONUMENT_TICKETS = [
     aliases: ['gia long', 'thiên thọ lăng'],
     name: 'Lăng Vua Gia Long (Thiên Thọ Lăng)',
     nameEn: 'Gia Long Tomb (Thien Tho Lang)',
-    priceAdult: 150000,
+    priceAdult: 50000,
     priceChild: 0,
     comboEligible3: false,
     comboEligible4: false
@@ -355,6 +355,18 @@ export class HueBudgetEstimator {
     const isEn = i18n.currentLang === 'en';
 
     stops.forEach(({ name, slot }) => {
+      // Bỏ qua các điểm ăn uống, lưu trú, điểm xuất phát để tránh trùng tên đường/khu vực (VD: "Không Gian Xưa 98 Minh Mạng")
+      const slotCat = String(slot?.category || '').toLowerCase();
+      const slotType = String(slot?.activity_type || '').toLowerCase();
+      const slotLabel = String(slot?.slot_name || '').toLowerCase();
+      const isNonSightseeingSlot =
+        slotCat.includes('restaurant') || slotCat.includes('nhà hàng') || slotCat.includes('quán') ||
+        slotCat.includes('hotel') || slotCat.includes('lưu trú') || slotCat.includes('khách sạn') ||
+        slotCat.includes('userlocation') ||
+        slotType.includes('ẩm thực') || slotType.includes('khởi hành') ||
+        slotLabel.includes('bữa trưa') || slotLabel.includes('bữa tối') || slotLabel.includes('xuất phát');
+      if (isNonSightseeingSlot) return;
+
       const lower = name.toLowerCase();
 
       // Kiểm tra có phải di tích thu vé không
@@ -443,8 +455,14 @@ export class HueBudgetEstimator {
 
     let rawTicketTotalAdult = 0;
     let rawTicketTotalChild = 0;
+    const hasDaiNoi = tickets.some(t => t.id === 'dai_noi');
 
     tickets.forEach(t => {
+      // Vé Đại Nội đã bao gồm Bảo tàng Cổ vật Cung đình Huế -> không tính trùng 50k
+      if (hasDaiNoi && t.id === 'bao_tang_co_vat') {
+        t.includedWithDaiNoi = true;
+        return;
+      }
       rawTicketTotalAdult += t.priceAdult;
       rawTicketTotalChild += t.priceChild;
     });
@@ -466,19 +484,20 @@ export class HueBudgetEstimator {
     const totalDiningCost = effectiveEaters * diningConfig.ratePerDay * days;
 
     // 3. TÍNH DI CHUYỂN
-    const transportConfig = TRANSPORT_TIERS[opts.transportType] || TRANSPORT_TIERS.motorbike;
+    const resolvedTransport = TRANSPORT_TIERS[opts.transportType] ? opts.transportType : 'motorbike';
+    const transportConfig = TRANSPORT_TIERS[resolvedTransport];
     let totalTransportCost = 0;
 
-    if (opts.transportType === 'motorbike') {
+    if (resolvedTransport === 'motorbike') {
       const bikesNeeded = Math.ceil(adults / 2);
       totalTransportCost = bikesNeeded * (transportConfig.basePerDay + transportConfig.fuelPerDay) * days;
-    } else if (opts.transportType === 'taxi') {
+    } else if (resolvedTransport === 'taxi') {
       const isLargeGroup = (adults + children) > 4;
       const taxiMultiplier = isLargeGroup ? 1.4 : 1.0;
       totalTransportCost = Math.round((days * 45000 + totalKm * transportConfig.ratePerKm) * taxiMultiplier);
-    } else if (opts.transportType === 'private_car') {
+    } else if (resolvedTransport === 'private_car') {
       totalTransportCost = transportConfig.basePerDay * days;
-    } else if (opts.transportType === 'bicycle') {
+    } else if (resolvedTransport === 'bicycle') {
       totalTransportCost = adults * transportConfig.basePerDay * days;
     }
 
