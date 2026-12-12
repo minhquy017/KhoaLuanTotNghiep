@@ -520,17 +520,17 @@ export class TourismApiClient {
         { step: "vision_input", icon: "🖼️", label: "Tiếp nhận Hình ảnh Đa phương thức", detail: "Phân giải Base64 và trích xuất đặc trưng thị giác", status: "done" },
         { step: "vision_recognition", icon: "📷", label: "Nhận diện Thị giác & Thực thể (Qwen2.5-VL)", detail: "Xác thực di tích danh thắng / ẩm thực Cố đô", status: "found" },
         { step: "kg_retrieval", icon: "🕸️", label: "Truy vấn Knowledge Graph (Spatial KG)", detail: `Khớp ${places.length} thực thể Cố đô Huế`, count: places.length, status: "found" },
-        { step: "vector_retrieval", icon: "🧠", label: "Truy xuất ChromaDB (1.69M reviews)", detail: "Tổng hợp kinh nghiệm & đánh giá thực tế", status: "found" },
+        { step: "vector_retrieval", icon: "🧠", label: "Truy xuất ChromaDB (44.355 reviews Huế)", detail: "Tổng hợp kinh nghiệm & đánh giá thực tế", status: "found" },
         { step: "confidence_scoring", icon: "⚡", label: "Tính Composite Confidence", detail: "Độ tin cậy đa phương thức = 0.92", score: 0.92, status: "high" },
         { step: "llm_generation", icon: "🤖", label: "Sinh phản hồi (Qwen2.5-VL GPU)", detail: "Tổng hợp thị giác và không gian địa lý thành lời khuyên du lịch", status: "done" }
       ] : [
         { step: "kg_intent", icon: "🔍", label: "Phân tích Ý định & Thực thể", detail: `Định danh thực thể trong câu hỏi: "${query}"`, status: "done" },
-        { step: "kg_retrieval", icon: "🕸️", label: "Truy vấn Knowledge Graph (Neo4j / SQLite)", detail: `Khớp ${places.length} thực thể Cố đô Huế`, count: places.length, status: "found" },
+        { step: "kg_retrieval", icon: "🕸️", label: "Truy vấn Knowledge Graph (Spatial KG)", detail: `Khớp ${places.length} thực thể Cố đô Huế`, count: places.length, status: "found" },
         { step: "kg_relations", icon: "🔗", label: "Mở rộng Cạnh Đồ thị (SERVES, NEAR_BY)", detail: "Truy vết thực thể lân cận & món ăn đặc sản", status: "expanded" },
-        { step: "vector_retrieval", icon: "🧠", label: "Truy xuất ChromaDB (1.69M reviews)", detail: "Tổng hợp đánh giá thực tế từ du khách", status: "found" },
+        { step: "vector_retrieval", icon: "🧠", label: "Truy xuất ChromaDB (44.355 reviews Huế)", detail: "Tổng hợp đánh giá thực tế từ du khách", status: "found" },
         { step: "confidence_scoring", icon: "⚡", label: "Tính Composite Confidence", detail: "Độ tin cậy tổng hợp = 0.88", score: 0.88, status: "high" },
         { step: "routing_decision", icon: "✅", label: "Router → Tri thức Nội bộ", detail: "Dữ liệu KG và Vector đầy đủ → Trả lời từ CSDL nội bộ", decision: "local_knowledge", status: "confident" },
-        { step: "llm_generation", icon: "🤖", label: "Sinh phản hồi (Qwen2.5-3B GPU)", detail: "Tổng hợp ngữ cảnh đa nguồn thành câu trả lời tự nhiên", status: "done" }
+        { step: "llm_generation", icon: "🤖", label: "Sinh phản hồi (Qwen2.5-VL:7B GPU)", detail: "Tổng hợp ngữ cảnh đa nguồn thành câu trả lời tự nhiên", status: "done" }
       ]);
       return {
         ...resObj,

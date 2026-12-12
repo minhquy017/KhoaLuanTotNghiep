@@ -42,7 +42,7 @@ def latlon_to_cartesian(lats: np.ndarray, lons: np.ndarray) -> np.ndarray:
 
 def compute_spatial_edges(
     places: List[Dict[str, Any]], 
-    max_distance_km: float = 1.2,
+    max_distance_km: float = 1.5,
     max_neighbors_per_node: int = 10
 ) -> List[Tuple[str, str, Dict[str, Any]]]:
     """

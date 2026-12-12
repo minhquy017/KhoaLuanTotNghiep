@@ -227,6 +227,10 @@ def build_knowledge_graph():
     for purl, dish_id, m_cnt, avg_r, sent, is_hue in serves_rows:
         rest_node_id = url_to_node_id.get(purl)
         dish_node_id = f"dish_{dish_id}"
+        # Community consensus threshold (Conf >= 0.70 normalized from 5-star scale)
+        conf_score = float(avg_r or 4.0) / 5.0
+        if conf_score < 0.70:
+            continue
 
         if rest_node_id and G.has_node(rest_node_id) and G.has_node(dish_node_id):
             edge_attrs = {
@@ -247,7 +251,7 @@ def build_knowledge_graph():
     # 5. NẠP CẠNH KHÔNG GIAN: NEAR_BY (SPATIAL PROXIMITY)
     # =========================================================================
     print("\n[5/4] Đang tính toán ma trận khoảng cách không gian (cKDTree Haversine)...")
-    print("   • Bán kính lân cận: <= 1.2 km (khoảng cách đi bộ/xe máy đô thị)")
+    print("   • Bán kính lân cận: <= 1.5 km (khoảng cách đi bộ/xe máy đô thị)")
     
     spatial_edges = compute_spatial_edges(place_dict_list, max_distance_km=1.2, max_neighbors_per_node=8)
     

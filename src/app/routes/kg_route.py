@@ -323,6 +323,7 @@ def search_places_by_dish(
 
 
 @router.get("/places/detail")
+@router.get("/place/detail", include_in_schema=False)
 def get_place_detail(
     name: Optional[str] = Query(None, description="Tên địa điểm cần tra cứu chi tiết"),
     place_id: Optional[str] = Query(None, description="ID địa điểm trong Đồ thị")

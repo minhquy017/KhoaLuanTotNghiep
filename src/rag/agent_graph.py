@@ -804,9 +804,9 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
         except Exception as e:
             print(f"⚠️ [AgentGraph] Lỗi Visual Retriever: {e}")
 
-        # 2. VISION LLM: Vẫn gọi xác thực khi CLIP chưa đạt ngưỡng chắc chắn (>= 0.80) để tránh nhầm lẫn các công trình kiến trúc gần giống nhau (VD: Ngọ Môn vs Điện Thái Hòa)
+        # 2. VISION LLM: Kích hoạt nhánh dự phòng khi CLIP dưới ngưỡng tin cậy (Sim_clip < 0.60)
         img_info = None
-        if not vis_matched_place_id or visual_confidence < 0.80:
+        if not vis_matched_place_id or visual_confidence < 0.60:
             img_info = recognize_image_entity(image_base64, query)
         if img_info and img_info.get("name"):
             image_detected_info = img_info
@@ -1367,8 +1367,8 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
                 if near:
                     nearby_map[pid] = near
 
-    # Chỉ chèn thực thể VLM lên vị trí đầu tiên khi CLIP chưa đạt ngưỡng chắc chắn (>= 0.80)
-    if image_detected_info and image_detected_info.get("name") and not (visual_matches and visual_confidence >= 0.80):
+    # Chỉ chèn thực thể VLM lên vị trí đầu tiên khi CLIP chưa đạt ngưỡng chốt neo (>= 0.60)
+    if image_detected_info and image_detected_info.get("name") and not (visual_matches and visual_confidence >= 0.60):
         det_name = image_detected_info["name"]
         norm_det = strip_accents(det_name)
         det_pid = alias_dict.get(norm_det)
@@ -1815,7 +1815,7 @@ def _prepare_generation_inputs(state: TourismAgentState) -> Dict[str, Any]:
 - Gia Long Tomb, An Định Palace, Hòn Chén Temple: 50,000 VNĐ/adult; Children: Free.
 - FREE admission sites: Thiên Mụ Pagoda, Từ Hiếu Pagoda, Trường Tiền Bridge, Vọng Cảnh Hill, Thiên An Hill, Rú Chá Mangrove Forest, Tam Giang Lagoon, Thủy Xuân Incense Village.
 - DISCOUNTED COMBO TICKETS:
-  + 3-site Combo (Citadel - Minh Mạng Tomb - Khải Định Tomb): 420,000 VNĐ/adult; 80,000 VNĐ/child.
+  + 3-site Combo (Imperial Citadel + any 2 of Minh Mạng / Tự Đức / Khải Định Tombs): 420,000 VNĐ/adult; 80,000 VNĐ/child.
   + 4-site Combo (Citadel - Minh Mạng Tomb - Tự Đức Tomb - Khải Định Tomb): 530,000 VNĐ/adult; 100,000 VNĐ/child.
   + All-heritage sites Combo: 580,000 VNĐ/adult; 110,000 VNĐ/child.
 - Exemption & Reduction Policies:
@@ -1830,7 +1830,7 @@ def _prepare_generation_inputs(state: TourismAgentState) -> Dict[str, Any]:
 - Lăng vua Gia Long, Cung An Định, Điện Hòn Chén: 50.000 VNĐ/người lớn; Trẻ em: Miễn phí.
 - Điểm tham quan MIỄN PHÍ vé: Chùa Thiên Mụ, Chùa Từ Hiếu, Cầu Trường Tiền, Đồi Vọng Cảnh, Đồi Thiên An, Rú Chá, Phá Tam Giang, Làng hương Thủy Xuân.
 - Vé tuyến COMBO ưu đãi:
-  + Tuyến 03 điểm (Đại Nội - Lăng Minh Mạng - Lăng Khải Định): 420.000 VNĐ/người lớn; 80.000 VNĐ/trẻ em.
+  + Tuyến 03 điểm (Đại Nội + 2 trong 3 Lăng: Minh Mạng / Tự Đức / Khải Định): 420.000 VNĐ/người lớn; 80.000 VNĐ/trẻ em.
   + Tuyến 04 điểm (Đại Nội - Lăng Minh Mạng - Lăng Tự Đức - Lăng Khải Định): 530.000 VNĐ/người lớn; 100.000 VNĐ/trẻ em.
   + Tuyến gộp tất cả các điểm di tích: 580.000 VNĐ/người lớn; 110.000 VNĐ/trẻ em.
 - Chính sách miễn/giảm:
