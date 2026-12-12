@@ -2,25 +2,25 @@
 \phan{PHẦN V. KẾT LUẬN VÀ KIẾN NGHỊ}
 \label{phan:ket-luan}
 
-\section*{1. Kết luận và Đóng góp của đề tài}
+\section*{1. Kết luận và đóng góp của đề tài}
 \phantomsection
-\addcontentsline{toc}{section}{1. Kết luận và Đóng góp của đề tài}
+\addcontentsline{toc}{section}{1. Kết luận và đóng góp của đề tài}
 
 Khóa luận tốt nghiệp đã hoàn thành các mục tiêu nghiên cứu và nhiệm vụ kỹ thuật đã đề ra cho đề tài \textbf{\tendetai}. Nghiên cứu đã đề xuất, hiện thực hóa và kiểm chứng một khung phương pháp luận tích hợp mang tên Spatial GraphRAG, kết hợp tính toán không gian địa lý, đồ thị tri thức có cấu trúc, mô hình nhúng đa phương thức thị giác và mô hình ngôn ngữ lớn trọng số mở nhằm khắc phục các hạn chế của hệ thống tư vấn du lịch tự động hiện nay.
 
 Những đóng góp khoa học và thực tiễn trọng tâm của khóa luận gồm sáu điểm sau:
 
-Trước hết, đề tài đã xây dựng Đồ thị Tri thức Không gian Du lịch tại Huế với 1.183 nút thực thể (612 địa điểm du lịch -- dịch vụ tại Huế, 570 món đặc sản chuẩn hóa và 1 đơn vị hành chính Thành phố Huế) cùng 6.527 cạnh quan hệ (5.730 cạnh $\text{NEAR\_BY}$, 612 cạnh $\text{LOCATED\_IN}$, 140 cạnh $\text{SERVES}$ và 45 cạnh $\text{ORIGINATED\_FROM}$). Việc gắn tọa độ GPS chuẩn WGS84 kết hợp lọc lân cận Haversine ($d \le 1{,}5\text{ km}$) và định tuyến đường bộ OSRM tạo ra cơ chế neo giữ thực thể rõ ràng, giúp kiểm soát hiện tượng bịa đặt địa danh ngoài cơ sở dữ liệu và ngăn chặn đề xuất vượt ngưỡng cự ly.
+Trước hết, đề tài đã xây dựng đồ thị tri thức không gian du lịch tại Huế với 1.183 nút thực thể, bao gồm 612 địa điểm du lịch -- dịch vụ tại Huế, 570 món đặc sản chuẩn hóa và 1 đơn vị hành chính Thành phố Huế, cùng 6.527 cạnh quan hệ gồm 5.730 cạnh $\text{NEAR\_BY}$, 612 cạnh $\text{LOCATED\_IN}$, 140 cạnh $\text{SERVES}$ và 45 cạnh $\text{ORIGINATED\_FROM}$. Việc gắn tọa độ GPS chuẩn WGS84 kết hợp lọc lân cận Haversine trong bán kính $d \le 1{,}5\text{ km}$ và định tuyến đường bộ OSRM tạo ra cơ chế neo giữ thực thể rõ ràng, giúp kiểm soát hiện tượng bịa đặt địa danh ngoài cơ sở dữ liệu và ngăn chặn đề xuất vượt ngưỡng cự ly.
 
-Về khai phá dữ liệu ẩm thực, thuật toán trích xuất thực đơn ngầm từ kho 44.355 bài nhận xét TripAdvisor tại Huế dựa trên Bộ từ điển 570 món ăn đã chuyển hóa phản hồi phi cấu trúc của cộng đồng thành các cạnh $\text{SERVES}$ đạt ngưỡng đồng thuận tin cậy ($\text{Conf} \ge 0{,}70$). Nhờ đó, hệ thống nhận diện chính xác các món đặc sản tiêu biểu của từng hàng quán mà danh mục đăng ký cố định thường bỏ sót.
+Về khai phá dữ liệu ẩm thực, thuật toán trích xuất thực đơn ngầm từ kho 44.355 bài nhận xét TripAdvisor tại Huế dựa trên bộ từ điển 570 món ăn đã chuyển hóa phản hồi phi cấu trúc của cộng đồng thành các cạnh $\text{SERVES}$ đạt ngưỡng đồng thuận tin cậy $\text{Conf} \ge 0{,}70$. Nhờ đó, hệ thống nhận diện chính xác các món đặc sản tiêu biểu của từng hàng quán mà danh mục đăng ký cố định thường bỏ sót.
 
-Ở tầng điều phối suy luận, khung tác tử tự suy ngẫm Agentic RAG trên LangGraph kết hợp mô hình thị giác -- ngôn ngữ trọng số mở Qwen2.5-VL:7B (định lượng 4-bit) qua Ollama trên GPU NVIDIA Tesla T4 (16~GB VRAM) cho phép tự đánh giá độ tin cậy ngữ cảnh và kích hoạt nhánh tìm kiếm trực tuyến khi thiếu thông tin nội bộ. Kiến trúc đạt thời gian đáp ứng trung bình 7,7 giây trên bộ kiểm thử và có thể triển khai trực tiếp trên hạ tầng nội bộ mà không phát sinh chi phí API thương mại.
+Ở tầng điều phối suy luận, khung tác tử tự suy ngẫm Agentic RAG trên LangGraph kết hợp mô hình thị giác -- ngôn ngữ trọng số mở Qwen2.5-VL:7B định lượng 4-bit qua Ollama trên GPU NVIDIA Tesla T4 trang bị 16~GB VRAM cho phép tự đánh giá độ tin cậy ngữ cảnh và kích hoạt nhánh tìm kiếm trực tuyến khi thiếu thông tin nội bộ. Kiến trúc đạt thời gian đáp ứng trung bình 7,7 giây trên bộ kiểm thử và có thể triển khai trực tiếp trên hạ tầng nội bộ mà không phát sinh chi phí API thương mại.
 
-Trong nhánh xử lý đa phương thức, phân hệ Nhận diện Điểm mốc Thị giác sử dụng CLIP ViT-B/32 và chỉ mục ChromaDB gồm 3.528 ảnh di sản -- dịch vụ tại Huế đạt độ chính xác Top-1 98,7\% (42,5~ms/ảnh) và Top-3 100,0\% trên 25 danh lam di tích Cố đô qua kiểm định LOOCV.
+Trong nhánh xử lý đa phương thức, phân hệ nhận diện điểm mốc thị giác sử dụng CLIP ViT-B/32 và chỉ mục ChromaDB gồm 3.528 ảnh di sản -- dịch vụ tại Huế đạt độ chính xác Top-1 98,7\% với tốc độ 42,5~ms mỗi ảnh và Top-3 100,0\% trên 25 danh lam di tích Cố đô qua kiểm định LOOCV.
 
-Đối với bài toán lập lịch trình, giải thuật phân cụm địa lý hai bờ sông Hương kết hợp định tuyến đường bộ OpenStreetMap qua OSRM giúp loại bỏ các lộ trình cắt thẳng qua thành quách hoặc vượt sông không có cầu. Công cụ Dự toán Ngân sách đi kèm áp dụng biểu giá vé gộp của Trung tâm Bảo tồn Di tích Cố đô Huế, giúp du khách tiết kiệm từ 80.000 đến 120.000 VNĐ khi tham quan tuyến gộp 3 đến 4 di tích.
+Đối với bài toán lập lịch trình, giải thuật phân cụm địa lý hai bờ sông Hương kết hợp định tuyến đường bộ OpenStreetMap qua OSRM giúp loại bỏ các lộ trình cắt thẳng qua thành quách hoặc vượt sông không có cầu. Công cụ dự toán ngân sách đi kèm áp dụng biểu giá vé gộp của Trung tâm Bảo tồn Di tích Cố đô Huế, giúp du khách tiết kiệm từ 80.000 đến 120.000 VNĐ khi tham quan tuyến gộp 3 đến 4 di tích.
 
-Sau cùng, hệ thống hoàn thiện Giao diện Web tương tác thích ứng đa thiết bị cùng Cổng API RESTful chuẩn mở trên FastAPI, sẵn sàng kết nối với nền tảng công dân số Hue-S để cung cấp trợ lý ảo hỗ trợ du khách thực địa.
+Sau cùng, hệ thống hoàn thiện giao diện web tương tác thích ứng đa thiết bị cùng cổng API RESTful chuẩn mở trên FastAPI, sẵn sàng kết nối với nền tảng công dân số Hue-S để cung cấp trợ lý ảo hỗ trợ du khách thực địa.
 
 \section*{2. Những hạn chế của nghiên cứu}
 \phantomsection
@@ -31,20 +31,20 @@ Trước hết là giới hạn về quy mô tập kiểm chuẩn hình ảnh th
 
 Ngoài ra, hệ thống chưa tích hợp các biến số đô thị biến động theo thời gian thực như tình trạng ùn tắc giao thông cục bộ trong khung giờ cao điểm, ngập lụt tạm thời vào mùa mưa lũ miền Trung, hay lịch đóng mở cửa đột xuất của một số di tích nhỏ khi trùng tu hoặc diễn ra đại lễ.
 
-Hạn chế còn lại nằm ở chi phí tính toán và độ trễ suy luận của mô hình Qwen2.5-VL:7B (bản lượng tử hóa 4-bit nặng xấp xỉ 4,7~GB) khi vận hành trực tiếp trên một GPU đơn như NVIDIA Tesla T4 (16~GB VRAM). Dù hệ thống đã phân tách thành hai pha xử lý (CLIP ViT-B/32 trích xuất định danh địa điểm trong 42,5~ms trước khi chuyển ngữ cảnh đã neo giữ vào Qwen2.5-VL:7B), thời gian đáp ứng trung bình 7,7 giây mỗi lượt hỏi và cơ chế phục vụ tuần tự trên đơn GPU vẫn gây áp lực khi có nhiều người dùng truy cập đồng thời mà chưa trang bị cụm máy chủ GPU chuyên dụng.
+Hạn chế còn lại nằm ở chi phí tính toán và độ trễ suy luận của mô hình Qwen2.5-VL:7B phiên bản lượng tử hóa 4-bit nặng xấp xỉ 4,7~GB khi vận hành trực tiếp trên một GPU đơn như NVIDIA Tesla T4 với 16~GB VRAM. Dù hệ thống đã phân tách thành hai pha xử lý, trong đó CLIP ViT-B/32 trích xuất định danh địa điểm trong 42,5~ms trước khi chuyển ngữ cảnh đã neo giữ vào Qwen2.5-VL:7B, thời gian đáp ứng trung bình 7,7 giây mỗi lượt hỏi và cơ chế phục vụ tuần tự trên đơn GPU vẫn gây áp lực khi có nhiều người dùng truy cập đồng thời mà chưa trang bị cụm máy chủ GPU chuyên dụng.
 
-\section*{3. Kiến nghị và Hướng phát triển tiếp theo}
+\section*{3. Kiến nghị và hướng phát triển tiếp theo}
 \phantomsection
-\addcontentsline{toc}{section}{3. Kiến nghị và Hướng phát triển tiếp theo}
+\addcontentsline{toc}{section}{3. Kiến nghị và hướng phát triển tiếp theo}
 
-Từ các kết quả và hạn chế đã phân tích, năm định hướng nghiên cứu và phát triển tiếp theo được đề xuất:
+Từ các kết quả và hạn chế đã phân tích, năm định hướng phát triển tiếp theo được đề xuất:
 
-Về năng lực thị giác chuyên miền, có thể áp dụng tinh chỉnh thích ứng thấp tham số (LoRA / QLoRA) cho mô hình Qwen2.5-VL trên tập dữ liệu hoa văn di tích và bi ký Hán Nôm tại Cố đô Huế, vận hành trên cụm tính toán phân tán để nhận diện sâu hơn các chi tiết kiến trúc và giá trị lịch sử ngay trên ảnh thực địa.
+Về nhận diện hình ảnh di sản chuyên sâu, có thể tinh chỉnh LoRA/QLoRA cho Qwen2.5-VL trên tập hoa văn di tích và văn bia Hán Nôm tại Huế để nhận diện chi tiết kiến trúc trên ảnh thực địa.
 
-Về thuật toán định tuyến, hướng mở rộng tiếp theo là xây dựng cơ chế tái lập lịch trình động theo thời gian thực dựa trên tín hiệu định vị GPS trực tiếp từ ứng dụng di động kết hợp dữ liệu khí tượng Open-Meteo, tự động điều chỉnh thứ tự điểm đến khi du khách lưu lại một di tích lâu hơn dự kiến hoặc khi thời tiết chuyển mưa dầm.
+Về thuật toán định tuyến, hướng mở rộng tiếp theo là cơ chế tái lập lịch trình động theo thời gian thực dựa trên GPS di động và dữ liệu thời tiết Open-Meteo, tự động điều chỉnh điểm đến khi lịch trình thay đổi hoặc trời mưa.
 
-Về phạm vi dữ liệu không gian, Đồ thị Tri thức Không gian có thể mở rộng ra toàn bộ hành lang di sản miền Trung kết nối liên vùng Huế -- Đà Nẵng -- Hội An -- Quảng Bình, hỗ trợ thiết kế các chuyến du lịch xuyên tỉnh đa ngày liền mạch.
+Về phạm vi dữ liệu không gian, đồ thị tri thức không gian có thể mở rộng ra toàn bộ hành lang di sản miền Trung kết nối Huế -- Đà Nẵng -- Hội An -- Quảng Bình, hỗ trợ thiết kế các chuyến du lịch xuyên tỉnh đa ngày liền mạch.
 
-Về triển khai thực tế tại địa phương, nhóm nghiên cứu hướng tới phối hợp kỹ thuật với Trung tâm Giám sát Điều hành Đô thị Thông minh (IOC) Thành phố Huế để thử nghiệm Cổng API trên môi trường Hue-S và thu thập phản hồi người dùng trong các kỳ Festival Huế.
+Về triển khai thực tế tại địa phương, hướng tiếp theo là phối hợp kỹ thuật với Trung tâm Giám sát Điều hành Đô thị Thông minh IOC Thành phố Huế để thử nghiệm cổng API trên môi trường Hue-S và thu thập phản hồi người dùng trong các kỳ Festival Huế.
 
-Cuối cùng, kiến trúc lưu trữ Cloud Firestore nên được nâng cấp từ mô hình mảng nhúng sang mô hình bộ sưu tập con phân cấp theo từng phiên đàm thoại, kết hợp phân trang và dọn dẹp dữ liệu tự động để sẵn sàng phục vụ quy mô người dùng lớn mà không bị ràng buộc bởi giới hạn tài liệu 1~MB.
+Cuối cùng, kiến trúc lưu trữ Cloud Firestore nên được nâng cấp sang mô hình bộ sưu tập con phân cấp theo từng phiên đàm thoại, kết hợp phân trang và dọn dẹp tự động để sẵn sàng phục vụ quy mô lớn mà không vướng giới hạn tài liệu 1~MB.

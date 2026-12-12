@@ -29,6 +29,7 @@
 \usepackage{cite}
 \usepackage{tikz}
 \usepackage{chngcntr}
+\counterwithout{equation}{chapter}
 
 % Nạp thông tin đồ án tập trung (tên đề tài, tác giả, chuyên ngành, năm,...)
 \input{thong-tin}
@@ -165,7 +166,6 @@
 % Phần IV chứa các chương nghiên cứu
 \phan{PHẦN IV. NỘI DUNG VÀ KẾT QUẢ NGHIÊN CỨU}
 \addtocontents{toc}{\protect\setlength{\cftchapindent}{0.5cm}}
-\renewcommand{\theequation}{\thechapter.\arabic{equation}}
 \renewcommand{\thesection}{\thechapter.\arabic{section}}
 \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
 \renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
@@ -181,7 +181,6 @@
 \clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
-\nocite{*}
 \bibliographystyle{ieeetr}
 \bibliography{references}
 
