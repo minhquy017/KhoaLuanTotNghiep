@@ -804,10 +804,9 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
         except Exception as e:
             print(f"⚠️ [AgentGraph] Lỗi Visual Retriever: {e}")
 
-        # 2. VISION LLM: Kích hoạt nhánh dự phòng khi CLIP dưới ngưỡng tin cậy (Sim_clip < 0.60)
-        img_info = None
-        if not vis_matched_place_id or visual_confidence < 0.60:
-            img_info = recognize_image_entity(image_base64, query)
+        # 2. VISION LLM (Qwen2.5-VL): Luôn phân tích ngữ nghĩa khung hình để bổ sung mô tả chi tiết
+        # và kiểm chứng song song với CLIP; khi CLIP < 0.60 sẽ tự động làm nhánh dự phòng chốt place_id.
+        img_info = recognize_image_entity(image_base64, query)
         if img_info and img_info.get("name"):
             image_detected_info = img_info
             det_name = img_info["name"]
