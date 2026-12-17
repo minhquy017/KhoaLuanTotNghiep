@@ -1042,14 +1042,14 @@ def build_front_matter(doc, macros: dict, labels: dict, cites: dict):
         f"Tôi xin cam đoan đây là công trình nghiên cứu của riêng tôi và được sự hướng dẫn khoa học của {macros['nguoihuongdan']}.",
         "Các nội dung nghiên cứu, kết quả trong đề tài này là trung thực và chưa công bố dưới bất kỳ hình thức nào trước đây. Những số liệu trong các bảng biểu phục vụ cho việc phân tích, nhận xét, đánh giá được chính tác giả thu thập từ các nguồn khác nhau có ghi rõ trong phần tài liệu tham khảo.",
         f"Ngoài ra, trong {macros['loaihinhdoan']} còn sử dụng một số nhận xét, đánh giá cũng như số liệu của các tác giả khác, cơ quan tổ chức khác đều có trích dẫn và chú thích nguồn gốc.",
-        f"Nếu phát hiện có bất kỳ sự gian lận nào tôi xin hoàn toàn chịu trách nhiệm về nội dung {macros['loaihinhdoan']} của mình. Khoa Kỹ thuật và Công nghệ - Đại học Huế không liên quan đến những vi phạm tác quyền, bản quyền do tôi gây ra trong quá trình thực hiện (nếu có)."
+        f"Nếu phát hiện có bất kỳ sự gian lận nào tôi xin hoàn toàn chịu trách nhiệm về nội dung {macros['loaihinhdoan']} của mình. Trường Kỹ thuật và Công nghệ - Đại học Huế không liên quan đến những vi phạm tác quyền, bản quyền do tôi gây ra trong quá trình thực hiện (nếu có)."
     ]:
         add_body_p(doc, para, labels, cites)
 
     p_sig = doc.add_paragraph()
     p_sig.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     p_sig.paragraph_format.space_before = Pt(24)
-    r1 = p_sig.add_run(f"{macros['thanhpho']}, ngày 15 tháng 11 năm {macros['namtotnghiep']}\n")
+    r1 = p_sig.add_run(f"{macros['thanhpho']}, ngày 21 tháng 12 năm {macros['namtotnghiep']}\n")
     r1.font.name, r1.font.size = "Times New Roman", Pt(13)
     r2 = p_sig.add_run("SINH VIÊN\n")
     r2.font.name, r2.font.size, r2.font.bold = "Times New Roman", Pt(13), True
@@ -1062,7 +1062,7 @@ def build_front_matter(doc, macros: dict, labels: dict, cites: dict):
     add_level1_heading(doc, "LỜI CẢM ƠN", page_break=True)
     for para in [
         f"Trước tiên, tôi xin bày tỏ lòng biết ơn sâu sắc nhất tới **{macros['nguoihuongdan']}**, người đã luôn tận tình hướng dẫn, định hướng khoa học và động viên tôi trong suốt quá trình nghiên cứu và hoàn thành khóa luận tốt nghiệp này.",
-        "Tôi cũng xin gửi lời cảm ơn chân thành đến quý Thầy, Cô giáo tại Khoa Kỹ thuật và Công nghệ - Đại học Huế đã truyền đạt những kiến thức quý báu và tạo điều kiện học tập tốt nhất cho tôi trong suốt thời gian học tập tại trường.",
+        "Tôi cũng xin gửi lời cảm ơn chân thành đến quý Thầy, Cô giáo tại Trường Kỹ thuật và Công nghệ - Đại học Huế đã truyền đạt những kiến thức quý báu và tạo điều kiện học tập tốt nhất cho tôi trong suốt thời gian học tập tại trường.",
         "Cuối cùng, tôi xin gửi lời cảm ơn tới gia đình và bạn bè đã luôn đồng hành, chia sẻ và tiếp thêm động lực cho tôi trong suốt thời gian học tập và nghiên cứu."
     ]:
         para_tex = para.replace(f"**{macros['nguoihuongdan']}**", rf"\textbf{{{macros['nguoihuongdan']}}}")
@@ -1142,7 +1142,7 @@ def build_front_matter(doc, macros: dict, labels: dict, cites: dict):
     sig_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     set_borderless_table(sig_tbl)
     for ci, (t1, t2) in enumerate([
-        ("KHOA KỸ THUẬT VÀ CÔNG NGHỆ\n", "(Ký và ghi rõ họ tên)"),
+        ("TRƯỜNG KỸ THUẬT VÀ CÔNG NGHỆ\n", "(Ký và ghi rõ họ tên)"),
         ("GIẢNG VIÊN HƯỚNG DẪN\n", f"(Ký và ghi rõ họ tên)\n\n\n\n{macros['nguoihuongdan']}"),
     ]):
         ps = sig_tbl.rows[0].cells[ci].paragraphs[0]

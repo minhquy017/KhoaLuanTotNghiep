@@ -1,0 +1,504 @@
+{
+  "summary": {
+    "n": 34,
+    "landmarks": 17,
+    "anchor_top1_pct": 29.4,
+    "top3_pct": 35.3,
+    "answer_mention_pct": 47.1,
+    "mean_latency_s": 14.47
+  },
+  "details": [
+    {
+      "image_id": "oos_place_8875_01.jpg",
+      "true_place_id": "place_8875",
+      "true_name": "Đại Nội Huế",
+      "anchor_id": "place_8875",
+      "mp_ids": [
+        "place_8875",
+        "place_8884",
+        "custom_cafe_01"
+      ],
+      "anchor_hit": true,
+      "top3_hit": true,
+      "answer_hit": true,
+      "latency_s": 9.78
+    },
+    {
+      "image_id": "oos_place_8875_02.jpg",
+      "true_place_id": "place_8875",
+      "true_name": "Đại Nội Huế",
+      "anchor_id": "place_8875",
+      "mp_ids": [
+        "place_8875",
+        "place_8884",
+        "custom_cafe_01"
+      ],
+      "anchor_hit": true,
+      "top3_hit": true,
+      "answer_hit": true,
+      "latency_s": 12.21
+    },
+    {
+      "image_id": "oos_place_8880_01.jpg",
+      "true_place_id": "place_8880",
+      "true_name": "Lăng Tự Đức",
+      "anchor_id": "place_8879",
+      "mp_ids": [
+        "place_8879",
+        "place_7303",
+        "place_8904"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": false,
+      "latency_s": 11.89
+    },
+    {
+      "image_id": "oos_place_8880_02.jpg",
+      "true_place_id": "place_8880",
+      "true_name": "Lăng Tự Đức",
+      "anchor_id": "place_8151",
+      "mp_ids": [
+        "place_8151",
+        "place_8880",
+        "place_8200"
+      ],
+      "anchor_hit": false,
+      "top3_hit": true,
+      "answer_hit": true,
+      "latency_s": 11.85
+    },
+    {
+      "image_id": "oos_place_8879_01.jpg",
+      "true_place_id": "place_8879",
+      "true_name": "Lăng Khải Định",
+      "anchor_id": "place_8879",
+      "mp_ids": [
+        "place_8879",
+        "place_7303",
+        "place_8904"
+      ],
+      "anchor_hit": true,
+      "top3_hit": true,
+      "answer_hit": true,
+      "latency_s": 19.25
+    },
+    {
+      "image_id": "oos_place_8879_02.jpg",
+      "true_place_id": "place_8879",
+      "true_name": "Lăng Khải Định",
+      "anchor_id": "place_8879",
+      "mp_ids": [
+        "place_8879",
+        "place_7303",
+        "place_8904"
+      ],
+      "anchor_hit": true,
+      "top3_hit": true,
+      "answer_hit": true,
+      "latency_s": 11.57
+    },
+    {
+      "image_id": "oos_place_8878_01.jpg",
+      "true_place_id": "place_8878",
+      "true_name": "Lăng Minh Mạng",
+      "anchor_id": "place_8878",
+      "mp_ids": [
+        "place_8878"
+      ],
+      "anchor_hit": true,
+      "top3_hit": true,
+      "answer_hit": true,
+      "latency_s": 15.81
+    },
+    {
+      "image_id": "oos_place_8878_02.jpg",
+      "true_place_id": "place_8878",
+      "true_name": "Lăng Minh Mạng",
+      "anchor_id": "place_8173",
+      "mp_ids": [
+        "place_8173",
+        "place_8879",
+        "place_8275"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": false,
+      "latency_s": 12.31
+    },
+    {
+      "image_id": "oos_custom_attr_01_01.jpg",
+      "true_place_id": "custom_attr_01",
+      "true_name": "Lăng Gia Long",
+      "anchor_id": "place_8880",
+      "mp_ids": [
+        "place_8880",
+        "",
+        "place_8151"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": false,
+      "latency_s": 16.11
+    },
+    {
+      "image_id": "oos_custom_attr_01_02.jpg",
+      "true_place_id": "custom_attr_01",
+      "true_name": "Lăng Gia Long",
+      "anchor_id": "place_8875",
+      "mp_ids": [
+        "place_8875",
+        "place_8884",
+        "custom_cafe_01"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": false,
+      "latency_s": 14.87
+    },
+    {
+      "image_id": "oos_place_9906_01.jpg",
+      "true_place_id": "place_9906",
+      "true_name": "Lăng Thiệu Trị",
+      "anchor_id": null,
+      "mp_ids": [],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": true,
+      "latency_s": 14.57
+    },
+    {
+      "image_id": "oos_place_9906_02.jpg",
+      "true_place_id": "place_9906",
+      "true_name": "Lăng Thiệu Trị",
+      "anchor_id": "place_8886",
+      "mp_ids": [
+        "place_8886",
+        "",
+        "place_8147"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": false,
+      "latency_s": 15.08
+    },
+    {
+      "image_id": "oos_place_8881_01.jpg",
+      "true_place_id": "place_8881",
+      "true_name": "Lăng Đồng Khánh",
+      "anchor_id": "place_8875",
+      "mp_ids": [
+        "place_8875",
+        "place_8884",
+        "custom_cafe_01"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": false,
+      "latency_s": 14.66
+    },
+    {
+      "image_id": "oos_place_8881_02.jpg",
+      "true_place_id": "place_8881",
+      "true_name": "Lăng Đồng Khánh",
+      "anchor_id": "place_8881",
+      "mp_ids": [
+        "place_8881",
+        "place_8170",
+        "place_8151"
+      ],
+      "anchor_hit": true,
+      "top3_hit": true,
+      "answer_hit": true,
+      "latency_s": 17.0
+    },
+    {
+      "image_id": "oos_place_9910_01.jpg",
+      "true_place_id": "place_9910",
+      "true_name": "Đàn Nam Giao",
+      "anchor_id": "place_8272",
+      "mp_ids": [
+        "place_8272",
+        "place_8386",
+        "place_8356"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": false,
+      "latency_s": 14.68
+    },
+    {
+      "image_id": "oos_place_9910_02.jpg",
+      "true_place_id": "place_9910",
+      "true_name": "Đàn Nam Giao",
+      "anchor_id": "place_8318",
+      "mp_ids": [
+        "place_8318",
+        "place_7309",
+        "place_8291"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": false,
+      "latency_s": 22.21
+    },
+    {
+      "image_id": "oos_place_8922_01.jpg",
+      "true_place_id": "place_8922",
+      "true_name": "Văn Miếu Huế",
+      "anchor_id": "place_8876",
+      "mp_ids": [
+        "place_8876",
+        "place_7301",
+        "place_8081"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": false,
+      "latency_s": 14.23
+    },
+    {
+      "image_id": "oos_place_8922_02.jpg",
+      "true_place_id": "place_8922",
+      "true_name": "Văn Miếu Huế",
+      "anchor_id": "place_8879",
+      "mp_ids": [
+        "place_8879",
+        "place_7303",
+        "place_8904"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": false,
+      "latency_s": 14.08
+    },
+    {
+      "image_id": "oos_place_8920_01.jpg",
+      "true_place_id": "place_8920",
+      "true_name": "Chợ Đông Ba",
+      "anchor_id": "place_8182",
+      "mp_ids": [
+        "place_8182",
+        "place_8462",
+        "place_8323"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": true,
+      "latency_s": 14.58
+    },
+    {
+      "image_id": "oos_place_8920_02.jpg",
+      "true_place_id": "place_8920",
+      "true_name": "Chợ Đông Ba",
+      "anchor_id": "place_8098",
+      "mp_ids": [
+        "place_8098",
+        "place_8308",
+        "place_7308"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": false,
+      "latency_s": 13.66
+    },
+    {
+      "image_id": "oos_place_8886_01.jpg",
+      "true_place_id": "place_8886",
+      "true_name": "Chùa Từ Hiếu",
+      "anchor_id": "place_7293",
+      "mp_ids": [
+        "place_7293",
+        "place_8886",
+        "place_8049"
+      ],
+      "anchor_hit": false,
+      "top3_hit": true,
+      "answer_hit": true,
+      "latency_s": 13.93
+    },
+    {
+      "image_id": "oos_place_8886_02.jpg",
+      "true_place_id": "place_8886",
+      "true_name": "Chùa Từ Hiếu",
+      "anchor_id": "place_8886",
+      "mp_ids": [
+        "place_8886",
+        "",
+        "place_8147"
+      ],
+      "anchor_hit": true,
+      "top3_hit": true,
+      "answer_hit": true,
+      "latency_s": 13.89
+    },
+    {
+      "image_id": "oos_place_8876_01.jpg",
+      "true_place_id": "place_8876",
+      "true_name": "Chùa Thiên Mụ",
+      "anchor_id": "place_8879",
+      "mp_ids": [
+        "place_8879",
+        "place_7303",
+        "place_8904"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": false,
+      "latency_s": 15.95
+    },
+    {
+      "image_id": "oos_place_8876_02.jpg",
+      "true_place_id": "place_8876",
+      "true_name": "Chùa Thiên Mụ",
+      "anchor_id": "place_8879",
+      "mp_ids": [
+        "place_8879",
+        "place_7303",
+        "place_8904"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": false,
+      "latency_s": 16.71
+    },
+    {
+      "image_id": "oos_custom_local_31_01.jpg",
+      "true_place_id": "custom_local_31",
+      "true_name": "Cung An Định",
+      "anchor_id": "place_8875",
+      "mp_ids": [
+        "place_8875",
+        "place_8884",
+        "custom_cafe_01"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": false,
+      "latency_s": 11.41
+    },
+    {
+      "image_id": "oos_custom_local_31_02.jpg",
+      "true_place_id": "custom_local_31",
+      "true_name": "Cung An Định",
+      "anchor_id": "custom_local_31",
+      "mp_ids": [
+        "custom_local_31",
+        "place_8226",
+        "place_8391"
+      ],
+      "anchor_hit": true,
+      "top3_hit": true,
+      "answer_hit": true,
+      "latency_s": 19.68
+    },
+    {
+      "image_id": "oos_arch_truong_quoc_hoc_01.jpg",
+      "true_place_id": "arch_truong_quoc_hoc",
+      "true_name": "Quốc Học Huế",
+      "anchor_id": null,
+      "mp_ids": [],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": true,
+      "latency_s": 11.59
+    },
+    {
+      "image_id": "oos_arch_truong_quoc_hoc_02.jpg",
+      "true_place_id": "arch_truong_quoc_hoc",
+      "true_name": "Quốc Học Huế",
+      "anchor_id": null,
+      "mp_ids": [],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": true,
+      "latency_s": 15.66
+    },
+    {
+      "image_id": "oos_place_8885_01.jpg",
+      "true_place_id": "place_8885",
+      "true_name": "Cầu ngói Thanh Toàn",
+      "anchor_id": "place_8885",
+      "mp_ids": [
+        "place_8885"
+      ],
+      "anchor_hit": true,
+      "top3_hit": true,
+      "answer_hit": true,
+      "latency_s": 13.8
+    },
+    {
+      "image_id": "oos_place_8885_02.jpg",
+      "true_place_id": "place_8885",
+      "true_name": "Cầu ngói Thanh Toàn",
+      "anchor_id": "place_8885",
+      "mp_ids": [
+        "place_8885"
+      ],
+      "anchor_hit": true,
+      "top3_hit": true,
+      "answer_hit": true,
+      "latency_s": 13.77
+    },
+    {
+      "image_id": "oos_custom_attr_hotinhtam_01.jpg",
+      "true_place_id": "custom_attr_hotinhtam",
+      "true_name": "Hồ Tịnh Tâm",
+      "anchor_id": "custom_attr_con_hen",
+      "mp_ids": [
+        "custom_attr_con_hen",
+        "place_8261",
+        "place_8447"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": false,
+      "latency_s": 14.13
+    },
+    {
+      "image_id": "oos_custom_attr_hotinhtam_02.jpg",
+      "true_place_id": "custom_attr_hotinhtam",
+      "true_name": "Hồ Tịnh Tâm",
+      "anchor_id": "place_8919",
+      "mp_ids": [
+        "place_8919",
+        "place_8914",
+        "place_8286"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": false,
+      "latency_s": 13.32
+    },
+    {
+      "image_id": "oos_arch_ben_thuyen_van_lau_01.jpg",
+      "true_place_id": "arch_ben_thuyen_van_lau",
+      "true_name": "Phu Văn Lâu & Nghinh Lương Đình",
+      "anchor_id": "place_7305",
+      "mp_ids": [
+        "place_7305",
+        "place_7336",
+        "place_7293"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": false,
+      "latency_s": 16.92
+    },
+    {
+      "image_id": "oos_arch_ben_thuyen_van_lau_02.jpg",
+      "true_place_id": "arch_ben_thuyen_van_lau",
+      "true_name": "Phu Văn Lâu & Nghinh Lương Đình",
+      "anchor_id": "place_8875",
+      "mp_ids": [
+        "place_8875",
+        "place_8884",
+        "custom_cafe_01"
+      ],
+      "anchor_hit": false,
+      "top3_hit": false,
+      "answer_hit": false,
+      "latency_s": 10.83
+    }
+  ]
+}

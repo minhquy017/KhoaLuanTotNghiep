@@ -4,23 +4,23 @@
 \enlargethispage{2.0cm}
 
 \begin{center}
-\vspace*{-1.0cm}
+\vspace*{-1.25cm}
 % 1. TÊN ĐỀ TÀI Ở TRÊN (Size 12pt in đậm) theo Mẫu 5
-{\fontsize{12pt}{14.5pt}\selectfont \bfseries \tendetaiInHoa\par}
-\vspace{0.1cm}
+{\fontsize{12pt}{14pt}\selectfont \bfseries \tendetaiInHoa\par}
+\vspace{0.08cm}
 
 % 2. TÓM TẮT Ở DƯỚI (Size 13pt in đậm, căn giữa)
-{\fontsize{13pt}{16pt}\selectfont \bfseries TÓM TẮT\par}
-\vspace{0.15cm}
+{\fontsize{13pt}{15.5pt}\selectfont \bfseries TÓM TẮT\par}
+\vspace{0.1cm}
 \end{center}
 
 \begingroup
-\fontsize{11pt}{13.8pt}\selectfont
-\setlength{\parskip}{2pt}
+\fontsize{10.5pt}{13.0pt}\selectfont
+\setlength{\parskip}{1.5pt}
 
-Trong bối cảnh đẩy mạnh chuyển đổi số ngành du lịch tại địa phương, việc ứng dụng các mô hình ngôn ngữ lớn LLM hỗ trợ tra cứu thông tin và tự động thiết kế lịch trình tham quan ngày càng phổ biến. Tuy nhiên, các mô hình ngôn ngữ độc lập cùng các kiến trúc tăng cường tạo sinh truy xuất truyền thống Naive RAG bộc lộ hai rào cản nghiêm trọng khi đối mặt với dữ liệu địa phương: hiện tượng ảo giác thực thể do bịa đặt địa danh không có thật và sự thiếu hụt nhận thức không gian khiến hệ thống sinh ra các lộ trình di chuyển vòng chéo tuyến, vi phạm cự ly thực tế và chia cắt địa hình tự nhiên như hai bờ sông Hương tại Huế.
+Trong bối cảnh chuyển đổi số ngành du lịch, việc ứng dụng các mô hình ngôn ngữ lớn (LLM) hỗ trợ tra cứu thông tin và thiết kế lịch trình tham quan ngày càng phổ biến. Tuy nhiên, các LLM độc lập và kiến trúc Naive RAG truyền thống bộc lộ hai rào cản nghiêm trọng với dữ liệu địa phương: ảo giác thực thể (bịa đặt địa danh) và thiếu nhận thức không gian, dẫn đến lộ trình vòng chéo tuyến, vi phạm cự ly và chia cắt địa hình tự nhiên như hai bờ sông Hương tại Huế.
 
-Khóa luận đề xuất và hiện thực hóa mô hình mang tên Spatial GraphRAG, kết hợp chặt chẽ giữa đồ thị tri thức không gian tại Huế gồm 1.183 nút thực thể và 6.527 cạnh quan hệ bao phủ 612 địa điểm du lịch -- dịch vụ cùng 570 món đặc sản và 1 đơn vị hành chính thành phố, kho ngữ liệu 44.355 bài đánh giá thực tế từ TripAdvisor, và khung điều phối tác tử tự suy ngẫm Agentic RAG trên nền tảng LangGraph theo mô hình CRAG vận hành bằng mô hình trọng số mở Qwen2.5-\allowbreak VL:7B qua Ollama trên GPU NVIDIA Tesla T4, không phát sinh chi phí gọi API thương mại và có thể triển khai tại chỗ khi cần. Hệ thống tích hợp đồng bộ các thành phần kỹ thuật chuyên biệt: phân hệ nhận diện điểm mốc thị giác đa phương thức qua mô hình CLIP ViT-B/32 trên cơ sở dữ liệu 3.528 hình ảnh thực địa cho phép nhận diện địa danh tức thời từ ảnh chụp; bộ từ điển ẩm thực 570 món đặc sản khai phá thực đơn ngầm; thuật toán lập lịch trình phân cụm địa lý hai bờ sông Hương kết hợp mạng lưới đường bộ OpenStreetMap qua OSRM; công cụ dự toán ngân sách chuyến đi tự động áp dụng biểu giá vé gộp ưu đãi của Trung tâm Bảo tồn Di tích Cố đô Huế; và giao diện web di động thích ứng sẵn sàng tích hợp với nền tảng công dân số Hue-S.
+Khóa luận đề xuất và xây dựng hệ thống Spatial GraphRAG xoay quanh ba đóng góp cốt lõi: (1) xây dựng và kiểm toán đồ thị tri thức không gian Huế (1.183 nút, 6.527 cạnh gồm 612 địa điểm du lịch -- dịch vụ, 570 món ăn đặc sản Việt Nam và 1 nút hành chính thành phố) kết hợp khai phá thực đơn ngầm từ 44.355 bài đánh giá TripAdvisor; (2) thiết kế kiến trúc Spatial GraphRAG kết hợp truy xuất đồ thị, ràng buộc không gian và điều phối Agentic RAG (LangGraph/CRAG) vận hành bằng Qwen2.5-\allowbreak VL:7B qua Ollama trên GPU NVIDIA Tesla T4; và (3) thực nghiệm đối chứng định lượng kết hợp xây dựng nguyên mẫu web/API đề xuất khả năng tích hợp với nền tảng Hue-S. Các thành phần hỗ trợ hoàn thiện nguyên mẫu gồm nhận diện điểm mốc CLIP ViT-B/32 trên 3.528 ảnh thực địa, giải thuật heuristic lập lịch trình hai bờ sông Hương theo OSRM, dự toán vé gộp, tiện ích thời tiết và lưu trữ Cloud Firestore.
 
-Kết quả kiểm thử thực nghiệm trên bộ 100 kịch bản du lịch thực tế tại Huế ghi nhận mô hình Spatial GraphRAG duy trì tỷ lệ thực thể xác thực trên đồ thị ở mức 100,0\%, không phát sinh địa danh ngoài cơ sở dữ liệu và đạt 0,0\% vi phạm không gian trên các kịch bản thuộc phạm vi tri thức đồ thị nhờ cơ chế lọc không gian, rút ngắn khoảng cách di chuyển trung bình xuống 1,2~km so với 42,3~km của Naive RAG và 22,2~km của mô hình ngôn ngữ độc lập, đạt độ chính xác nhận diện thị giác Top-1 đạt 98,7\% và Top-3 đạt 100,0\% trên 25 danh lam di tích Cố đô theo giao thức kiểm định chéo LOOCV, đồng thời nâng tỷ lệ khớp nối ẩm thực đặc sản lên mức 62,5\% với thời gian đáp ứng trung bình 7,7 giây trên GPU NVIDIA Tesla T4.
+Thực nghiệm trên 120 kịch bản kiểm thử tại Huế (100 kịch bản chuẩn và 20 tình huống mở rộng, ngoại lệ) cho thấy Spatial GraphRAG đạt tỷ lệ xử lý xác thực 96,7\%, tỷ lệ ảo giác 3,3\%, tỷ lệ vi phạm cự ly 1,7\% và tỷ lệ câu hợp lệ toàn phần 94,2\% (so với 42,0\% của Zero-shot và 41,0\% của Naive RAG), rút ngắn cự ly trung bình xuống 1,2~km (so với 22,2~km và 42,3~km). Trên tập kiểm định chéo LOOCV 1.388 ảnh (95 di tích và làng nghề sau chuẩn hóa nhãn trùng), CLIP ViT-B/32 đạt Top-1 60,3\% và Top-3 69,5\% (42,5~ms/ảnh); trên 102 ảnh ngoài mẫu thuộc 17 di tích, CLIP đạt Top-1 41,2\% (Top-3 54,9\%), và kiến trúc lai CLIP kết hợp Qwen2.5-VL:7B trên 34 ảnh phân tầng nâng tỷ lệ nhận diện đúng lên 47,1\% so với 29,4\% khi chỉ neo CLIP. Tỷ lệ khớp món ăn toàn cục đạt 62,5\% với độ trễ trung bình 7,1 giây, đồng thời chỉ rõ sự đánh đổi giữa ràng buộc cự ly và độ bao phủ món hiếm ở vùng ngoại ô.
 \endgroup

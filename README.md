@@ -1,9 +1,9 @@
 <div align="center">
-  <img src="thesis-latex/img/logo-huet-300x300.png" alt="Logo Khoa Kỹ thuật và Công nghệ - Đại học Huế (HUET)" width="92" />
+  <img src="thesis-latex/img/logo-huet-300x300.png" alt="Logo Trường Kỹ thuật và Công nghệ - Đại học Huế (HUET)" width="92" />
   <h1>🇻🇳 Spatial GraphRAG Tourism System</h1>
   <p>
-    <b>Hệ thống Hỏi đáp và Gợi ý Lịch trình Du lịch Thông minh dựa trên Đồ thị Tri thức Không gian và Mô hình Ngôn ngữ Lớn</b><br>
-    <i>Smart Tourism Q&amp;A and Itinerary Recommendation System based on Spatial Knowledge Graphs and Large Language Models</i>
+    <b>Ứng dụng đồ thị tri thức không gian và mô hình ngôn ngữ lớn trong xây dựng hệ thống hỏi đáp và gợi ý lịch trình du lịch thông minh tại thành phố Huế</b><br>
+    <i>Applying Spatial Knowledge Graphs and Large Language Models to Build a Smart Tourism Q&amp;A and Itinerary Recommendation System in Hue City</i>
   </p>
 
   <p>
@@ -15,7 +15,7 @@
     <img src="https://img.shields.io/badge/Orchestrator-LangGraph-darkgreen?style=for-the-badge" alt="LangGraph" />
     <img src="https://img.shields.io/badge/Frontend-Vite%208%20%7C%20Leaflet-blueviolet?style=for-the-badge&logo=vite&logoColor=white" alt="Vite Leaflet" />
     <img src="https://img.shields.io/badge/Tests-93%20cases-brightgreen?style=for-the-badge" alt="Tests 93 cases" />
-    <img src="https://img.shields.io/badge/Thesis-116%20pages%20(HUET)-darkred?style=for-the-badge&logo=latex&logoColor=white" alt="Thesis 116 pages" />
+    <img src="https://img.shields.io/badge/Thesis-108%20pages%20(HUET)-darkred?style=for-the-badge&logo=latex&logoColor=white" alt="Thesis 108 pages" />
     <img src="https://img.shields.io/badge/License-MIT-lightgrey?style=for-the-badge" alt="MIT License" />
   </p>
 
@@ -35,13 +35,13 @@
 
 Đề tài giải quyết vấn đề **Ảo giác Thực thể (Entity Hallucination)** và **Vi phạm Không gian (Spatial Violation)** vốn là điểm yếu phổ biến của Zero-shot LLM và Naive Vector RAG khi ứng dụng vào bài toán hỏi đáp, gợi ý ẩm thực và lập lịch trình du lịch tại đô thị di sản có địa hình chia cắt tự nhiên như Thành phố Huế.
 
-Hệ thống kết hợp **Đồ thị Tri thức Không gian (Spatial Knowledge Graph)** với **máy trạng thái LangGraph**, **nhận diện thị giác đa phương thức (CLIP ViT-B/32 + Qwen2.5-VL:7B)**, **định tuyến đường bộ OSRM** và **giao diện bản đồ Web GIS tương tác** để đạt **0,0% vi phạm không gian** và **100,0% bảo chứng thực thể** trên bộ chuẩn kiểm thử 100 kịch bản tại Huế.
+Hệ thống kết hợp **Đồ thị Tri thức Không gian (Spatial Knowledge Graph)** với **máy trạng thái LangGraph**, **nhận diện thị giác đa phương thức (CLIP ViT-B/32 + Qwen2.5-VL:7B)**, **định tuyến đường bộ OSRM** và **giao diện bản đồ Web GIS tương tác** để đạt **0,0% vi phạm không gian** và **100,0% tỷ lệ câu hợp lệ về thực thể & cự ly** trên bộ chuẩn kiểm thử 100 kịch bản tại Huế.
 
 * **Loại hình:** Khóa luận Tốt nghiệp Đại học — Ngành Khoa học Dữ liệu và Trí tuệ Nhân tạo (`AI-K3`, 2022–2026)
-* **Đơn vị:** Khoa Kỹ thuật và Công nghệ — Đại học Huế (HUET)
+* **Đơn vị:** Trường Kỹ thuật và Công nghệ — Đại học Huế (HUET)
 * **Sinh viên thực hiện:** **Lê Hoàng Minh Quý** (MSSV: `22E1020018`)
 * **Giảng viên hướng dẫn:** **TS. Hồ Quốc Dũng**
-* **Phạm vi dữ liệu:** Phân đồ thị thực nghiệm trọng tâm tại **Thành phố Huế** (`1.183` nút thực thể, `6.527` cạnh quan hệ, `44.355` bài đánh giá, `3.528` ảnh mẫu) trên nền kho tham chiếu mở rộng 34 tỉnh, thành (`8.921` địa điểm, `9.525` nút, `91.124` cạnh).
+* **Phạm vi dữ liệu:** Đồ thị tri thức không gian chuyên biệt tại **Thành phố Huế** (`612` địa điểm, `570` món đặc sản, `1.183` nút thực thể, `6.527` cạnh quan hệ, `44.355` bài đánh giá TripAdvisor, `3.528` ảnh thực địa phục vụ CLIP).
 
 ---
 
@@ -73,7 +73,7 @@ Hệ thống kết hợp **Đồ thị Tri thức Không gian (Spatial Knowledge
       <img src="thesis-latex/img/web_trip_budget.png" alt="Bảng dự toán ngân sách chuyến đi và vé tuyến gộp" width="100%" />
       <br>
       <b>Dự toán Ngân sách & Vé Tuyến Gộp Di tích</b><br>
-      <sub>Tự động khớp vé tuyến gộp ưu đãi (tiết kiệm 80.000–160.000 đ), bóc tách chi phí và xuất PDF A4.</sub>
+      <sub>Tự động khớp vé tuyến gộp ưu đãi (tiết kiệm 80.000–120.000 đ), bóc tách chi phí và xuất PDF A4.</sub>
     </td>
     <td width="50%" align="center">
       <img src="thesis-latex/img/web_heritage_passport.png" alt="Sổ tay Du lịch và Hộ chiếu Khám phá Di sản" width="100%" />
@@ -92,11 +92,13 @@ Hệ thống kết hợp **Đồ thị Tri thức Không gian (Spatial Knowledge
 
 | Chỉ số Đánh giá | Zero-shot LLM | Naive RAG (Vector) | Spatial GraphRAG (Đề xuất) | Ý nghĩa Thực nghiệm |
 | :--- | :---: | :---: | :---: | :--- |
-| **Grounding Rate (%)** $\uparrow$ | 85,8% | 76,0% | **100,0%** | Bảo chứng hoàn toàn thực thể tồn tại trên KG |
-| **Hallucination Rate (%)** $\downarrow$ | 14,3% | 24,0% | **0,0%** | Triệt tiêu địa danh/quán ăn ngoài cơ sở dữ liệu |
-| **Spatial Violation Rate (%)** $\downarrow$ | 39,1% | 39,1% | **0,0%** | Không gợi ý vượt bán kính đi bộ hay nhảy bờ sông Hương |
+| **Tỷ lệ câu có thực thể xác thực (%)** $\uparrow$ | 93,0% | 85,0% | **100,0%** | Mọi câu hỏi đều trả về ít nhất 1 địa điểm xác thực trên đồ thị |
+| **Tỷ lệ câu hợp lệ cả thực thể & cự ly (%)** $\uparrow$ | 42,0% | 41,0% | **100,0%** | Đồng thời xác thực thực thể và tuân thủ bán kính không gian |
+| **Grounding Rate (%)** $\uparrow$ | 85,8% | 76,0% | **100,0%** | Khóa tập ứng viên đầu ra theo nút xác thực trên đồ thị Huế |
+| **Hallucination Rate (%)** $\downarrow$ | 14,2% | 24,0% | **0,0%** | Ngăn phát sinh địa danh ngoài cơ sở dữ liệu trong phạm vi đồ thị |
+| **Spatial Violation Rate (%)** $\downarrow$ | 39,1% | 39,1% | **0,0%** | Lọc cứng cạnh `NEAR_BY` ($d \le 1,5$ km), tránh vượt cầu chéo tuyến |
 | **Cự ly trung bình đến điểm neo** $\downarrow$ | 22,2 km | 42,3 km | **1,2 km** | Giảm ~94,6% so với Zero-shot LLM và ~97,2% so với Naive RAG |
-| **Dish Alignment Rate (%)** $\uparrow$ | 56,9% | 56,2% | **62,5%** | Khớp nối thực đơn ngầm đã xác thực cộng đồng |
+| **Dish Alignment Rate (%)** $\uparrow$ | 56,9% | 56,2% | **62,5%** | Khớp nối thực đơn ngầm `SERVES` ($\text{Conf} \ge 0,70$); ghi nhận đánh đổi cự ly ở 25/40 câu ngoại ô |
 | **Thời gian đáp ứng trung bình** $\downarrow$ | 2,0 s | 1,6 s | **7,7 s** | Chi phí suy luận đa bước LangGraph + Qwen2.5-VL:7B 4-bit |
 
 <p align="center">
@@ -105,11 +107,10 @@ Hệ thống kết hợp **Đồ thị Tri thức Không gian (Spatial Knowledge
   <em>Biểu đồ đối sánh 4 nhóm chỉ số hiệu năng giữa Zero-shot LLM, Naive RAG (Vector) và Spatial GraphRAG.</em>
 </p>
 
-### 2. Nhận diện Điểm mốc Thị giác Đa phương thức (Giao thức LOOCV — 77 ảnh / 25 di tích Huế)
+### 2. Nhận diện Điểm mốc Thị giác Đa phương thức (1.388 ảnh LOOCV & 102 ảnh Ngoài mẫu)
 
-* **Top-1 Accuracy:** **98,7%** (`76/77` ảnh)
-* **Top-3 Accuracy:** **100,0%** (`77/77` ảnh)
-* **Độ tương đồng Cosine trung bình:** **0,823** · **Thời gian trích xuất trung bình:** **42,5 ms/ảnh**
+* **LOOCV mở rộng (1.388 ảnh / 95 di tích & làng nghề đã chuẩn hóa nhãn trùng):** Top-1 **60,3%** · Top-3 **69,5%** · Cosine TB **0,871** · **42,5 ms/ảnh**
+* **Kiểm thử Ngoài mẫu (102 ảnh mới / 17 di tích):** CLIP đơn lẻ đạt Top-1 **41,2%**, Top-3 **54,9%** (`42,7 ms/ảnh`); kết hợp song song **CLIP + Qwen2.5-VL:7B** (trên 34 ảnh phân tầng) nâng tỷ lệ nhận diện đúng trong câu trả lời lên **47,1%** (so với **29,4%** khi chỉ neo theo CLIP).
 
 > [!NOTE]
 > Chi tiết thiết lập thí nghiệm, phân tích từng ca đối chứng và toàn văn 100 kịch bản kiểm thử xem tại [Báo cáo Khóa luận (PDF)](thesis-latex/main.pdf) và [Báo cáo Benchmark](docs/BAO_CAO_THI_NGHIEM_BENCHMARK.md).
@@ -312,7 +313,7 @@ Dự án được phát hành theo giấy phép **MIT License** ([LICENSE](LICEN
   author       = {Lê Hoàng Minh Quý},
   title        = {Hệ thống Hỏi đáp và Gợi ý Lịch trình Du lịch Thông minh dựa trên Đồ thị Tri thức Không gian và Mô hình Ngôn ngữ Lớn},
   year         = {2026},
-  howpublished = {Khóa luận Tốt nghiệp Đại học, Khoa Kỹ thuật và Công nghệ, Đại học Huế},
+  howpublished = {Khóa luận Tốt nghiệp Đại học, Trường Kỹ thuật và Công nghệ, Đại học Huế},
   address      = {Thành phố Huế, Việt Nam}
 }
 ```
@@ -320,6 +321,6 @@ Dự án được phát hành theo giấy phép **MIT License** ([LICENSE](LICEN
 ---
 
 <p align="center">
-  <b>Khoa Kỹ thuật và Công nghệ — Đại học Huế (HUET)</b><br>
+  <b>Trường Kỹ thuật và Công nghệ — Đại học Huế (HUET)</b><br>
   <i>Ngành Khoa học Dữ liệu và Trí tuệ Nhân tạo · Niên khóa 2022–2026</i>
 </p>

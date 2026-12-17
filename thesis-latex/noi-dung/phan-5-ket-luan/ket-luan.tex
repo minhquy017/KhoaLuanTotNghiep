@@ -6,45 +6,44 @@
 \phantomsection
 \addcontentsline{toc}{section}{1. Kết luận và đóng góp của đề tài}
 
-Khóa luận tốt nghiệp đã hoàn thành các mục tiêu nghiên cứu và nhiệm vụ kỹ thuật đã đề ra cho đề tài \textbf{\tendetai}. Nghiên cứu đã đề xuất, hiện thực hóa và kiểm chứng một khung phương pháp luận tích hợp mang tên Spatial GraphRAG, kết hợp tính toán không gian địa lý, đồ thị tri thức có cấu trúc, mô hình nhúng đa phương thức thị giác và mô hình ngôn ngữ lớn trọng số mở nhằm khắc phục các hạn chế của hệ thống tư vấn du lịch tự động hiện nay.
+Khóa luận tốt nghiệp đã hoàn thành các mục tiêu nghiên cứu và nhiệm vụ kỹ thuật đã đề ra cho đề tài \textbf{\tendetai}. Nghiên cứu đã đề xuất và kiểm chứng khung kiến trúc Spatial GraphRAG, kết hợp tính toán không gian, đồ thị tri thức, thị giác đa phương thức và mô hình ngôn ngữ lớn trọng số mở cho bài toán tư vấn du lịch tự động.
 
-Những đóng góp khoa học và thực tiễn trọng tâm của khóa luận gồm sáu điểm sau:
+Những đóng góp trọng tâm của khóa luận được tổng hợp theo ba trục chính:
 
-Trước hết, đề tài đã xây dựng đồ thị tri thức không gian du lịch tại Huế với 1.183 nút thực thể, bao gồm 612 địa điểm du lịch -- dịch vụ tại Huế, 570 món đặc sản chuẩn hóa và 1 đơn vị hành chính Thành phố Huế, cùng 6.527 cạnh quan hệ gồm 5.730 cạnh $\text{NEAR\_BY}$, 612 cạnh $\text{LOCATED\_IN}$, 140 cạnh $\text{SERVES}$ và 45 cạnh $\text{ORIGINATED\_FROM}$. Việc gắn tọa độ GPS chuẩn WGS84 kết hợp lọc lân cận Haversine trong bán kính $d \le 1{,}5\text{ km}$ và định tuyến đường bộ OSRM tạo ra cơ chế neo giữ thực thể rõ ràng, giúp kiểm soát hiện tượng bịa đặt địa danh ngoài cơ sở dữ liệu và ngăn chặn đề xuất vượt ngưỡng cự ly.
+\textit{Thứ nhất, xây dựng và kiểm toán đồ thị tri thức không gian du lịch Huế kết hợp khai phá thực đơn ngầm.} Đề tài đã kiểm toán làm sạch 612 địa điểm du lịch -- dịch vụ tại Huế (gắn tọa độ WGS84, sửa 53 tọa độ lỗi), chuẩn hóa bộ từ điển 570 món ăn đặc sản Việt Nam và trích xuất 140 cạnh $\text{SERVES}$ (thuộc 35 món đạt ngưỡng $\text{Conf} \ge 0{,}70$) cùng 45 cạnh $\text{ORIGINATED\_FROM}$ từ 44.355 bài nhận xét TripAdvisor, tạo thành đồ thị 1.183 nút (648 nút hoạt động chính) và 6.527 cạnh quan hệ.
 
-Về khai phá dữ liệu ẩm thực, thuật toán trích xuất thực đơn ngầm từ kho 44.355 bài nhận xét TripAdvisor tại Huế dựa trên bộ từ điển 570 món ăn đã chuyển hóa phản hồi phi cấu trúc của cộng đồng thành các cạnh $\text{SERVES}$ đạt ngưỡng đồng thuận tin cậy $\text{Conf} \ge 0{,}70$. Nhờ đó, hệ thống nhận diện chính xác các món đặc sản tiêu biểu của từng hàng quán mà danh mục đăng ký cố định thường bỏ sót.
+\textit{Thứ hai, thiết kế kiến trúc Spatial GraphRAG kết hợp truy xuất đồ thị, ràng buộc không gian và LLM trọng số mở.} Khung tác tử tự kiểm chứng trên LangGraph (CRAG, $\tau = 0{,}40$) kết hợp lọc lân cận Haversine ($d \le 1{,}5\text{ km}$) và mô hình Qwen2.5-VL:7B lượng tử hóa 4-bit qua Ollama trên GPU NVIDIA Tesla T4 cho phép neo giữ thực thể rõ ràng, hạn chế ảo giác và không phát sinh chi phí gọi API LLM thương mại (vẫn bao gồm chi phí hạ tầng GPU vận hành).
 
-Ở tầng điều phối suy luận, khung tác tử tự suy ngẫm Agentic RAG trên LangGraph kết hợp mô hình thị giác -- ngôn ngữ trọng số mở Qwen2.5-VL:7B định lượng 4-bit qua Ollama trên GPU NVIDIA Tesla T4 trang bị 16~GB VRAM cho phép tự đánh giá độ tin cậy ngữ cảnh và kích hoạt nhánh tìm kiếm trực tuyến khi thiếu thông tin nội bộ. Kiến trúc đạt thời gian đáp ứng trung bình 7,7 giây trên bộ kiểm thử và có thể triển khai trực tiếp trên hạ tầng nội bộ mà không phát sinh chi phí API thương mại.
+\textit{Thứ ba, thực nghiệm đối chứng định lượng và xây dựng nguyên mẫu web/API.} Đánh giá trên 120 kịch bản (100 kịch bản chuẩn và 20 tình huống mở rộng, ngoại lệ) cho thấy Spatial GraphRAG đạt Grounding Rate 96,7\%, tỷ lệ hợp lệ toàn phần 94,2\%, kéo ảo giác xuống 3,3\%, vi phạm cự ly xuống 1,7\% và cự ly trung bình đến điểm neo còn 1,2~km (độ trễ TB 7,1 giây). Hệ thống hoàn thiện nguyên mẫu web thích ứng và cổng API RESTful trên FastAPI, đề xuất khả năng tích hợp với nền tảng Hue-S.
 
-Trong nhánh xử lý đa phương thức, phân hệ nhận diện điểm mốc thị giác sử dụng CLIP ViT-B/32 và chỉ mục ChromaDB gồm 3.528 ảnh di sản -- dịch vụ tại Huế đạt độ chính xác Top-1 98,7\% với tốc độ 42,5~ms mỗi ảnh và Top-3 100,0\% trên 25 danh lam di tích Cố đô qua kiểm định LOOCV.
-
-Đối với bài toán lập lịch trình, giải thuật phân cụm địa lý hai bờ sông Hương kết hợp định tuyến đường bộ OpenStreetMap qua OSRM giúp loại bỏ các lộ trình cắt thẳng qua thành quách hoặc vượt sông không có cầu. Công cụ dự toán ngân sách đi kèm áp dụng biểu giá vé gộp của Trung tâm Bảo tồn Di tích Cố đô Huế, giúp du khách tiết kiệm từ 80.000 đến 120.000 VNĐ khi tham quan tuyến gộp 3 đến 4 di tích.
-
-Sau cùng, hệ thống hoàn thiện giao diện web tương tác thích ứng đa thiết bị cùng cổng API RESTful chuẩn mở trên FastAPI, sẵn sàng kết nối với nền tảng công dân số Hue-S để cung cấp trợ lý ảo hỗ trợ du khách thực địa.
+Bên cạnh ba đóng góp chính, các thành phần kỹ thuật hỗ trợ hoàn thiện nguyên mẫu gồm phân hệ nhận diện ảnh CLIP ViT-B/32 trên 3.528 ảnh (LOOCV 1.388 ảnh đạt Top-1 60,3\%, Top-3 69,5\%, 42,5~ms/ảnh; kết hợp Qwen2.5-VL:7B trên 34 ảnh ngoài mẫu nâng nhận diện đúng từ 29,4\% lên 47,1\%), giải thuật heuristic lập lịch trình hai bờ sông Hương theo OSRM kèm dự toán vé gộp tiết kiệm 80.000--120.000 VNĐ, tiện ích thời tiết và lưu trữ Cloud Firestore.
 
 \section*{2. Những hạn chế của nghiên cứu}
 \phantomsection
 \addcontentsline{toc}{section}{2. Những hạn chế của nghiên cứu}
-Bên cạnh những kết quả đạt được, nghiên cứu thẳng thắn nhìn nhận ba hạn chế khách quan bắt nguồn từ ranh giới dữ liệu và hạ tầng tính toán:
+Bên cạnh những kết quả đạt được, nghiên cứu vẫn còn ba hạn chế xuất phát từ phạm vi dữ liệu và hạ tầng tính toán:
 
-Trước hết là giới hạn về quy mô tập kiểm chuẩn hình ảnh thực địa khi bộ dữ liệu kiểm định chéo LOOCV hiện mới bao phủ 25 danh lam thắng cảnh và di tích trọng điểm với 77 ảnh mẫu. Mặc dù cơ sở dữ liệu tham chiếu đã được mở rộng lên 3.528 hình ảnh, năng lực nhận diện vẫn cần được kiểm thử định lượng thêm trên các mẫu ảnh chụp ban đêm hoặc điều kiện ánh sáng yếu do du khách cung cấp.
+Trước hết là giới hạn trên các tình huống nằm ngoài phạm vi đồ thị và ảnh thực địa tương đồng: trên 20 tình huống mở rộng và ngoại lệ, tỷ lệ xử lý đạt chuẩn chỉ đạt 65,0\%; ở nhánh thị giác đơn lẻ CLIP, Top-1 đạt 60,3\% (LOOCV 1.388 ảnh) và 41,2\% (102 ảnh ngoài mẫu, Cosine TB 0,840--0,871); và ở nhóm 40 kịch bản ẩm thực có 25 ca ngoại ô thiếu món hiếm trong $1{,}5\text{ km}$ khiến khớp món nhóm này đạt 17,1\%.
 
-Ngoài ra, hệ thống chưa tích hợp các biến số đô thị biến động theo thời gian thực như tình trạng ùn tắc giao thông cục bộ trong khung giờ cao điểm, ngập lụt tạm thời vào mùa mưa lũ miền Trung, hay lịch đóng mở cửa đột xuất của một số di tích nhỏ khi trùng tu hoặc diễn ra đại lễ.
+Ngoài ra, hệ thống chưa tích hợp các biến số thời gian thực như ùn tắc giao thông giờ cao điểm, ngập lụt mùa mưa lũ hay lịch đóng cửa đột xuất của một số di tích khi trùng tu hoặc đại lễ.
 
-Hạn chế còn lại nằm ở chi phí tính toán và độ trễ suy luận của mô hình Qwen2.5-VL:7B phiên bản lượng tử hóa 4-bit nặng xấp xỉ 4,7~GB khi vận hành trực tiếp trên một GPU đơn như NVIDIA Tesla T4 với 16~GB VRAM. Dù hệ thống đã phân tách thành hai pha xử lý, trong đó CLIP ViT-B/32 trích xuất định danh địa điểm trong 42,5~ms trước khi chuyển ngữ cảnh đã neo giữ vào Qwen2.5-VL:7B, thời gian đáp ứng trung bình 7,7 giây mỗi lượt hỏi và cơ chế phục vụ tuần tự trên đơn GPU vẫn gây áp lực khi có nhiều người dùng truy cập đồng thời mà chưa trang bị cụm máy chủ GPU chuyên dụng.
+Hạn chế còn lại nằm ở chi phí tính toán và độ trễ suy luận của mô hình Qwen2.5-VL:7B (lượng tử hóa 4-bit, dung lượng xấp xỉ 4,7~GB) khi vận hành trên một GPU đơn như NVIDIA Tesla T4 (16~GB VRAM). Thời gian đáp ứng trung bình 7,1 giây mỗi lượt hỏi cùng cơ chế xử lý tuần tự trên đơn GPU dễ gây nghẽn cổ chai khi có nhiều người dùng truy cập đồng thời nếu chưa nâng cấp lên cụm máy chủ GPU chuyên dụng hoặc phục vụ suy luận song song.
 
 \section*{3. Kiến nghị và hướng phát triển tiếp theo}
+\enlargethispage{0.8cm}
 \phantomsection
 \addcontentsline{toc}{section}{3. Kiến nghị và hướng phát triển tiếp theo}
 
-Từ các kết quả và hạn chế đã phân tích, năm định hướng phát triển tiếp theo được đề xuất:
+Từ các kết quả và hạn chế đã phân tích, sáu định hướng phát triển tiếp theo được đề xuất:
 
-Về nhận diện hình ảnh di sản chuyên sâu, có thể tinh chỉnh LoRA/QLoRA cho Qwen2.5-VL trên tập hoa văn di tích và văn bia Hán Nôm tại Huế để nhận diện chi tiết kiến trúc trên ảnh thực địa.
+Về nhận diện di sản và điều phối suy luận, cần tinh chỉnh LoRA/QLoRA cho Qwen2.5-VL trên văn bia, hoa văn kiến trúc Huế; đồng thời nâng ngưỡng $\text{Sim}_{\text{clip}}$, bắt buộc chuyển nhánh tìm kiếm web khi \texttt{matched\_places} rỗng và nâng cấp bộ lọc miền theo ngữ cảnh.
 
-Về thuật toán định tuyến, hướng mở rộng tiếp theo là cơ chế tái lập lịch trình động theo thời gian thực dựa trên GPS di động và dữ liệu thời tiết Open-Meteo, tự động điều chỉnh điểm đến khi lịch trình thay đổi hoặc trời mưa.
+Đối với định tuyến, hệ thống cần bổ sung tái lập lịch trình động theo GPS và thời tiết Open-Meteo khi trời mưa.
 
-Về phạm vi dữ liệu không gian, đồ thị tri thức không gian có thể mở rộng ra toàn bộ hành lang di sản miền Trung kết nối Huế -- Đà Nẵng -- Hội An -- Quảng Bình, hỗ trợ thiết kế các chuyến du lịch xuyên tỉnh đa ngày liền mạch.
+Về dữ liệu không gian, đồ thị tri thức có thể mở rộng liên kết hành lang di sản Huế -- Đà Nẵng -- Hội An -- Quảng Bình.
 
-Về triển khai thực tế tại địa phương, hướng tiếp theo là phối hợp kỹ thuật với Trung tâm Giám sát Điều hành Đô thị Thông minh IOC Thành phố Huế để thử nghiệm cổng API trên môi trường Hue-S và thu thập phản hồi người dùng trong các kỳ Festival Huế.
+Về triển khai, cần phối hợp với IOC Thành phố Huế thử nghiệm cổng API trên Hue-S.
 
-Cuối cùng, kiến trúc lưu trữ Cloud Firestore nên được nâng cấp sang mô hình bộ sưu tập con phân cấp theo từng phiên đàm thoại, kết hợp phân trang và dọn dẹp tự động để sẵn sàng phục vụ quy mô lớn mà không vướng giới hạn tài liệu 1~MB.
+Bên cạnh đó, có thể tích hợp nhận dạng và tổng hợp tiếng nói (Text-to-Speech) đa ngôn ngữ để du khách hỏi đáp rảnh tay và nghe thuyết minh GPS tự động như hướng dẫn viên ảo.
+
+Sau cùng, Cloud Firestore cần nâng cấp sang subcollection theo phiên kèm phân trang để tránh giới hạn 1~MB.

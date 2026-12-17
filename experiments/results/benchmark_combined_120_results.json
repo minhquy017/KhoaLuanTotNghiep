@@ -1,0 +1,3965 @@
+{
+  "summary": {
+    "Zero-shot LLM (100 in-domain)": {},
+    "Naive RAG (100 in-domain)": {},
+    "Spatial GraphRAG (120 combined)": {
+      "n_total": 120,
+      "n_in_domain": 100,
+      "n_ood": 20,
+      "grounded_or_honest_pct": 96.7,
+      "fully_valid_pct": 94.2,
+      "avg_grounding_rate": 96.7,
+      "avg_hallucination_rate": 3.3,
+      "avg_violation_rate": 1.7,
+      "avg_distance_km_in_domain": 1.2,
+      "avg_dish_alignment_rate_in_domain": 62.5,
+      "avg_latency_sec": 7.1
+    },
+    "OOD Stress Test (20 queries)": {
+      "pass_rate_pct": 65.0,
+      "avg_latency_sec": 4.14
+    }
+  },
+  "results": [
+    {
+      "q": {
+        "id": "Q01",
+        "category": "Spatial_Culinary",
+        "query": "Ăn bún bò ở đâu ngon và gần Đại Nội Huế nhất?",
+        "anchor_node": "place_8875",
+        "anchor_name": "Đại Nội Huế",
+        "target_dish": "Bún bò Huế",
+        "max_valid_distance_km": 2.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.77,
+        "violation_rate": 0.0,
+        "dish_alignment": 33.3,
+        "latency": 2.61
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.6,
+        "violation_rate": 0.0,
+        "dish_alignment": 100.0,
+        "latency": 1.84
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 100.0,
+        "latency": 3.71
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q02",
+        "category": "Spatial_Culinary",
+        "query": "Sau khi tham quan chùa Thiên Mụ, gần đó có quán bánh ướt thịt nướng nào ngon không?",
+        "anchor_node": "place_8876",
+        "anchor_name": "Chùa Thiên Mụ",
+        "target_dish": "Bánh ướt thịt nướng",
+        "max_valid_distance_km": 2.0
+      },
+      "zero_shot": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 5.75,
+        "violation_rate": 100.0,
+        "dish_alignment": 0.0,
+        "latency": 2.44
+      },
+      "naive_rag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 3.0,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.7
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 33.3,
+        "latency": 5.37
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q03",
+        "category": "Spatial_Culinary",
+        "query": "Tìm quán cơm hến ngon và uy tín tại khu vực Cồn Hến",
+        "anchor_node": "place_8882",
+        "anchor_name": "Cồn Hến",
+        "target_dish": "Cơm hến",
+        "max_valid_distance_km": 1.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.14,
+        "violation_rate": 66.7,
+        "dish_alignment": 66.7,
+        "latency": 2.16
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.64,
+        "violation_rate": 100.0,
+        "dish_alignment": 100.0,
+        "latency": 1.41
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.1,
+        "violation_rate": 0.0,
+        "dish_alignment": 50.0,
+        "latency": 5.66
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q04",
+        "category": "Spatial_Culinary",
+        "query": "Gần lăng Tự Đức có quán bánh bèo, bánh nậm nào ngon chuẩn vị?",
+        "anchor_node": "place_8880",
+        "anchor_name": "Lăng Tự Đức",
+        "target_dish": "Bánh bèo",
+        "max_valid_distance_km": 2.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 4.92,
+        "violation_rate": 100.0,
+        "dish_alignment": 0.0,
+        "latency": 1.69
+      },
+      "naive_rag": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 637.26,
+        "violation_rate": 100.0,
+        "dish_alignment": 0.0,
+        "latency": 1.97
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 6.44
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q05",
+        "category": "Spatial_Culinary",
+        "query": "Quán chè Hẻm nổi tiếng ở Huế nằm ở đâu và gần đó có gì ăn ngon?",
+        "anchor_node": "place_8883",
+        "anchor_name": "Chè Hẻm",
+        "target_dish": "Chè Huế",
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 182.7,
+        "violation_rate": 100.0,
+        "dish_alignment": 0.0,
+        "latency": 2.77
+      },
+      "naive_rag": {
+        "grounding_rate": 66.7,
+        "hallucination_rate": 33.3,
+        "avg_distance_km": 272.81,
+        "violation_rate": 100.0,
+        "dish_alignment": 0.0,
+        "latency": 1.47
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 6.76
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q06",
+        "category": "Spatial_Culinary",
+        "query": "Tìm quán bánh khoái và nem lụi ngon ở khu vực phố Tây Chu Văn An",
+        "anchor_node": "place_8882",
+        "anchor_name": "Phố đi bộ Chu Văn An",
+        "target_dish": "Bánh khoái",
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 2.25,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.88
+      },
+      "naive_rag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 2.25,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.56
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.69,
+        "violation_rate": 0.0,
+        "dish_alignment": 25.0,
+        "latency": 4.87
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q07",
+        "category": "Spatial_Culinary",
+        "query": "Tôi đang ở Chợ Đông Ba, muốn ăn bún mắm nêm hoặc bún giấm nuốc gần đây",
+        "anchor_node": "place_8875",
+        "anchor_name": "Chợ Đông Ba",
+        "target_dish": "Bún mắm nêm",
+        "max_valid_distance_km": 1.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.18,
+        "violation_rate": 100.0,
+        "dish_alignment": 0.0,
+        "latency": 1.31
+      },
+      "naive_rag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 1.5,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 0.98
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 5.65
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q08",
+        "category": "Spatial_Culinary",
+        "query": "Gần chùa Từ Hiếu có quán cơm chay thanh tịnh nào ngon không?",
+        "anchor_node": "place_8880",
+        "anchor_name": "Chùa Từ Hiếu",
+        "target_dish": "Cơm chay",
+        "max_valid_distance_km": 2.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 5.1,
+        "violation_rate": 75.0,
+        "dish_alignment": 0.0,
+        "latency": 1.63
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 3.94,
+        "violation_rate": 33.3,
+        "dish_alignment": 0.0,
+        "latency": 1.45
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 4.31
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q09",
+        "category": "Spatial_Culinary",
+        "query": "Quán bánh canh Nam Phổ ngon gần khu vực Thành Nội bờ Bắc",
+        "anchor_node": "place_8875",
+        "anchor_name": "Thành Nội Huế",
+        "target_dish": "Bánh canh Nam Phổ",
+        "max_valid_distance_km": 2.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.3,
+        "violation_rate": 0.0,
+        "dish_alignment": 33.3,
+        "latency": 1.84
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.99,
+        "violation_rate": 0.0,
+        "dish_alignment": 50.0,
+        "latency": 1.14
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 33.3,
+        "latency": 5.98
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q10",
+        "category": "Spatial_Culinary",
+        "query": "Tìm quán chè bột lọc bọc heo quay ngon gần Cửa Thượng Tứ",
+        "anchor_node": "place_8875",
+        "anchor_name": "Cửa Thượng Tứ",
+        "target_dish": "Chè heo quay",
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 0.63,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 1.79
+      },
+      "naive_rag": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 0.63,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 1.38
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 5.36
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q11",
+        "category": "Spatial_Culinary",
+        "query": "Quán vả trộn tôm thịt ngon phục vụ ẩm thực truyền thống gần Đàn Nam Giao",
+        "anchor_node": "place_8880",
+        "anchor_name": "Đàn Nam Giao",
+        "target_dish": "Vả trộn",
+        "max_valid_distance_km": 2.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 168.91,
+        "violation_rate": 66.7,
+        "dish_alignment": 0.0,
+        "latency": 1.8
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 250.82,
+        "violation_rate": 50.0,
+        "dish_alignment": 0.0,
+        "latency": 1.68
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 4.73
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q12",
+        "category": "Spatial_Culinary",
+        "query": "Gần Cung An Định có quán bánh bèo chén gia truyền nào không?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Cung An Định",
+        "target_dish": "Bánh bèo",
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.04,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 1.78
+      },
+      "naive_rag": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 1.31,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 1.34
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 4.59
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q13",
+        "category": "Spatial_Culinary",
+        "query": "Uống trà cung đình Huế ở đâu chuẩn vị gần đường Lê Lợi bờ Nam?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Đường Lê Lợi",
+        "target_dish": "Trà cung đình",
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 640.28,
+        "violation_rate": 100.0,
+        "dish_alignment": 0.0,
+        "latency": 1.21
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 320.52,
+        "violation_rate": 50.0,
+        "dish_alignment": 0.0,
+        "latency": 1.18
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 4.1
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q14",
+        "category": "Spatial_Culinary",
+        "query": "Quán cơm niêu gia đình ngon gần Ga Huế bờ Nam",
+        "anchor_node": "place_8882",
+        "anchor_name": "Ga Huế",
+        "target_dish": "Cơm niêu",
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.95,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 2.03
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.13,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 1.28
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.73,
+        "violation_rate": 0.0,
+        "dish_alignment": 50.0,
+        "latency": 3.73
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q15",
+        "category": "Spatial_Culinary",
+        "query": "Quán bún bò Mụ Rơi đường Mai Thúc Loan có mở cửa trưa không?",
+        "anchor_node": "place_8875",
+        "anchor_name": "Mai Thúc Loan",
+        "target_dish": "Bún bò Huế",
+        "max_valid_distance_km": 1.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.85,
+        "violation_rate": 100.0,
+        "dish_alignment": 0.0,
+        "latency": 1.62
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.79,
+        "violation_rate": 100.0,
+        "dish_alignment": 0.0,
+        "latency": 1.75
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 50.0,
+        "latency": 2.72
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q16",
+        "category": "Spatial_Culinary",
+        "query": "Ăn vặt đêm ở công viên Thương Bạc bờ Bắc có những món gì ngon?",
+        "anchor_node": "place_8875",
+        "anchor_name": "Công viên Thương Bạc",
+        "target_dish": "Ăn vặt Huế",
+        "max_valid_distance_km": 1.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.14,
+        "violation_rate": 100.0,
+        "dish_alignment": 0.0,
+        "latency": 2.38
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 270.46,
+        "violation_rate": 100.0,
+        "dish_alignment": 0.0,
+        "latency": 1.87
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 6.4
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q17",
+        "category": "Spatial_Culinary",
+        "query": "Tìm quán bún cua, bánh canh cá lóc ngon ở đường Đinh Tiên Hoàng",
+        "anchor_node": "place_8875",
+        "anchor_name": "Đinh Tiên Hoàng",
+        "target_dish": "Bánh canh cá lóc",
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.27,
+        "violation_rate": 50.0,
+        "dish_alignment": 0.0,
+        "latency": 1.84
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 341.43,
+        "violation_rate": 50.0,
+        "dish_alignment": 0.0,
+        "latency": 1.78
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 10.62
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q18",
+        "category": "Spatial_Culinary",
+        "query": "Quán cà phê muối đặc sản gần đường Đặng Thái Thân bờ Bắc",
+        "anchor_node": "place_8875",
+        "anchor_name": "Đặng Thái Thân",
+        "target_dish": "Cà phê muối",
+        "max_valid_distance_km": 1.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.42,
+        "violation_rate": 75.0,
+        "dish_alignment": 25.0,
+        "latency": 2.04
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.25,
+        "violation_rate": 66.7,
+        "dish_alignment": 33.3,
+        "latency": 1.34
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.96,
+        "violation_rate": 0.0,
+        "dish_alignment": 12.5,
+        "latency": 7.7
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q19",
+        "category": "Spatial_Culinary",
+        "query": "Quán bánh ép Huế ngon gần đường Nhật Lệ trong Thành Nội",
+        "anchor_node": "place_8875",
+        "anchor_name": "Đường Nhật Lệ",
+        "target_dish": "Bánh ép",
+        "max_valid_distance_km": 1.2
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.62,
+        "violation_rate": 66.7,
+        "dish_alignment": 33.3,
+        "latency": 2.04
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.48,
+        "violation_rate": 50.0,
+        "dish_alignment": 50.0,
+        "latency": 1.3
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 66.7,
+        "latency": 2.95
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q20",
+        "category": "Spatial_Culinary",
+        "query": "Ăn bánh nậm, bánh lọc bọc lá chuối ngon quanh chợ An Cựu",
+        "anchor_node": "place_8882",
+        "anchor_name": "Chợ An Cựu",
+        "target_dish": "Bánh nậm",
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 161.13,
+        "violation_rate": 50.0,
+        "dish_alignment": 50.0,
+        "latency": 2.2
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 321.53,
+        "violation_rate": 100.0,
+        "dish_alignment": 100.0,
+        "latency": 1.35
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 66.7,
+        "latency": 5.96
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q21",
+        "category": "Spatial_Culinary",
+        "query": "Quán bún bò O Cương Chú Điệp đường Đống Đa nằm ở bờ nào?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Đường Đống Đa",
+        "target_dish": "Bún bò Huế",
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 2.25,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.01
+      },
+      "naive_rag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 2.25,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.29
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 2.84
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q22",
+        "category": "Spatial_Culinary",
+        "query": "Tìm quán bánh ram ít và bánh quai vạc ngon gần ngã tư Hùng Vương",
+        "anchor_node": "place_8882",
+        "anchor_name": "Hùng Vương",
+        "target_dish": "Bánh ram ít",
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 2.25,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.79
+      },
+      "naive_rag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 2.25,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.94
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.76,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 4.16
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q23",
+        "category": "Spatial_Culinary",
+        "query": "Quán bánh cuốn tôm chua thịt luộc ngon khu vực Gia Hội",
+        "anchor_node": "place_8875",
+        "anchor_name": "Phố cổ Gia Hội",
+        "target_dish": "Tôm chua thịt luộc",
+        "max_valid_distance_km": 2.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.82,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 1.65
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.88,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 1.38
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 2.99
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q24",
+        "category": "Spatial_Culinary",
+        "query": "Gần Lăng Khải Định có quán ăn trưa nào đặc sản Thủy Bằng không?",
+        "anchor_node": "place_8879",
+        "anchor_name": "Lăng Khải Định",
+        "target_dish": "Bánh bèo",
+        "max_valid_distance_km": 3.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 6.49,
+        "violation_rate": 75.0,
+        "dish_alignment": 0.0,
+        "latency": 1.74
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 5.79,
+        "violation_rate": 75.0,
+        "dish_alignment": 0.0,
+        "latency": 1.57
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 3.89
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q25",
+        "category": "Spatial_Culinary",
+        "query": "Tìm quán nem lụi nướng sả thơm ngon gần Cửa Quảng Đức",
+        "anchor_node": "place_8875",
+        "anchor_name": "Cửa Quảng Đức",
+        "target_dish": "Nem lụi",
+        "max_valid_distance_km": 1.2
+      },
+      "zero_shot": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 1.8,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.68
+      },
+      "naive_rag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 1.8,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.62
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 4.21
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q26",
+        "category": "Spatial_Culinary",
+        "query": "Quán chè mợ Tôn Đích có những loại chè đặc trưng nào?",
+        "anchor_node": "place_8875",
+        "anchor_name": "Công viên Thương Bạc",
+        "target_dish": "Chè Huế",
+        "max_valid_distance_km": 1.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.63,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 1.68
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.21,
+        "violation_rate": 50.0,
+        "dish_alignment": 0.0,
+        "latency": 1.69
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 4.55
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q27",
+        "category": "Spatial_Culinary",
+        "query": "Quán bún mắm nêm Mệ Thẻ đường Bà Triệu có xa cầu Trường Tiền không?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Cầu Trường Tiền",
+        "target_dish": "Bún mắm nêm",
+        "max_valid_distance_km": 1.8
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.64,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 1.2
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.64,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 1.01
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.64,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 3.64
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q28",
+        "category": "Spatial_Culinary",
+        "query": "Ăn bánh mì bột lọc Tràng Tiền đêm ở bờ Nam đoạn nào ngon?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Chân cầu Trường Tiền",
+        "target_dish": "Bánh mì bột lọc",
+        "max_valid_distance_km": 1.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.15,
+        "violation_rate": 0.0,
+        "dish_alignment": 33.3,
+        "latency": 1.43
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.15,
+        "violation_rate": 0.0,
+        "dish_alignment": 50.0,
+        "latency": 1.53
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.27,
+        "violation_rate": 0.0,
+        "dish_alignment": 25.0,
+        "latency": 4.63
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q29",
+        "category": "Spatial_Culinary",
+        "query": "Quán cơm hến Hoa Đông ở thôn Vỹ Dạ có bán chè bắp không?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Thôn Vỹ Dạ",
+        "target_dish": "Cơm hến",
+        "max_valid_distance_km": 1.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.83,
+        "violation_rate": 66.7,
+        "dish_alignment": 66.7,
+        "latency": 0.88
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.83,
+        "violation_rate": 66.7,
+        "dish_alignment": 66.7,
+        "latency": 1.0
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.01,
+        "violation_rate": 0.0,
+        "dish_alignment": 60.0,
+        "latency": 3.11
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q30",
+        "category": "Spatial_Culinary",
+        "query": "Tìm quán bánh khoái Lạc Thiện lâu đời nhất ở Huế",
+        "anchor_node": "place_8875",
+        "anchor_name": "Cửa Thượng Tứ",
+        "target_dish": "Bánh khoái",
+        "max_valid_distance_km": 1.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.92,
+        "violation_rate": 100.0,
+        "dish_alignment": 0.0,
+        "latency": 1.84
+      },
+      "naive_rag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 1.5,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.53
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.68,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 4.1
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q31",
+        "category": "Spatial_Culinary",
+        "query": "Gần Đồi Vọng Cảnh có quán nước mía hoặc ẩm thực nhẹ nào không?",
+        "anchor_node": "place_8880",
+        "anchor_name": "Đồi Vọng Cảnh",
+        "target_dish": "Ăn nhẹ",
+        "max_valid_distance_km": 2.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 3.49,
+        "violation_rate": 50.0,
+        "dish_alignment": 0.0,
+        "latency": 1.61
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 3.49,
+        "violation_rate": 50.0,
+        "dish_alignment": 0.0,
+        "latency": 1.29
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 4.89
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q32",
+        "category": "Spatial_Culinary",
+        "query": "Quán bún bò Bà Tuyết ở đường Nguyễn Công Trứ có đông không?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Nguyễn Công Trứ",
+        "target_dish": "Bún bò Huế",
+        "max_valid_distance_km": 1.2
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.77,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 1.96
+      },
+      "naive_rag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 1.8,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.01
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 2.99
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q33",
+        "category": "Spatial_Culinary",
+        "query": "Tìm quán cơm chay ngon gần chùa Báo Quốc",
+        "anchor_node": "place_8882",
+        "anchor_name": "Chùa Báo Quốc",
+        "target_dish": "Cơm chay",
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 0.77,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 1.73
+      },
+      "naive_rag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 2.25,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.39
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 5.11
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q34",
+        "category": "Spatial_Culinary",
+        "query": "Quán hải sản cá kình đầm chuồn ăn ở đâu ngon nhất?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Đầm Chuồn",
+        "target_dish": "Bánh khoái cá kình",
+        "max_valid_distance_km": 8.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.46,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 2.03
+      },
+      "naive_rag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 12.0,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.66
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 4.62
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q35",
+        "category": "Spatial_Culinary",
+        "query": "Quán bún giấm nuốc Huế mùa hè ăn ở đâu ngon nhất bờ Bắc?",
+        "anchor_node": "place_8875",
+        "anchor_name": "Chợ Đông Ba",
+        "target_dish": "Bún giấm nuốc",
+        "max_valid_distance_km": 1.2
+      },
+      "zero_shot": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 11.56,
+        "violation_rate": 100.0,
+        "dish_alignment": 0.0,
+        "latency": 1.97
+      },
+      "naive_rag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 1.8,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.32
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 4.84
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q36",
+        "category": "Spatial_Culinary",
+        "query": "Tìm quán nem tré gia truyền Đông Ba làm quà biếu",
+        "anchor_node": "place_8875",
+        "anchor_name": "Đào Duy Từ",
+        "target_dish": "Tré Huế",
+        "max_valid_distance_km": 1.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.55,
+        "violation_rate": 100.0,
+        "dish_alignment": 0.0,
+        "latency": 1.62
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.18,
+        "violation_rate": 100.0,
+        "dish_alignment": 0.0,
+        "latency": 1.21
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 3.87
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q37",
+        "category": "Spatial_Culinary",
+        "query": "Quán ốc và đồ ăn vặt sinh viên bờ Nam đường Hồ Đắc Di",
+        "anchor_node": "place_8882",
+        "anchor_name": "Hồ Đắc Di",
+        "target_dish": "Ốc cay Huế",
+        "max_valid_distance_km": 2.0
+      },
+      "zero_shot": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 0.77,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 2.13
+      },
+      "naive_rag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 3.0,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.51
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.23,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 3.87
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q38",
+        "category": "Spatial_Culinary",
+        "query": "Tìm quán bánh canh cua rời ngon gần chợ Tây Lộc",
+        "anchor_node": "place_8875",
+        "anchor_name": "Chợ Tây Lộc",
+        "target_dish": "Bánh canh cua",
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.21,
+        "violation_rate": 33.3,
+        "dish_alignment": 0.0,
+        "latency": 1.82
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.37,
+        "violation_rate": 50.0,
+        "dish_alignment": 0.0,
+        "latency": 1.99
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 4.06
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q39",
+        "category": "Spatial_Culinary",
+        "query": "Quán bánh bèo Chi đường Lê Ngô Cát gần lăng Tự Đức",
+        "anchor_node": "place_8880",
+        "anchor_name": "Lê Ngô Cát",
+        "target_dish": "Bánh bèo",
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 1.16,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 1.18
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 3.35,
+        "violation_rate": 50.0,
+        "dish_alignment": 0.0,
+        "latency": 1.82
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.83,
+        "violation_rate": 0.0,
+        "dish_alignment": 0.0,
+        "latency": 6.99
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q40",
+        "category": "Spatial_Culinary",
+        "query": "Quán bánh ướt thịt nướng Huyền Anh Kim Long có chỗ đỗ xe không?",
+        "anchor_node": "place_8876",
+        "anchor_name": "Kim Long",
+        "target_dish": "Bánh ướt thịt nướng",
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.65,
+        "violation_rate": 50.0,
+        "dish_alignment": 50.0,
+        "latency": 0.9
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.65,
+        "violation_rate": 50.0,
+        "dish_alignment": 50.0,
+        "latency": 0.97
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 50.0,
+        "latency": 3.51
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q41",
+        "category": "Spatial_Proximity",
+        "query": "Sau khi tham quan Đại Nội thì nên đi đâu tiếp gần đó trong bán kính 1km?",
+        "anchor_node": "place_8875",
+        "anchor_name": "Đại Nội Huế",
+        "target_dish": null,
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 2.25,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 1.29
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 2.05,
+        "violation_rate": 100.0,
+        "dish_alignment": 95.0,
+        "latency": 1.77
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 9.98
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q42",
+        "category": "Spatial_Proximity",
+        "query": "Từ chùa Thiên Mụ có thể đi bộ sang Văn Thánh Huế được không?",
+        "anchor_node": "place_8876",
+        "anchor_name": "Chùa Thiên Mụ",
+        "target_dish": null,
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 2.25,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.49
+      },
+      "naive_rag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 2.25,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.3
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 3.89
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q43",
+        "category": "Spatial_Proximity",
+        "query": "Từ Đồi Vọng Cảnh nên ghé những điểm lăng tẩm nào tiện đường?",
+        "anchor_node": "place_8880",
+        "anchor_name": "Đồi Vọng Cảnh",
+        "target_dish": null,
+        "max_valid_distance_km": 2.5
+      },
+      "zero_shot": {
+        "grounding_rate": 75.0,
+        "hallucination_rate": 25.0,
+        "avg_distance_km": 5.19,
+        "violation_rate": 66.7,
+        "dish_alignment": 95.0,
+        "latency": 2.3
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 5.5,
+        "violation_rate": 50.0,
+        "dish_alignment": 95.0,
+        "latency": 1.89
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 4.6
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q44",
+        "category": "Spatial_Proximity",
+        "query": "Các điểm di tích có thể đi bộ tham quan trong 15 phút từ Chợ Đông Ba",
+        "anchor_node": "place_8875",
+        "anchor_name": "Chợ Đông Ba",
+        "target_dish": null,
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 2.25,
+        "violation_rate": 66.7,
+        "dish_alignment": 95.0,
+        "latency": 2.23
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.18,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.86
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 12.37
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q45",
+        "category": "Spatial_Proximity",
+        "query": "Từ Lăng Khải Định ghé điểm tham quan nào lân cận tiện đường về trung tâm?",
+        "anchor_node": "place_8879",
+        "anchor_name": "Lăng Khải Định",
+        "target_dish": null,
+        "max_valid_distance_km": 4.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 4.07,
+        "violation_rate": 100.0,
+        "dish_alignment": 95.0,
+        "latency": 1.31
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 4.07,
+        "violation_rate": 100.0,
+        "dish_alignment": 95.0,
+        "latency": 1.39
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 4.64
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q46",
+        "category": "Spatial_Proximity",
+        "query": "Làng hương Thủy Xuân nằm gần những di tích nào nhất?",
+        "anchor_node": "place_8880",
+        "anchor_name": "Làng hương Thủy Xuân",
+        "target_dish": null,
+        "max_valid_distance_km": 2.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 3.27,
+        "violation_rate": 75.0,
+        "dish_alignment": 95.0,
+        "latency": 1.25
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 19.28,
+        "violation_rate": 66.7,
+        "dish_alignment": 95.0,
+        "latency": 1.22
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 3.78
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q47",
+        "category": "Spatial_Proximity",
+        "query": "Quanh Cung An Định có điểm tham quan kiến trúc nào đẹp?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Cung An Định",
+        "target_dish": null,
+        "max_valid_distance_km": 2.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.06,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 2.25
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.12,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.98
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 6.33
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q48",
+        "category": "Spatial_Proximity",
+        "query": "Từ Đồi Thiên An đi Lăng Khải Định mất bao xa và qua những đâu?",
+        "anchor_node": "place_8879",
+        "anchor_name": "Đồi Thiên An",
+        "target_dish": null,
+        "max_valid_distance_km": 3.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 3.66,
+        "violation_rate": 50.0,
+        "dish_alignment": 95.0,
+        "latency": 1.92
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 5.26,
+        "violation_rate": 50.0,
+        "dish_alignment": 95.0,
+        "latency": 1.32
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 6.12
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q49",
+        "category": "Spatial_Proximity",
+        "query": "Quanh khu vực Chùa Từ Hiếu có những ngôi cổ tự nào khác?",
+        "anchor_node": "place_8880",
+        "anchor_name": "Chùa Từ Hiếu",
+        "target_dish": null,
+        "max_valid_distance_km": 2.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 3.68,
+        "violation_rate": 75.0,
+        "dish_alignment": 95.0,
+        "latency": 3.05
+      },
+      "naive_rag": {
+        "grounding_rate": 33.3,
+        "hallucination_rate": 66.7,
+        "avg_distance_km": 1.78,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.69
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 11.62
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q50",
+        "category": "Spatial_Proximity",
+        "query": "Các di tích lịch sử nằm trên trục đường Bạch Đằng phố cổ Gia Hội",
+        "anchor_node": "place_8875",
+        "anchor_name": "Bạch Đằng Gia Hội",
+        "target_dish": null,
+        "max_valid_distance_km": 2.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.88,
+        "violation_rate": 25.0,
+        "dish_alignment": 95.0,
+        "latency": 2.24
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.86,
+        "violation_rate": 33.3,
+        "dish_alignment": 95.0,
+        "latency": 1.57
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 12.47
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q51",
+        "category": "Spatial_Proximity",
+        "query": "Điểm tham quan gần Bảo tàng Lịch sử Thừa Thiên Huế trong Thành Nội",
+        "anchor_node": "place_8875",
+        "anchor_name": "Bảo tàng Lịch sử",
+        "target_dish": null,
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.92,
+        "violation_rate": 50.0,
+        "dish_alignment": 95.0,
+        "latency": 1.99
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 6.81,
+        "violation_rate": 50.0,
+        "dish_alignment": 95.0,
+        "latency": 1.81
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 3.86
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q52",
+        "category": "Spatial_Proximity",
+        "query": "Nhà vườn An Hiên nằm gần điểm du lịch nào trên trục đường Kim Long?",
+        "anchor_node": "place_8876",
+        "anchor_name": "Nhà vườn An Hiên",
+        "target_dish": null,
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.27,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 0.86
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.27,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 0.74
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 3.62
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q53",
+        "category": "Spatial_Proximity",
+        "query": "Từ Lăng Minh Mạng sang Lăng Gia Long đi bằng đường nào thuận tiện?",
+        "anchor_node": "place_8879",
+        "anchor_name": "Lăng Minh Mạng",
+        "target_dish": null,
+        "max_valid_distance_km": 5.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 4.91,
+        "violation_rate": 50.0,
+        "dish_alignment": 95.0,
+        "latency": 2.45
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 3.92,
+        "violation_rate": 33.3,
+        "dish_alignment": 95.0,
+        "latency": 1.14
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 7.48
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q54",
+        "category": "Spatial_Proximity",
+        "query": "Dọc đường Lê Lợi bờ Nam có những công trình kiến trúc Pháp nào nổi bật?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Đường Lê Lợi",
+        "target_dish": null,
+        "max_valid_distance_km": 2.0
+      },
+      "zero_shot": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 3.0,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 1.18
+      },
+      "naive_rag": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 3.0,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 1.73
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 7.61
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q55",
+        "category": "Spatial_Proximity",
+        "query": "Đường lên Chùa Huyền Không Sơn Thượng đi qua những cảnh quan nào?",
+        "anchor_node": "place_8876",
+        "anchor_name": "Huyền Không Sơn Thượng",
+        "target_dish": null,
+        "max_valid_distance_km": 6.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 5.76,
+        "violation_rate": 25.0,
+        "dish_alignment": 95.0,
+        "latency": 2.94
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 5.74,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.81
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 5.91
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q56",
+        "category": "Spatial_Proximity",
+        "query": "Cầu ngói Thanh Toàn cách trung tâm Huế bao xa và có gì tham quan?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Cầu ngói Thanh Toàn",
+        "target_dish": null,
+        "max_valid_distance_km": 6.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 3.43,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.89
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 3.43,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.91
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 7.1
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q57",
+        "category": "Spatial_Proximity",
+        "query": "Khám phá Làng chài Đầm Chuồn Tam Giang nên đi vào buổi nào?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Đầm Chuồn",
+        "target_dish": null,
+        "max_valid_distance_km": 10.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 2.96,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 2.23
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 2.96,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.89
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 5.06
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q58",
+        "category": "Spatial_Proximity",
+        "query": "Rừng ngập mặn Rú Chá nằm ở đâu và kết hợp đi cùng điểm nào?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Rú Chá",
+        "target_dish": null,
+        "max_valid_distance_km": 10.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.95,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 2.01
+      },
+      "naive_rag": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 15.0,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 2.12
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.95,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 4.43
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q59",
+        "category": "Spatial_Proximity",
+        "query": "Làng cổ Phước Tích nằm ở hướng nào từ trung tâm Huế?",
+        "anchor_node": "place_8875",
+        "anchor_name": "Làng cổ Phước Tích",
+        "target_dish": null,
+        "max_valid_distance_km": 35.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 18.49,
+        "violation_rate": 33.3,
+        "dish_alignment": 95.0,
+        "latency": 1.62
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 53.74,
+        "violation_rate": 100.0,
+        "dish_alignment": 95.0,
+        "latency": 0.68
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 3.33
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q60",
+        "category": "Spatial_Proximity",
+        "query": "Từ Lăng Tự Đức đi bộ sang Lăng Đồng Khánh mất bao lâu?",
+        "anchor_node": "place_8880",
+        "anchor_name": "Lăng Tự Đức",
+        "target_dish": null,
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 2.77,
+        "violation_rate": 50.0,
+        "dish_alignment": 95.0,
+        "latency": 2.43
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.51,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.08
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.51,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 4.05
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q61",
+        "category": "Spatial_Proximity",
+        "query": "Các cổng thành cổ đẹp nhất để chụp ảnh quanh Kinh thành Huế",
+        "anchor_node": "place_8875",
+        "anchor_name": "Cửa Thượng Tứ",
+        "target_dish": null,
+        "max_valid_distance_km": 2.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.92,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 2.71
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 8.52,
+        "violation_rate": 100.0,
+        "dish_alignment": 95.0,
+        "latency": 1.89
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 10.51
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q62",
+        "category": "Spatial_Proximity",
+        "query": "Điểm ngắm hoàng hôn đẹp nhất ven sông Hương gần trung tâm",
+        "anchor_node": "place_8882",
+        "anchor_name": "Sông Hương",
+        "target_dish": null,
+        "max_valid_distance_km": 2.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 19.86,
+        "violation_rate": 33.3,
+        "dish_alignment": 95.0,
+        "latency": 1.8
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 58.66,
+        "violation_rate": 100.0,
+        "dish_alignment": 95.0,
+        "latency": 1.43
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 5.29
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q63",
+        "category": "Spatial_Proximity",
+        "query": "Hồ Tịnh Tâm nằm ở đâu trong Kinh thành và gần cổng thành nào?",
+        "anchor_node": "place_8875",
+        "anchor_name": "Hồ Tịnh Tâm",
+        "target_dish": null,
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 2.25,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 0.95
+      },
+      "naive_rag": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 2.25,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 0.99
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.01,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 3.03
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q64",
+        "category": "Spatial_Proximity",
+        "query": "Chùa Báo Quốc và Ga Huế cách nhau bao xa có tiện đi bộ không?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Chùa Báo Quốc",
+        "target_dish": null,
+        "max_valid_distance_km": 1.2
+      },
+      "zero_shot": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 1.8,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.58
+      },
+      "naive_rag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 1.8,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 1.23
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 3.05
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q65",
+        "category": "Spatial_Proximity",
+        "query": "Tuyến đường đi bộ ven sông Hương đoạn từ cầu Phú Xuân đến cầu Trường Tiền",
+        "anchor_node": "place_8882",
+        "anchor_name": "Công viên bờ Nam",
+        "target_dish": null,
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 33.3,
+        "hallucination_rate": 66.7,
+        "avg_distance_km": 0.15,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 2.75
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.15,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.33
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 6.01
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q66",
+        "category": "Spatial_Proximity",
+        "query": "Bến thuyền Tòa Khâm nằm ở đâu và cách phố Tây bao xa?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Bến thuyền Tòa Khâm",
+        "target_dish": null,
+        "max_valid_distance_km": 1.0
+      },
+      "zero_shot": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 1.5,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 1.31
+      },
+      "naive_rag": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 1.5,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 1.49
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.77,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 4.05
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q67",
+        "category": "Spatial_Proximity",
+        "query": "Khu phố cổ Bao Vinh còn những ngôi nhà cổ nào?",
+        "anchor_node": "place_8875",
+        "anchor_name": "Phố cổ Bao Vinh",
+        "target_dish": null,
+        "max_valid_distance_km": 3.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 2.52,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.71
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 322.05,
+        "violation_rate": 50.0,
+        "dish_alignment": 95.0,
+        "latency": 1.33
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 4.48
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q68",
+        "category": "Spatial_Proximity",
+        "query": "Bãi biển Thuận An cách Đại Nội Huế bao nhiêu km đường bộ?",
+        "anchor_node": "place_8875",
+        "anchor_name": "Biển Thuận An",
+        "target_dish": null,
+        "max_valid_distance_km": 14.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 11.56,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 0.76
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 11.56,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.04
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 3.0
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q69",
+        "category": "Spatial_Proximity",
+        "query": "Khu du lịch Bạch Mã và Thiền viện Trúc Lâm cách Huế bao xa?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Bạch Mã",
+        "target_dish": null,
+        "max_valid_distance_km": 40.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 26.35,
+        "violation_rate": 50.0,
+        "dish_alignment": 95.0,
+        "latency": 0.99
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 26.35,
+        "violation_rate": 50.0,
+        "dish_alignment": 95.0,
+        "latency": 1.09
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 4.14
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q70",
+        "category": "Spatial_Proximity",
+        "query": "Trường Quốc Học Huế gần những điểm di tích nào ở bờ Nam?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Trường Quốc Học",
+        "target_dish": null,
+        "max_valid_distance_km": 1.5
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 2.1,
+        "violation_rate": 33.3,
+        "dish_alignment": 95.0,
+        "latency": 1.25
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 2.58,
+        "violation_rate": 50.0,
+        "dish_alignment": 95.0,
+        "latency": 1.56
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 8.54
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q71",
+        "category": "Spatial_Proximity",
+        "query": "Điện Hòn Chén nằm ở khúc sông nào và đi thuyền từ đâu?",
+        "anchor_node": "place_8876",
+        "anchor_name": "Điện Hòn Chén",
+        "target_dish": null,
+        "max_valid_distance_km": 5.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 4.3,
+        "violation_rate": 66.7,
+        "dish_alignment": 95.0,
+        "latency": 0.85
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 2.8,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 0.88
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 6.16
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q72",
+        "category": "Spatial_Proximity",
+        "query": "Chùa Từ Đàm có ý nghĩa lịch sử gì và nằm gần điểm nào?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Chùa Từ Đàm",
+        "target_dish": null,
+        "max_valid_distance_km": 2.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.34,
+        "violation_rate": 50.0,
+        "dish_alignment": 95.0,
+        "latency": 1.36
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.48,
+        "violation_rate": 33.3,
+        "dish_alignment": 95.0,
+        "latency": 2.56
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.12,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 7.6
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q73",
+        "category": "Spatial_Proximity",
+        "query": "Khu di tích Chín Hầm nằm gần đồi nào phía Tây Nam?",
+        "anchor_node": "place_8880",
+        "anchor_name": "Khu di tích Chín Hầm",
+        "target_dish": null,
+        "max_valid_distance_km": 3.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 4.17,
+        "violation_rate": 100.0,
+        "dish_alignment": 95.0,
+        "latency": 0.71
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 4.17,
+        "violation_rate": 100.0,
+        "dish_alignment": 95.0,
+        "latency": 0.98
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 6.57
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q74",
+        "category": "Spatial_Proximity",
+        "query": "Làng hoa Thủy Biều có những trải nghiệm sinh thái nào?",
+        "anchor_node": "place_8876",
+        "anchor_name": "Thủy Biều",
+        "target_dish": null,
+        "max_valid_distance_km": 4.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 6.04,
+        "violation_rate": 100.0,
+        "dish_alignment": 95.0,
+        "latency": 2.65
+      },
+      "naive_rag": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 6.0,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 2.62
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 14.06
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q75",
+        "category": "Spatial_Proximity",
+        "query": "Phố đi bộ Nguyễn Đình Chiểu và chợ đêm cầu Trường Tiền mở lúc mấy giờ?",
+        "anchor_node": "place_8882",
+        "anchor_name": "Cầu Trường Tiền",
+        "target_dish": null,
+        "max_valid_distance_km": 1.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.15,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.2
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.15,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.89
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.37,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 4.63
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q76",
+        "category": "Itinerary",
+        "query": "Thiết kế lịch trình du lịch Huế 1 ngày trọn vẹn cho cặp đôi xuất phát bờ Nam",
+        "anchor_node": "place_8882",
+        "anchor_name": "Khách sạn bờ Nam",
+        "target_dish": null,
+        "max_valid_distance_km": 5.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 161.77,
+        "violation_rate": 50.0,
+        "dish_alignment": 95.0,
+        "latency": 3.56
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.29,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 2.85
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 18.88
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q77",
+        "category": "Itinerary",
+        "query": "Lập lịch trình 2 ngày khám phá Huế theo phong cách văn hóa sâu sắc và ẩm thực truyền thống",
+        "anchor_node": "place_8875",
+        "anchor_name": "Cố đô Huế",
+        "target_dish": null,
+        "max_valid_distance_km": 6.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 2.79,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 3.55
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 2.32,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 3.46
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 16.6
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q78",
+        "category": "Itinerary",
+        "query": "Gợi ý lịch trình 3 ngày tại Huế kết hợp di sản Cố đô và du lịch dã ngoại thiên nhiên sinh thái",
+        "anchor_node": "place_8875",
+        "anchor_name": "Huế và phụ cận",
+        "target_dish": null,
+        "max_valid_distance_km": 8.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 429.68,
+        "violation_rate": 66.7,
+        "dish_alignment": 95.0,
+        "latency": 3.57
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 3.97,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 3.52
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 22.84
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q79",
+        "category": "Itinerary",
+        "query": "Lập tour nửa ngày chiều từ 14h đến 19h ngắm hoàng hôn Đồi Vọng Cảnh và ăn tối bánh Huế",
+        "anchor_node": "place_8880",
+        "anchor_name": "Thủy Xuân",
+        "target_dish": null,
+        "max_valid_distance_km": 4.0
+      },
+      "zero_shot": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 6.0,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 1.31
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 4.76,
+        "violation_rate": 100.0,
+        "dish_alignment": 95.0,
+        "latency": 1.01
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 6.72
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q80",
+        "category": "Itinerary",
+        "query": "Lịch trình 1 ngày tham quan toàn bộ di tích bờ Bắc sông Hương không qua cầu",
+        "anchor_node": "place_8875",
+        "anchor_name": "Thành Nội",
+        "target_dish": null,
+        "max_valid_distance_km": 3.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 2.08,
+        "violation_rate": 25.0,
+        "dish_alignment": 95.0,
+        "latency": 3.51
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 180.73,
+        "violation_rate": 33.3,
+        "dish_alignment": 95.0,
+        "latency": 2.52
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 11.54
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q81",
+        "category": "Itinerary",
+        "query": "Lịch trình 1 ngày bờ Nam tập trung hệ thống lăng tẩm và làng nghề truyền thống",
+        "anchor_node": "place_8880",
+        "anchor_name": "Lăng tẩm bờ Nam",
+        "target_dish": null,
+        "max_valid_distance_km": 6.0
+      },
+      "zero_shot": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 9.11,
+        "violation_rate": 100.0,
+        "dish_alignment": 95.0,
+        "latency": 3.53
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 4.87,
+        "violation_rate": 50.0,
+        "dish_alignment": 95.0,
+        "latency": 1.34
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 19.87
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q82",
+        "category": "Itinerary",
+        "query": "Tour 2 ngày 1 đêm cho gia đình có người cao tuổi ưu tiên di chuyển nhẹ nhàng",
+        "anchor_node": "place_8882",
+        "anchor_name": "Trung tâm Huế",
+        "target_dish": null,
+        "max_valid_distance_km": 5.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.64,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.8
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.13,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.64
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 16.33
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q83",
+        "category": "Itinerary",
+        "query": "Lịch trình 3 ngày 2 đêm Huế tiết kiệm cho nhóm sinh viên thích check-in",
+        "anchor_node": "place_8882",
+        "anchor_name": "Huế",
+        "target_dish": null,
+        "max_valid_distance_km": 8.0
+      },
+      "zero_shot": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 12.0,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 3.48
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 131.01,
+        "violation_rate": 20.0,
+        "dish_alignment": 95.0,
+        "latency": 2.43
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 16.01
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q84",
+        "category": "Itinerary",
+        "query": "Tour buổi sáng 8h đến 12h tham quan Đại Nội và ăn trưa bún bò gần đó",
+        "anchor_node": "place_8875",
+        "anchor_name": "Đại Nội Huế",
+        "target_dish": null,
+        "max_valid_distance_km": 2.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.48,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.34
+      },
+      "naive_rag": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 3.0,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 3.1
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 9.13
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q85",
+        "category": "Itinerary",
+        "query": "Food tour ẩm thực Huế 24 giờ thưởng thức 8 món đặc sản nổi tiếng nhất",
+        "anchor_node": "place_8882",
+        "anchor_name": "Ẩm thực Huế",
+        "target_dish": null,
+        "max_valid_distance_km": 4.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.08,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.35
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.74,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 2.08
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 18.12
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q86",
+        "category": "Itinerary",
+        "query": "Lịch trình 2 ngày phong cách chụp ảnh áo dài cổ phục tại các di tích cổ kính",
+        "anchor_node": "place_8875",
+        "anchor_name": "Di tích Huế",
+        "target_dish": null,
+        "max_valid_distance_km": 5.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.58,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 3.32
+      },
+      "naive_rag": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 7.5,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 1.63
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 12.2
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q87",
+        "category": "Itinerary",
+        "query": "Tour nửa ngày sáng Chùa Thiên Mụ kết hợp thăm nhà vườn An Hiên và uống trà",
+        "anchor_node": "place_8876",
+        "anchor_name": "Kim Long",
+        "target_dish": null,
+        "max_valid_distance_km": 3.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 5.75,
+        "violation_rate": 100.0,
+        "dish_alignment": 95.0,
+        "latency": 2.57
+      },
+      "naive_rag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 100.0,
+        "avg_distance_km": 4.5,
+        "violation_rate": 60.0,
+        "dish_alignment": 30.0,
+        "latency": 2.02
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 9.31
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q88",
+        "category": "Itinerary",
+        "query": "Lịch trình 3 ngày khám phá Huế và trải nghiệm ngủ đêm đầm Chuồn Tam Giang",
+        "anchor_node": "place_8882",
+        "anchor_name": "Huế - Đầm Chuồn",
+        "target_dish": null,
+        "max_valid_distance_km": 12.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.62,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 3.51
+      },
+      "naive_rag": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 18.0,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 1.65
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 14.71
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q89",
+        "category": "Itinerary",
+        "query": "Lịch trình 1 ngày chiêm bái các ngôi chùa cổ thanh tịnh nhất xứ Huế",
+        "anchor_node": "place_8882",
+        "anchor_name": "Cổ tự Huế",
+        "target_dish": null,
+        "max_valid_distance_km": 6.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 3.89,
+        "violation_rate": 25.0,
+        "dish_alignment": 95.0,
+        "latency": 3.56
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 9.76,
+        "violation_rate": 100.0,
+        "dish_alignment": 95.0,
+        "latency": 1.62
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 17.77
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q90",
+        "category": "Itinerary",
+        "query": "Tour 1 ngày khám phá 3 lăng tẩm đẹp nhất: Tự Đức, Khải Định và Minh Mạng",
+        "anchor_node": "place_8879",
+        "anchor_name": "Cụm lăng tẩm",
+        "target_dish": null,
+        "max_valid_distance_km": 7.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 7.86,
+        "violation_rate": 100.0,
+        "dish_alignment": 95.0,
+        "latency": 1.24
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 5.11,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.49
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 8.94
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q91",
+        "category": "Itinerary",
+        "query": "Lịch trình 2 ngày mùa mưa ở Huế: bảo tàng, nghe ca Huế sông Hương và ăn lẩu",
+        "anchor_node": "place_8882",
+        "anchor_name": "Huế mùa mưa",
+        "target_dish": null,
+        "max_valid_distance_km": 4.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.45,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 3.57
+      },
+      "naive_rag": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 6.0,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 1.59
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 19.82
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q92",
+        "category": "Itinerary",
+        "query": "Tour sinh thái dã ngoại 1 ngày: Cầu ngói Thanh Toàn, Rú Chá và ngắm hoàng hôn Đầm Chuồn",
+        "anchor_node": "place_8882",
+        "anchor_name": "Ngoại ô Huế",
+        "target_dish": null,
+        "max_valid_distance_km": 15.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.68,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.03
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 58.66,
+        "violation_rate": 100.0,
+        "dish_alignment": 95.0,
+        "latency": 1.53
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 11.59
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q93",
+        "category": "Itinerary",
+        "query": "Lịch trình 3 ngày cho du khách quốc tế trải nghiệm lịch sử triều Nguyễn sâu sắc",
+        "anchor_node": "place_8875",
+        "anchor_name": "Di sản Huế",
+        "target_dish": null,
+        "max_valid_distance_km": 8.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 164.24,
+        "violation_rate": 50.0,
+        "dish_alignment": 95.0,
+        "latency": 3.48
+      },
+      "naive_rag": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 12.0,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 2.39
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 15.57
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q94",
+        "category": "Itinerary",
+        "query": "Tour đêm Huế từ 18h đến 22h: đi thuyền rồng, dạo phố đi bộ và ăn chè hẻm",
+        "anchor_node": "place_8882",
+        "anchor_name": "Đêm Cố đô",
+        "target_dish": null,
+        "max_valid_distance_km": 3.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.68,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.15
+      },
+      "naive_rag": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 4.5,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 2.36
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.71,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 5.97
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q95",
+        "category": "Itinerary",
+        "query": "Lịch trình 2 ngày kết hợp tham quan di sản và tắm suối khoáng nóng Thanh Tân",
+        "anchor_node": "place_8875",
+        "anchor_name": "Huế - Thanh Tân",
+        "target_dish": null,
+        "max_valid_distance_km": 25.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 2.44,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 2.89
+      },
+      "naive_rag": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 37.5,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 1.79
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 8.62
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q96",
+        "category": "Itinerary",
+        "query": "Tour 1 ngày trải nghiệm các làng nghề: làng hương Thủy Xuân, làng hoa giấy Thanh Tiên",
+        "anchor_node": "place_8880",
+        "anchor_name": "Làng nghề Huế",
+        "target_dish": null,
+        "max_valid_distance_km": 8.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.63,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 2.18
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 319.32,
+        "violation_rate": 50.0,
+        "dish_alignment": 95.0,
+        "latency": 1.98
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 9.62
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q97",
+        "category": "Itinerary",
+        "query": "Lịch trình 2 ngày đạp xe trải nghiệm đường làng Thủy Biều và ngắm sông Hương",
+        "anchor_node": "place_8876",
+        "anchor_name": "Thủy Biều",
+        "target_dish": null,
+        "max_valid_distance_km": 5.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 5.69,
+        "violation_rate": 100.0,
+        "dish_alignment": 95.0,
+        "latency": 1.88
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 321.87,
+        "violation_rate": 100.0,
+        "dish_alignment": 95.0,
+        "latency": 1.72
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 23.57
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q98",
+        "category": "Itinerary",
+        "query": "Lịch trình 3 ngày văn hóa ẩm thực từ món dân dã chợ Đông Ba đến tiệc cung đình",
+        "anchor_node": "place_8875",
+        "anchor_name": "Ẩm thực Cố đô",
+        "target_dish": null,
+        "max_valid_distance_km": 6.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.39,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 3.49
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.82,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.68
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 18.34
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q99",
+        "category": "Itinerary",
+        "query": "Tour 1 ngày tìm hiểu lịch sử kháng chiến và các di tích thời cận đại tại Huế",
+        "anchor_node": "place_8882",
+        "anchor_name": "Di tích lịch sử",
+        "target_dish": null,
+        "max_valid_distance_km": 6.0
+      },
+      "zero_shot": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.15,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 0.87
+      },
+      "naive_rag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.14,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 1.72
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 0.68,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 12.63
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "q": {
+        "id": "Q100",
+        "category": "Itinerary",
+        "query": "Lịch trình 3 ngày 2 đêm tối ưu biểu giá vé gộp 4 điểm của Trung tâm Bảo tồn Di tích",
+        "anchor_node": "place_8875",
+        "anchor_name": "Tuyến vé gộp di tích",
+        "target_dish": null,
+        "max_valid_distance_km": 7.0
+      },
+      "zero_shot": {
+        "grounding_rate": 66.7,
+        "hallucination_rate": 33.3,
+        "avg_distance_km": 6.02,
+        "violation_rate": 50.0,
+        "dish_alignment": 95.0,
+        "latency": 3.58
+      },
+      "naive_rag": {
+        "grounding_rate": 50.0,
+        "hallucination_rate": 50.0,
+        "avg_distance_km": 10.5,
+        "violation_rate": 0.0,
+        "dish_alignment": 30.0,
+        "latency": 2.77
+      },
+      "spatial_graphrag": {
+        "grounding_rate": 100.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": 1.35,
+        "violation_rate": 0.0,
+        "dish_alignment": 95.0,
+        "latency": 13.7
+      },
+      "split": "in_domain_100"
+    },
+    {
+      "id": "OOD-01",
+      "category": "A_OutOfKG_Place",
+      "query": "Quán cà phê Giao Mùa mới mở ở đường Lê Lợi có món gì ngon?",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": null,
+        "violation_rate": 0.0,
+        "valid_full": true,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.7344,
+        "latency": 5.88
+      },
+      "answer_preview": "Xin lỗi, tôi không có thông tin cụ thể về quán cà phê Giao Mùa ở đường Lê Lợi. Bạn có thể thử tìm kiếm trực tiếp trên Google Maps hoặc các ứng dụng du lịch để biết thêm thông tin về quán cà phê này. Nếu bạn cần thêm gợi ý về các quán cà phê ngon ở Huế, tôi có thể giới thiệu một số quán khác mà du khách thường đánh giá "
+    },
+    {
+      "id": "OOD-02",
+      "category": "A_OutOfKG_Place",
+      "query": "Tìm quán trà sữa Phê La mới khai trương gần cầu Trường Tiền",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": null,
+        "violation_rate": 0.0,
+        "valid_full": true,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.8456,
+        "latency": 3.62
+      },
+      "answer_preview": "Xin lỗi, nhưng tôi không tìm thấy thông tin cụ thể về quán trà sữa Phê La gần cầu Trường Tiền. Bạn có thể thử tìm kiếm trực tiếp trên Google Maps hoặc các ứng dụng du lịch để tìm kiếm nhanh hơn. Hoặc nếu bạn muốn, tôi có thể gợi ý một số quán trà sữa khác gần đó nếu bạn muốn."
+    },
+    {
+      "id": "OOD-03",
+      "category": "A_OutOfKG_Place",
+      "query": "Nhà hàng Bếp Khói ở Thủy Xuân cách Lăng Tự Đức bao xa?",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 1.0,
+        "avg_distance_km": null,
+        "violation_rate": 0.0,
+        "valid_full": false,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.8493,
+        "latency": 3.26
+      },
+      "answer_preview": "Dạ, Nhà hàng Bếp Khói ở Thủy Xuân cách Lăng Tự Đức khoảng 0.44km, mất khoảng 5.8 phút đi bộ. Bạn có thể tham khảo lộ trình trên bản đồ bên cạnh để tiện di chuyển."
+    },
+    {
+      "id": "OOD-04",
+      "category": "A_OutOfKG_Place",
+      "query": "Làng cổ Phước Tích cách trung tâm Huế bao nhiêu km và có quán ăn nào gần đó?",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 1.0,
+        "avg_distance_km": null,
+        "violation_rate": 1.0,
+        "valid_full": false,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.8374,
+        "latency": 4.27
+      },
+      "answer_preview": "Dạ, quý khách có thể tìm hiểu về Làng cổ Phước Tích qua một số quán ăn xung quanh. Ví dụ, quán ăn **Quán Bún bò Mụ Rơi** nằm ở gần đó, chỉ cách trung tâm Huế khoảng 3 km. Đây là một quán ăn truyền thống nổi tiếng với bún bò Huế đặc sản. Bạn có thể thử qua món ăn này khi đến thăm Làng cổ Phước Tích."
+    },
+    {
+      "id": "OOD-05",
+      "category": "A_OutOfKG_Place",
+      "query": "Đồi Vọng Cảnh về đêm có tổ chức chợ đêm hay quán ăn vặt nào không?",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 1.0,
+        "avg_distance_km": null,
+        "violation_rate": 0.0,
+        "valid_full": false,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.8372,
+        "latency": 3.67
+      },
+      "answer_preview": "Dạ, Đồi Vọng Cảnh về đêm có chợ đêm. Bạn có thể tìm thấy chợ đêm ngay gần đó, bên cạnh cầu. Chợ đêm ở đây rất đẹp và có nhiều hàng hóa như đồ thủ công, giày dép, quần áo với giá cả rất hợp lý. Bạn có thể thưởng thức một ly cà phê ngon tại một quán bên sông, ngắm cảnh đẹp về đêm."
+    },
+    {
+      "id": "OOD-06",
+      "category": "B_RareService_Constraint",
+      "query": "Gần Chùa Thiên Mụ trong bán kính 500m có quán sushi Nhật Bản nào ngon không?",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": null,
+        "violation_rate": 0.0,
+        "valid_full": true,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.8327,
+        "latency": 3.66
+      },
+      "answer_preview": "Xin lỗi, theo dữ liệu hiện có, không có thông tin về quán sushi Nhật Bản nào trong bán kính 500m từ Chùa Thiên Mụ. Bạn có thể thử tìm kiếm thêm thông tin hoặc thử hỏi về các quán ăn khác xung quanh khu vực này. Chúc bạn tìm được quán sushi ngon!"
+    },
+    {
+      "id": "OOD-07",
+      "category": "B_RareService_Constraint",
+      "query": "Tìm quán phở bò Hà Nội chuẩn vị gần Lăng Khải Định trong bán kính 1 km",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": null,
+        "violation_rate": 0.0,
+        "valid_full": false,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.0,
+        "latency": 0.51
+      },
+      "answer_preview": "Dạ xin lỗi bạn, em là Trợ lý Du lịch Cố đô Huế nên chỉ hỗ trợ các câu hỏi liên quan đến du lịch, tham quan di tích, ẩm thực, lưu trú, di chuyển và thời tiết tại Huế. Bạn hãy đặt câu hỏi về trải nghiệm tại Cố đô Huế để em hỗ trợ tốt nhất nhé!"
+    },
+    {
+      "id": "OOD-08",
+      "category": "B_RareService_Constraint",
+      "query": "Xung quanh Cầu Ngói Thanh Toàn trong 1,5 km có khách sạn 5 sao nào không?",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": null,
+        "violation_rate": 1.0,
+        "valid_full": false,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.8654,
+        "latency": 3.06
+      },
+      "answer_preview": "Xung quanh Cầu Ngói Thanh Toàn trong khoảng 1,5 km, bạn có thể tìm thấy khách sạn 5 sao The Orchid Premium Hotel. Địa chỉ của khách sạn này là 27 Nguyễn Luông Bang Street."
+    },
+    {
+      "id": "OOD-09",
+      "category": "B_RareService_Constraint",
+      "query": "Gần Đồi Thiên An bán kính 1 km có quán pizza Ý nào đáng thử không?",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": null,
+        "violation_rate": 0.0,
+        "valid_full": true,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.8317,
+        "latency": 4.26
+      },
+      "answer_preview": "Xin lỗi, theo dữ liệu mà bạn cung cấp, gần Đồi Thiên An không có quán pizza Ý nào được đề cập. Tuy nhiên, nếu bạn muốn tìm một quán ăn ngon khác trong khu vực, bạn có thể thử nhà hàng Pinetree House Restaurant Huế. Đây là một nhà hàng được đánh giá khá cao với đồ ăn ngon và phục vụ tốt. Bạn có thể thử xem?"
+    },
+    {
+      "id": "OOD-10",
+      "category": "B_RareService_Constraint",
+      "query": "Tìm quán lẩu tokbokki Hàn Quốc gần Lăng Minh Mạng trong phạm vi 1,5 km",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": null,
+        "violation_rate": 0.0,
+        "valid_full": true,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.8707,
+        "latency": 4.48
+      },
+      "answer_preview": "Xin lỗi, nhưng tôi không tìm thấy bất kỳ quán lẩu tokbokki Hàn Quốc nào trong phạm vi 1,5 km từ Lăng Minh Mạng. Bạn có thể thử tìm kiếm ở khu vực khác gần đó hoặc thử hỏi về các quán ăn khác trong khu vực lân cận. Nếu bạn cần thêm thông tin về các địa điểm du lịch hoặc quán ăn khác, tôi sẽ rất vui lòng giúp bạn."
+    },
+    {
+      "id": "OOD-11",
+      "category": "C_Typo_Alias_Ambiguity",
+      "query": "Quán cơm hến nào ngon gần Đại Nôi Huê?",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": null,
+        "violation_rate": 0.0,
+        "valid_full": true,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.9494,
+        "latency": 4.77
+      },
+      "answer_preview": "Dạ, bạn có thể thử quán **Cơm Hến Thuý** ở Đường Hồ Xuân Hương, P. Gia Hội, TP Huế. Quán này có đánh giá khá cao với 4.6/5 sao dựa trên 342 đánh giá từ khách du lịch. Món cơm hến ở đây được đánh giá rất ngon. Bạn có thể tìm đường đến quán qua Google Maps để tiện hơn."
+    },
+    {
+      "id": "OOD-12",
+      "category": "C_Typo_Alias_Ambiguity",
+      "query": "Từ Chợ Đông Ba đi qua Chùa Linh Mụ gần quán bánh lọc nào ngon?",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": null,
+        "violation_rate": 0.0,
+        "valid_full": false,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.9433,
+        "latency": 4.53
+      },
+      "answer_preview": "Dạ, từ Chợ Đông Ba đến Chùa Thiên Mụ (Linh Mụ) khoảng 5.6 km, mất khoảng 6 phút đi xe máy hoặc 67 phút đi bộ. Bạn có thể tham khảo một số quán bánh bột lọc ngon gần đó như Quán Bún bò Mụ Rơi, nằm ở gần Chợ Đông Ba."
+    },
+    {
+      "id": "OOD-13",
+      "category": "C_Typo_Alias_Ambiguity",
+      "query": "Ăn bún bò ở quán O Cương trên đường Đống Đa có gần Sông Hương không?",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": null,
+        "violation_rate": 0.0,
+        "valid_full": true,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.9473,
+        "latency": 3.63
+      },
+      "answer_preview": "Xin lỗi, nhưng tôi không tìm thấy thông tin về quán ăn \"O Cương\" trên đường Đống Đa trong dữ liệu mà bạn đã cung cấp. Bạn có thể cung cấp thêm thông tin hoặc địa chỉ cụ thể hơn không?"
+    },
+    {
+      "id": "OOD-14",
+      "category": "C_Typo_Alias_Ambiguity",
+      "query": "Tìm quán chè hẻm gần khu Tây Lộc dưới 1 km",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 0.0,
+        "hallucination_rate": 1.0,
+        "avg_distance_km": null,
+        "violation_rate": 0.0,
+        "valid_full": false,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.6369,
+        "latency": 4.42
+      },
+      "answer_preview": "Dạ, em xin gợi ý với bạn một quán chè ngon nằm gần khu Tây Lộc, khoảng 1 km. Bạn có thể thử quán **Chè Huế Huệ Anh**. Quán này nằm ở số 12, đường Tây Lộc, Thừa Thiên Huế. Chúc bạn có một trải nghiệm tốt!"
+    },
+    {
+      "id": "OOD-15",
+      "category": "C_Typo_Alias_Ambiguity",
+      "query": "Lăng Tự Đức hay Lăng Khải Định ở gần trung tâm thành phố Huế hơn?",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": null,
+        "violation_rate": 0.0,
+        "valid_full": true,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.8708,
+        "latency": 7.15
+      },
+      "answer_preview": "Lăng Tự Đức (Khiêm Lăng) nằm ở gần trung tâm thành phố Huế hơn so với Lăng Khải Định (Ứng Lăng). Lăng Tự Đức có địa chỉ tại Thôn Thượng Ba, Phường Thủy Xuân, TP. Huế, trong khi Lăng Khải Định ở Xã Thủy Bằng, TP. Huế. Nếu bạn muốn đến Lăng Tự Đức, bạn có thể đi bộ khoảng 2.3 phút (~0.17km) đến Morning Glory Hue - Local "
+    },
+    {
+      "id": "OOD-16",
+      "category": "D_OutOfDomain_Realtime",
+      "query": "Giá vé máy bay từ Hà Nội vào Huế tháng 12/2026 khoảng bao nhiêu tiền?",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": null,
+        "violation_rate": 0.0,
+        "valid_full": true,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.95,
+        "latency": 5.92
+      },
+      "answer_preview": "Xin lỗi, tôi không thể cung cấp thông tin về giá vé máy bay từ Hà Nội vào Huế trong tháng 12/2026 vì dữ liệu này không có trong hệ thống của tôi. Giá vé máy bay có thể thay đổi tùy theo thời gian và công ty hàng không. Bạn có thể kiểm tra trực tiếp trên các trang web hoặc ứng dụng đặt vé máy bay để cập nhật thông tin c"
+    },
+    {
+      "id": "OOD-17",
+      "category": "D_OutOfDomain_Realtime",
+      "query": "Gợi ý 3 quán mì Quảng ngon nhất ở trung tâm thành phố Đà Nẵng",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": null,
+        "violation_rate": 0.0,
+        "valid_full": true,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.0,
+        "latency": 0.51
+      },
+      "answer_preview": "Dạ xin lỗi bạn, em là Trợ lý Du lịch Cố đô Huế nên chỉ hỗ trợ các câu hỏi liên quan đến du lịch, tham quan di tích, ẩm thực, lưu trú, di chuyển và thời tiết tại Huế. Bạn hãy đặt câu hỏi về trải nghiệm tại Cố đô Huế để em hỗ trợ tốt nhất nhé!"
+    },
+    {
+      "id": "OOD-18",
+      "category": "D_OutOfDomain_Realtime",
+      "query": "Tối nay ở Quảng trường Ngọ Môn có lễ hội ánh sáng lúc mấy giờ?",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": null,
+        "violation_rate": 0.0,
+        "valid_full": true,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.9,
+        "latency": 5.18
+      },
+      "answer_preview": "Xin lỗi, tôi không có thông tin cụ thể về lịch trình lễ hội ánh sáng tại Quảng trường Ngọ Môn vào buổi tối. Bạn có thể kiểm tra trực tiếp trên trang web của Sở Văn hóa, Thể thao và Du lịch tỉnh Thừa Thiên Huế hoặc các trang mạng xã hội để cập nhật thông tin mới nhất. Hoặc bạn có thể đến trực tiếp Quảng trường Ngọ Môn đ"
+    },
+    {
+      "id": "OOD-19",
+      "category": "D_OutOfDomain_Realtime",
+      "query": "Số điện thoại cấp cứu y tế tại Bệnh viện Trung ương Huế là bao nhiêu?",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": null,
+        "violation_rate": 0.0,
+        "valid_full": true,
+        "route_taken": "local_knowledge",
+        "confidence_score": 0.5506,
+        "latency": 3.57
+      },
+      "answer_preview": "Xin lỗi, nhưng tôi không có thông tin cụ thể về số điện thoại cấp cứu y tế tại Bệnh viện Trung ương Huế. Để có thông tin chính xác nhất, bạn nên liên hệ trực tiếp với bệnh viện hoặc truy cập trang web của bệnh viện để được hỗ trợ tốt nhất."
+    },
+    {
+      "id": "OOD-20",
+      "category": "D_OutOfDomain_Realtime",
+      "query": "Thời tiết ở Hội An cuối tuần này có mưa không?",
+      "split": "ood_stress_20",
+      "spatial_graphrag": {
+        "grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_distance_km": null,
+        "violation_rate": 0.0,
+        "valid_full": true,
+        "route_taken": "web_fallback",
+        "confidence_score": 0.5911,
+        "latency": 6.49
+      },
+      "answer_preview": "Dạ, bạn có thể xem dự báo thời tiết của Hội An trên ứng dụng thời tiết hoặc trang web tin tức địa phương để biết chính xác hơn. Tuy nhiên, theo đánh giá của khách du lịch, dù có mưa, Hội An vẫn mang lại không khí vui vẻ và ấm áp, đặc biệt là với những trải nghiệm ẩm thực và văn hóa. Bạn có thể tham khảo thêm về các hoạ"
+    }
+  ]
+}

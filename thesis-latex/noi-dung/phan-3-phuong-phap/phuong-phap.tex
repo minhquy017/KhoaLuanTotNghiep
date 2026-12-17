@@ -11,11 +11,11 @@
 \phantomsection
 \addcontentsline{toc}{section}{1. Đối tượng và thực trạng các nguồn dữ liệu nghiên cứu}
 
-\subsection*{1.1. Hiện trạng đa nguồn dữ liệu và quy mô tổng thể}
+\subsection*{1.1. Tổng quan các nguồn dữ liệu và quy mô thu thập}
 \phantomsection
-\addcontentsline{toc}{subsection}{1.1. Hiện trạng đa nguồn dữ liệu và quy mô tổng thể}
+\addcontentsline{toc}{subsection}{1.1. Tổng quan các nguồn dữ liệu và quy mô thu thập}
 
-Nghiên cứu được thiết lập dựa trên một cơ sở dữ liệu đa nguồn tích hợp tại Thành phố Huế, kết hợp chặt chẽ giữa thông tin tọa độ không gian chính xác, kho ngữ liệu nhận xét trải nghiệm thực tế từ cộng đồng du khách, hệ thống từ điển ẩm thực chuẩn hóa và kho hình ảnh di sản thực địa. Toàn bộ cơ sở dữ liệu tại Huế được cấu thành từ năm nguồn thành phần chính: (1) dữ liệu tọa độ địa lý WGS84 chuẩn hóa từ OpenStreetMap~\cite{openstreetmap2024} và Google Maps gồm 612 địa điểm du lịch -- dịch vụ tại Huế, cùng tập 200 địa điểm tinh tuyển hiển thị trên bản đồ số và Hộ chiếu Di sản; (2) kho ngữ liệu 44.355 bài đánh giá thực tế của du khách tại Huế thu thập và bóc tách từ TripAdvisor; (3) bộ từ điển ẩm thực chuẩn hóa gồm 570 món ăn đặc sản; (4) đồ thị tri thức không gian tại Huế gồm 1.183 nút thực thể và 6.527 cạnh quan hệ; và (5) bộ dữ liệu thị giác 3.528 hình ảnh thực địa di sản Cố đô phục vụ mô hình CLIP ViT-B/32, kèm bộ dữ liệu kiểm chuẩn thực địa gồm 77 ảnh tại 25 di tích đánh giá theo giao thức kiểm định chéo LOOCV.
+Nghiên cứu được thiết lập dựa trên một cơ sở dữ liệu đa nguồn tích hợp tại Thành phố Huế, kết hợp chặt chẽ giữa thông tin tọa độ không gian chính xác, kho ngữ liệu nhận xét trải nghiệm thực tế từ cộng đồng du khách, hệ thống từ điển ẩm thực chuẩn hóa và kho hình ảnh di sản thực địa. Toàn bộ cơ sở dữ liệu tại Huế được cấu thành từ năm nguồn thành phần chính: (1) dữ liệu tọa độ địa lý WGS84 chuẩn hóa từ OpenStreetMap~\cite{openstreetmap2024} và Google Maps gồm 612 địa điểm du lịch -- dịch vụ tại Huế, cùng tập 200 địa điểm tiêu biểu hiển thị trên bản đồ số và Hộ chiếu Di sản; (2) kho ngữ liệu 44.355 bài đánh giá thực tế của du khách tại Huế thu thập và bóc tách từ TripAdvisor; (3) bộ từ điển ẩm thực chuẩn hóa gồm 570 món ăn đặc sản; (4) đồ thị tri thức không gian tại Huế gồm 1.183 nút thực thể và 6.527 cạnh quan hệ; và (5) bộ dữ liệu thị giác 3.528 hình ảnh thực địa di sản -- dịch vụ tại Huế phục vụ mô hình CLIP ViT-B/32 (trong đó 1.388 ảnh thuộc 95 di tích và làng nghề dùng cho kiểm định chéo LOOCV mở rộng), kèm tập kiểm thử độc lập ngoài mẫu gồm 102 ảnh mới tại 17 di tích.
 
 Các thông số tổng hợp về quy mô lưu trữ, số lượng bản ghi và định dạng cấu trúc của các nguồn dữ liệu thành phần tại Huế được thống kê chi tiết tại Bảng \ref{tab:dataset-summary}.
 
@@ -24,13 +24,13 @@ Các thông số tổng hợp về quy mô lưu trữ, số lượng bản ghi v
 \caption{Tổng hợp các nguồn dữ liệu thành phần tại Huế sử dụng trong nghiên cứu}
 \label{tab:dataset-summary}
 \small
-\begin{tabularx}{\textwidth}{l l r X}
+\begin{tabularx}{\textwidth}{l l r >{\raggedright\arraybackslash}X}
 \hline
 \textbf{Nguồn dữ liệu} & \textbf{Định dạng tệp} & \textbf{Quy mô bản ghi} & \textbf{Mô tả phạm vi và đặc trưng nội dung} \\
 \hline
 Nhận xét du khách tại Huế & SQLite / JSON & 44.355 bài & Đánh giá thực tế từ TripAdvisor tại 500 địa điểm ở Huế \\
 Địa điểm Du lịch tại Huế & SQLite / JSON & 612 thực thể & Thực thể tham quan, ẩm thực, lưu trú chuẩn hóa tại Huế \\
-Tập địa điểm tinh tuyển & JSON & 200 địa điểm & Nhóm điểm nổi bật phục vụ bản đồ số và Hộ chiếu Di sản \\
+Tập địa điểm tiêu biểu & JSON & 200 địa điểm & Nhóm điểm nổi bật phục vụ bản đồ số và Hộ chiếu Di sản \\
 Bộ từ điển Ẩm thực & JSON / Cấu trúc & 570 món ăn & Danh mục thực đơn đặc sản chuẩn hóa và biến thể gọi tên \\
 Đồ thị tri thức không gian Huế & NetworkX / PKL & 1.183 nút / 6.527 cạnh & Đồ thị thực thể, liên kết lân cận và quan hệ phục vụ món \\
 Hình ảnh Di tích \& Điểm mốc & JPEG / RGB & 3.528 tệp & Kho ảnh thực địa phục vụ nhận diện đa phương thức \\
@@ -38,13 +38,26 @@ Hình ảnh Di tích \& Điểm mốc & JPEG / RGB & 3.528 tệp & Kho ảnh th�
 \end{tabularx}
 \end{table}
 
-Từ số liệu tại Bảng \ref{tab:dataset-summary}, việc kết hợp đa nguồn dữ liệu cho phép hệ thống khắc phục các hạn chế của từng nguồn đơn lẻ: dữ liệu bản đồ số bảo đảm độ chính xác cao về mặt tọa độ trắc địa, kho ngữ liệu hàng chục ngàn bài đánh giá cung cấp nguồn tri thức thực tế về chất lượng dịch vụ và thị hiếu ẩm thực, trong khi bộ tư liệu hình ảnh di sản tạo tiền đề cho các tác vụ nhận diện thị giác đa phương thức từ ảnh chụp của du khách. Lưu ý rằng trong tổng số 612 thực thể địa điểm tại Huế, 500 địa điểm có dữ liệu nhận xét trên TripAdvisor, còn 112 thực thể bổ sung được trích từ OpenStreetMap và Google Maps nhằm bảo đảm độ phủ không gian đầy đủ trên bản đồ số.
+Từ số liệu tại Bảng \ref{tab:dataset-summary}, việc kết hợp đa nguồn dữ liệu cho phép hệ thống khắc phục các hạn chế của từng nguồn đơn lẻ: dữ liệu bản đồ số bảo đảm độ chính xác về tọa độ trắc địa, kho nhận xét cung cấp tri thức thực tế về thị hiếu ẩm thực, còn bộ ảnh di sản phục vụ nhận diện đa phương thức. Trong tổng số 612 thực thể tại Huế, 500 địa điểm có dữ liệu nhận xét trên TripAdvisor và 112 thực thể bổ sung được trích từ OpenStreetMap và Google Maps nhằm bảo đảm độ phủ không gian.
+
+Về nguồn gốc hình thành, dữ liệu nghiên cứu được phân tách rõ giữa phần kế thừa từ nguồn mở công khai và phần tự xây dựng. Các nguồn công khai tham chiếu ban đầu gồm dữ liệu nền tọa độ đường phố từ OpenStreetMap, thông tin hành chính Thành phố Huế, biểu giá vé tham quan niêm yết của Trung tâm Bảo tồn Di tích Cố đô Huế~\cite{hmdc2024tickets}, cùng nguồn ảnh mở có giấy phép chia sẻ trên Wikimedia Commons và Wikipedia.
+
+Trên nền tham chiếu đó, tác giả trực tiếp thu thập, làm sạch và xây dựng dữ liệu theo lộ trình từ tháng 09 đến tháng 12/2026: tiếp nhận và chuẩn hóa tập nhận xét nền TripAdvisor cùng bộ từ điển 570 món ăn đặc sản Việt Nam (tháng 09/2026); thu thập bổ sung kho nhận xét thực địa tại Huế qua bộ thu thập Python tự phát triển (tháng 10/2026); kiểm toán tọa độ trên 612 địa điểm Huế (khống chế hộp giới hạn GPS, hiệu chỉnh 53 tọa độ lỗi và khử trùng lặp $d < 50\text{ m}$), trích xuất 140 cạnh thực đơn ngầm $\text{SERVES}$, hoàn thiện đồ thị tri thức không gian Huế và kho 3.528 ảnh thực địa chuẩn hóa RGB/MD5 (tháng 11/2026); và thu thập bổ sung tập 102 ảnh kiểm thử độc lập ngoài mẫu cùng bộ 120 kịch bản kiểm thử du lịch Huế (tháng 12/2026).
+
+Để trực quan hóa cấu trúc thực tế của các nguồn dữ liệu đầu vào trước khi đưa vào quy trình tiền xử lý và xây dựng đồ thị, Hình~\ref{fig:hue-data-samples} trích dẫn các bản ghi mẫu thực tế từ cơ sở dữ liệu địa điểm chuẩn hóa WGS84, kho nhận xét TripAdvisor, bộ từ điển ẩm thực JSON và tập ảnh thực địa di sản Cố đô Huế.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{img/hue_data_samples_overview.png}
+\caption{Minh họa mẫu dữ liệu thực tế đa nguồn tại Thành phố Huế gồm bản ghi địa điểm, nhận xét du khách, từ điển ẩm thực và ảnh thực địa di sản}
+\label{fig:hue-data-samples}
+\end{figure}
 
 \subsection*{1.2. Phân tích cấu trúc tập dữ liệu 44.355 bài đánh giá thực tế tại Huế}
 \phantomsection
 \addcontentsline{toc}{subsection}{1.2. Phân tích cấu trúc tập dữ liệu 44.355 bài đánh giá thực tế tại Huế}
 
-Tập dữ liệu 44.355 bài nhận xét du khách tại Huế là nguồn tài nguyên cốt lõi phục vụ bài toán khai phá thực đơn ngầm và neo giữ ngữ cảnh cho mô hình ngôn ngữ lớn. Mỗi bản ghi nhận xét trong tệp dữ liệu được tổ chức theo một lược đồ cấu trúc thống nhất gồm tám trường thông tin thuộc tính chính: liên kết địa điểm trên TripAdvisor, mã hồ sơ người đánh giá giúp theo dõi tính độc lập giữa các lượt phản hồi, tiêu đề bài viết thể hiện cảm nhận ngắn gọn, nội dung nhận xét chi tiết bằng ngôn ngữ tự nhiên với độ dài trung bình 86 từ mỗi bài, điểm đánh giá số học theo thang điểm 5 sao, phân loại kiểu hình chuyến đi, thời điểm trải nghiệm thực tế và ngôn ngữ bài viết.
+Tập dữ liệu 44.355 bài nhận xét du khách tại Huế là nguồn dữ liệu trọng tâm phục vụ bài toán khai phá thực đơn ngầm và neo giữ ngữ cảnh cho mô hình ngôn ngữ lớn. Mỗi bản ghi nhận xét trong tệp dữ liệu được tổ chức theo một lược đồ cấu trúc thống nhất gồm tám trường thông tin thuộc tính chính: liên kết địa điểm trên TripAdvisor, mã hồ sơ người đánh giá giúp theo dõi tính độc lập giữa các lượt phản hồi, tiêu đề bài viết thể hiện cảm nhận ngắn gọn, nội dung nhận xét chi tiết bằng ngôn ngữ tự nhiên với độ dài trung bình 86 từ mỗi bài, điểm đánh giá số học theo thang điểm 5 sao, phân loại kiểu hình chuyến đi, thời điểm trải nghiệm thực tế và ngôn ngữ bài viết.
 
 Phân tích định lượng về phân bố điểm số đánh giá của tập ngữ liệu được tổng hợp chi tiết tại Bảng \ref{tab:rating-distribution}.
 
@@ -53,7 +66,7 @@ Phân tích định lượng về phân bố điểm số đánh giá của tậ
 \caption{Phân bố xếp hạng sao của 44.355 bài đánh giá du lịch thực tế tại Huế}
 \label{tab:rating-distribution}
 \small
-\begin{tabularx}{\textwidth}{l r r X}
+\begin{tabularx}{\textwidth}{l r r >{\raggedright\arraybackslash}X}
 \hline
 \textbf{Mức xếp hạng} & \textbf{Số lượng bài viết} & \textbf{Tỷ lệ phần trăm} & \textbf{Ý nghĩa đánh giá và phân cực cảm xúc} \\
 \hline
@@ -76,7 +89,7 @@ Song song với xếp hạng sao, thông tin về kiểu hình chuyến đi củ
 \caption{Phân bố kiểu hình chuyến đi của du khách trong tập dữ liệu nhận xét tại Huế}
 \label{tab:trip-type-distribution}
 \small
-\begin{tabularx}{\textwidth}{l r r X}
+\begin{tabularx}{\textwidth}{l r r >{\raggedright\arraybackslash}X}
 \hline
 \textbf{Kiểu hình chuyến đi} & \textbf{Số lượng lượt} & \textbf{Tỷ lệ phần trăm} & \textbf{Đặc trưng hành vi và nhu cầu trải nghiệm} \\
 \hline
@@ -105,7 +118,7 @@ Xét riêng trên địa bàn Thành phố Huế và các vùng phụ cận, t�
 \caption{Cơ cấu phân loại và phân bố địa giới của 612 địa điểm du lịch tại Huế}
 \label{tab:hue-places-distribution}
 \small
-\begin{tabularx}{\textwidth}{l r X}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.8cm} r >{\raggedright\arraybackslash}X}
 \hline
 \textbf{Tiêu chí phân loại địa điểm} & \textbf{Số lượng thực thể} & \textbf{Phạm vi không gian và địa danh tiêu biểu} \\
 \hline
@@ -124,7 +137,7 @@ Các vùng phụ cận tại Huế & 39 địa điểm & Lăng Cô -- Phú Lộc
 \end{tabularx}
 \end{table}
 
-Số liệu tại Bảng \ref{tab:hue-places-distribution} làm sáng tỏ sự phân hóa địa lý rõ nét của dịch vụ du lịch Huế: khu vực bờ Nam sông Hương với trọng tâm P. Thuận Hóa tập trung tới 63,56\% tổng số cơ sở dịch vụ với 389/612 cơ sở, chủ yếu là các nhà hàng, quán cà phê hiện đại và khách sạn cao tầng; trong khi khu vực bờ Bắc sông Hương với trọng tâm P. Phú Xuân tập trung dày đặc các di tích triều Nguyễn và các quán ẩm thực truyền thống lâu đời, chiếm 30,07\% với 184/612 cơ sở. Sự phân bố này được trực quan hóa chi tiết thông qua biểu đồ cơ cấu tại Hình \ref{fig:hue-places-category}.
+Số liệu tại Bảng \ref{tab:hue-places-distribution} cho thấy sự phân hóa địa lý rõ rệt của dịch vụ du lịch Huế: khu vực bờ Nam sông Hương với trọng tâm P. Thuận Hóa tập trung tới 63,56\% tổng số cơ sở dịch vụ với 389/612 cơ sở, chủ yếu là các nhà hàng, quán cà phê hiện đại và khách sạn cao tầng; trong khi khu vực bờ Bắc sông Hương với trọng tâm P. Phú Xuân tập trung dày đặc các di tích triều Nguyễn và các quán ẩm thực truyền thống lâu đời, chiếm 30,07\% với 184/612 cơ sở. Sự phân bố này được trực quan hóa chi tiết thông qua biểu đồ cơ cấu tại Hình \ref{fig:hue-places-category}.
 
 \begin{figure}[H]
 \centering
@@ -143,18 +156,18 @@ Từ Hình \ref{fig:hue-places-category}, sự áp đảo của phân khúc ẩm
 \end{figure}
 Quan sát Hình \ref{fig:top10-dishes-hue}, tính trên các món đặc sản gốc Cố đô Huế trong tập dữ liệu đánh giá, Bún bò Huế dẫn đầu áp đảo về số lượt nhắc đến tích cực với chính xác 1.194 lượt, tiếp theo sau lần lượt là Nem lụi Huế, Bánh bèo Huế, Bánh bột lọc Huế, Chè bắp Cồn Hến, Cơm hến Huế, Bánh nậm và Bánh khoái. Sự định lượng khách quan này cung cấp cơ sở dữ liệu xác thực để hệ thống tự động ưu tiên gợi ý đúng những món ăn đặc sản tiêu biểu nhất của Cố đô khi du khách đưa ra các câu hỏi mở về ẩm thực.
 
-\subsection*{1.4. Bộ từ điển ẩm thực và đặc sản Cố đô Huế}
+\subsection*{1.4. Bộ từ điển ẩm thực Việt Nam và đặc sản Cố đô Huế}
 \phantomsection
-\addcontentsline{toc}{subsection}{1.4. Bộ từ điển ẩm thực và đặc sản Cố đô Huế}
+\addcontentsline{toc}{subsection}{1.4. Bộ từ điển ẩm thực Việt Nam và đặc sản Cố đô Huế}
 
-Bộ từ điển ẩm thực gồm 570 món ăn chuẩn hóa đóng vai trò là không gian nhãn chuẩn tắc để thuật toán thực thi liên kết thực thể mờ. Mỗi bản ghi món ăn trong từ điển được cấu trúc chặt chẽ gồm: tên định danh chuẩn hóa tiếng Việt, danh sách các tên gọi biến thể viết tắt hoặc không dấu, nhóm phân loại như món nước, món bánh, món cơm, chè tráng miệng, và danh sách từ khóa kích hoạt nhận diện. Bảng \ref{tab:culinary-sample} trích dẫn một số món ăn tiêu biểu của Huế trong bộ từ điển kèm các biến thể đối sánh chuỗi.
+Bộ từ điển ẩm thực gồm 570 món ăn đặc sản Việt Nam chuẩn hóa (trong đó có 45 món gắn xuất xứ Cố đô Huế và 35 món đạt ngưỡng đồng thuận tạo cạnh $\text{SERVES}$ tại Huế) đóng vai trò là không gian nhãn chuẩn tắc để thuật toán thực thi liên kết thực thể mờ. Mỗi bản ghi món ăn trong từ điển được cấu trúc chặt chẽ gồm: tên định danh chuẩn hóa tiếng Việt, danh sách các tên gọi biến thể viết tắt hoặc không dấu, nhóm phân loại như món nước, món bánh, món cơm, chè tráng miệng, và danh sách từ khóa kích hoạt nhận diện. Bảng \ref{tab:culinary-sample} trích dẫn một số món ăn tiêu biểu của Huế trong bộ từ điển kèm các biến thể đối sánh chuỗi.
 
 \begin{table}[H]
 \centering
 \caption{Mẫu cấu trúc định danh một số món đặc sản Huế trong bộ từ điển ẩm thực}
 \label{tab:culinary-sample}
 \small
-\begin{tabularx}{\textwidth}{l l X >{\centering\arraybackslash}p{3.1cm}}
+\begin{tabularx}{\textwidth}{l l >{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{3.1cm}}
 \hline
 \textbf{Tên món ăn chuẩn hóa} & \textbf{Phân loại ẩm thực} & \textbf{Danh sách các tên gọi biến thể} & \textbf{Mức độ phổ biến \newline tại Huế} \\
 \hline
@@ -190,7 +203,7 @@ Theo sơ đồ tại Hình~\ref{fig:data-preprocessing-pipeline}, các bước c
 \phantomsection
 \addcontentsline{toc}{subsection}{2.1. Quy trình thu thập dữ liệu tự động}
 
-Để xây dựng tập dữ liệu 44.355 bài nhận xét tại 500 địa điểm ở Huế từ TripAdvisor, một quy trình thu thập dữ liệu web tự động chuyên biệt đã được phát triển bằng ngôn ngữ Python. Quy trình thu thập vận hành qua bốn giai đoạn xử lý kỹ thuật nghiêm ngặt:
+Để thu thập bổ sung và hoàn thiện tập dữ liệu 44.355 bài nhận xét tại 500 địa điểm ở Huế từ TripAdvisor, một quy trình thu thập dữ liệu web tự động chuyên biệt đã được phát triển bằng ngôn ngữ Python. Quy trình thu thập vận hành qua bốn giai đoạn xử lý kỹ thuật chặt chẽ:
 
 Giai đoạn 1 -- Khám phá và Định danh mục tiêu: Hệ thống phân tích cấu trúc cây thư mục địa lý của TripAdvisor để bóc tách danh sách 500 liên kết đại diện cho các nhà hàng, quán ăn, khách sạn và di tích lịch sử trên địa bàn Thành phố Huế.
 
@@ -230,7 +243,7 @@ Trong các bài nhận xét của du khách, một văn bản có thể kéo dà
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{img/atomic_chunking_pipeline.png}
+\includegraphics[width=0.90\textwidth]{img/atomic_chunking_pipeline.png}
 \caption{Quy trình phân đoạn văn bản bảo toàn ngữ nghĩa cho các bài nhận xét du khách tại Huế}
 \label{fig:atomic-chunking}
 \end{figure}
@@ -238,15 +251,15 @@ Trong các bài nhận xét của du khách, một văn bản có thể kéo dà
 Theo quy trình tại Hình \ref{fig:atomic-chunking}, mỗi bài nhận xét thô trước tiên được làm sạch các thẻ HTML, liên kết rác, biểu tượng cảm xúc và ký tự vô nghĩa. Tiếp đó, hệ thống áp dụng chiến lược phân đoạn phân tầng thích ứng theo độ dài văn bản với hai phương thức chính. Đối với các bài nhận xét ngắn và trung bình dưới 120 từ, vốn chiếm phần lớn tập dữ liệu với độ dài trung bình 86 từ/bài, hệ thống giữ trọn vẹn tiêu đề cùng nội dung đánh giá thành một khối văn bản độc lập nằm gọn trong cửa sổ ngữ cảnh của mô hình nhúng mà không bị cắt ngang câu. Cách tiếp cận này giúp duy trì tính liền mạch của bối cảnh trải nghiệm, sắc thái cảm xúc và các mối liên kết thực thể giữa tên món ăn với danh lam di tích mà không làm đứt đoạn logic ngữ nghĩa. Đối với các bài nhận xét dài từ 120 từ trở lên, thường chứa nhiều đoạn văn phản ánh đa chiều từ ẩm thực, giá cả đến thái độ phục vụ, thuật toán bóc tách đa khía cạnh sẽ phân rã văn bản theo ranh giới câu tự nhiên và gom cụm theo từng khía cạnh ngữ nghĩa trước khi nhúng véc-tơ.
 Mỗi đoạn văn bản sau khi tách đều được gắn kèm thuộc tính mô tả gồm mã địa điểm, tên địa điểm, số sao đánh giá và dấu thời gian trước khi đưa vào mô hình Sentence-BERT để tạo véc-tơ nhúng 384 chiều lưu trữ trong cơ sở dữ liệu véc-tơ ChromaDB.
 
-\section*{3. Phương pháp luận nghiên cứu và thiết kế hệ thống}
+\section*{3. Quy trình thiết kế hệ thống và giao thức đánh giá}
+\enlargethispage{0.6cm}
 \phantomsection
-\addcontentsline{toc}{section}{3. Phương pháp luận nghiên cứu và thiết kế hệ thống}
+\addcontentsline{toc}{section}{3. Quy trình thiết kế hệ thống và giao thức đánh giá}
 
-Nghiên cứu được triển khai theo một khung phương pháp luận khoa học gồm năm giai đoạn tuần tự và khép kín:
-\begin{enumerate}
-    \item \textit{Giai đoạn 1 -- Thu thập và kiểm toán dữ liệu:} Thu thập dữ liệu địa lý đa nguồn và nhận xét TripAdvisor tại Huế; kiểm toán toàn vẹn, lọc hộp giới hạn GPS theo khung $16{,}00^\circ\text{N} \le \phi \le 16{,}85^\circ\text{N}$, $107{,}00^\circ\text{E} \le \lambda \le 108{,}15^\circ\text{E}$ và khử trùng lặp bản ghi.
-    \item \textit{Giai đoạn 2 -- Xây dựng đồ thị tri thức không gian:} Thiết lập ma trận cự ly Haversine, khởi tạo các cạnh $\text{NEAR\_BY}$, $\text{LOCATED\_IN}$, $\text{ORIGINATED\_FROM}$ qua NetworkX.
-    \item \textit{Giai đoạn 3 -- Khai phá thực đơn ngầm và nhúng đa phương thức:} Đối soát từ điển món ăn trên tập nhận xét để gán quan hệ $\text{SERVES}$; thực hiện phân đoạn văn bản bảo toàn ngữ nghĩa bằng Sentence-BERT và lập chỉ mục thị giác bằng CLIP ViT-B/32 trên ChromaDB.
-    \item \textit{Giai đoạn 4 -- Khung tác tử Agentic RAG và cá nhân hóa hồ sơ du khách:} Xây dựng máy trạng thái LangGraph kiểm soát suy luận; tích hợp thẩm định tin cậy, nhánh tìm kiếm web dự phòng, hồ sơ du khách và Qwen2.5-VL:7B qua Ollama.
-    \item \textit{Giai đoạn 5 -- Lập lịch OSRM, dự toán ngân sách và đánh giá thực nghiệm:} Tối ưu lộ trình theo sông Hương qua OSRM; tích hợp dự toán ngân sách; đóng gói API RESTful, giao diện web và đánh giá đối sánh trên 100 kịch bản kiểm thử.
+Quy trình thực hiện nghiên cứu và kiểm chứng hệ thống được tổ chức theo bốn bước liên thông từ dữ liệu đến đánh giá định lượng:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item \textit{Chuẩn hóa dữ liệu và đồ thị không gian:} Lọc tọa độ WGS84 trong khung địa lý Huế ($16{,}00^\circ\text{N} \le \phi \le 16{,}85^\circ\text{N}$, $107{,}00^\circ\text{E} \le \lambda \le 108{,}15^\circ\text{E}$), tái lập chỉ mục lân cận \texttt{cKDTree} và xây dựng đồ thị NetworkX với các cạnh $\text{NEAR\_BY}$ ($d \le 1{,}5\text{ km}$), $\text{LOCATED\_IN}$, $\text{ORIGINATED\_FROM}$.
+    \item \textit{Khai phá thực đơn và chỉ mục đa phương thức:} Đối soát 44.355 nhận xét với từ điển 570 món ăn để gán cạnh $\text{SERVES}$ ($\text{Conf} \ge 0{,}70$), phân đoạn bảo toàn ngữ nghĩa qua Sentence-BERT (384 chiều) và lập chỉ mục 3.528 ảnh thực địa qua CLIP ViT-B/32 (512 chiều) trên ChromaDB.
+    \item \textit{Điều phối tác tử và lập lịch trình theo ràng buộc:} Thiết kế đồ thị trạng thái LangGraph theo mô hình CRAG kết hợp Qwen2.5-VL:7B và định tuyến OSRM phân cụm theo hai bờ sông Hương.
+    \item \textit{Giao thức đánh giá thực nghiệm:} Đối sánh ba phương pháp (Zero-shot, Naive RAG, Spatial GraphRAG) trên 100 kịch bản chuẩn kèm 20 tình huống mở rộng và ngoại lệ, cùng kiểm định LOOCV 1.388 ảnh (95 địa điểm) và 102 ảnh mới ngoài mẫu tại 17 di tích.
 \end{enumerate}

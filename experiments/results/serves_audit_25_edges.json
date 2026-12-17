@@ -1,0 +1,264 @@
+{
+  "kg_active_summary": {
+    "hue_places": 667,
+    "serves_dishes": 34,
+    "hue_province": 1,
+    "active_nodes": 702,
+    "serves_edges": 137,
+    "originated_from_hue_edges": 45,
+    "originated_only_dishes": 31,
+    "total_dictionary_dishes": 570
+  },
+  "top_25_serves_edges": [
+    {
+      "stt": 1,
+      "place_id": "place_8154",
+      "place_name": "Quan Cam - Bun Bo Hue",
+      "dish_id": "dish_dish_0038",
+      "dish_name": "Bún bò Huế",
+      "mention_count": 12,
+      "avg_rating": 4.75,
+      "confidence": 0.95
+    },
+    {
+      "stt": 2,
+      "place_id": "place_8069",
+      "place_name": "Bánh mì Ba Bu",
+      "dish_id": "dish_dish_0181",
+      "dish_name": "Bánh mì pate",
+      "mention_count": 10,
+      "avg_rating": 5.0,
+      "confidence": 1.0
+    },
+    {
+      "stt": 3,
+      "place_id": "place_8089",
+      "place_name": "BUN BÒ HUẾ SEN RESTAURANT",
+      "dish_id": "dish_dish_0038",
+      "dish_name": "Bún bò Huế",
+      "mention_count": 7,
+      "avg_rating": 5.0,
+      "confidence": 1.0
+    },
+    {
+      "stt": 4,
+      "place_id": "place_8132",
+      "place_name": "Ba Do",
+      "dish_id": "dish_dish_0198",
+      "dish_name": "Bánh bèo Huế",
+      "mention_count": 6,
+      "avg_rating": 3.5,
+      "confidence": 0.7
+    },
+    {
+      "stt": 5,
+      "place_id": "place_8308",
+      "place_name": "Cheer Restaurant",
+      "dish_id": "dish_dish_0136",
+      "dish_name": "Cơm tấm Sài Gòn",
+      "mention_count": 6,
+      "avg_rating": 3.0,
+      "confidence": 0.6
+    },
+    {
+      "stt": 6,
+      "place_id": "place_8182",
+      "place_name": "Quan Nho",
+      "dish_id": "dish_dish_0143",
+      "dish_name": "Cơm hến Huế",
+      "mention_count": 3,
+      "avg_rating": 5.0,
+      "confidence": 1.0
+    },
+    {
+      "stt": 7,
+      "place_id": "place_8134",
+      "place_name": "Tai Phu Restaurant",
+      "dish_id": "dish_dish_0239",
+      "dish_name": "Nem lụi Huế",
+      "mention_count": 3,
+      "avg_rating": 4.67,
+      "confidence": 0.93
+    },
+    {
+      "stt": 8,
+      "place_id": "place_8229",
+      "place_name": "Com Hen Hoa Dong",
+      "dish_id": "dish_dish_0143",
+      "dish_name": "Cơm hến Huế",
+      "mention_count": 3,
+      "avg_rating": 4.67,
+      "confidence": 0.93
+    },
+    {
+      "stt": 9,
+      "place_id": "place_8087",
+      "place_name": "Bun bo Hue",
+      "dish_id": "dish_dish_0038",
+      "dish_name": "Bún bò Huế",
+      "mention_count": 3,
+      "avg_rating": 4.33,
+      "confidence": 0.87
+    },
+    {
+      "stt": 10,
+      "place_id": "place_7295",
+      "place_name": "Madam Thu 2",
+      "dish_id": "dish_dish_0038",
+      "dish_name": "Bún bò Huế",
+      "mention_count": 2,
+      "avg_rating": 5.0,
+      "confidence": 1.0
+    },
+    {
+      "stt": 11,
+      "place_id": "place_7329",
+      "place_name": "Nón Huế- Authentic Hue Food",
+      "dish_id": "dish_dish_0181",
+      "dish_name": "Bánh mì pate",
+      "mention_count": 2,
+      "avg_rating": 5.0,
+      "confidence": 1.0
+    },
+    {
+      "stt": 12,
+      "place_id": "place_7335",
+      "place_name": "Bún Bò Huế Sen",
+      "dish_id": "dish_dish_0038",
+      "dish_name": "Bún bò Huế",
+      "mention_count": 2,
+      "avg_rating": 5.0,
+      "confidence": 1.0
+    },
+    {
+      "stt": 13,
+      "place_id": "place_8105",
+      "place_name": "Quán bánh Chi",
+      "dish_id": "dish_dish_0199",
+      "dish_name": "Bánh nậm Huế",
+      "mention_count": 2,
+      "avg_rating": 5.0,
+      "confidence": 1.0
+    },
+    {
+      "stt": 14,
+      "place_id": "place_8105",
+      "place_name": "Quán bánh Chi",
+      "dish_id": "dish_dish_0198",
+      "dish_name": "Bánh bèo Huế",
+      "mention_count": 2,
+      "avg_rating": 5.0,
+      "confidence": 1.0
+    },
+    {
+      "stt": 15,
+      "place_id": "place_8121",
+      "place_name": "Huong Cau Restaurant",
+      "dish_id": "dish_dish_0198",
+      "dish_name": "Bánh bèo Huế",
+      "mention_count": 2,
+      "avg_rating": 5.0,
+      "confidence": 1.0
+    },
+    {
+      "stt": 16,
+      "place_id": "place_8166",
+      "place_name": "Mayla Healthy Coffee & Bakery",
+      "dish_id": "dish_dish_0181",
+      "dish_name": "Bánh mì pate",
+      "mention_count": 2,
+      "avg_rating": 5.0,
+      "confidence": 1.0
+    },
+    {
+      "stt": 17,
+      "place_id": "place_8195",
+      "place_name": "Hue Plumeria Restaurant",
+      "dish_id": "dish_dish_0236",
+      "dish_name": "Gỏi cuốn tôm thịt",
+      "mention_count": 2,
+      "avg_rating": 5.0,
+      "confidence": 1.0
+    },
+    {
+      "stt": 18,
+      "place_id": "place_8227",
+      "place_name": "Ba Hoa",
+      "dish_id": "dish_dish_0143",
+      "dish_name": "Cơm hến Huế",
+      "mention_count": 2,
+      "avg_rating": 5.0,
+      "confidence": 1.0
+    },
+    {
+      "stt": 19,
+      "place_id": "place_8229",
+      "place_name": "Com Hen Hoa Dong",
+      "dish_id": "dish_dish_0484",
+      "dish_name": "Chè bắp Cồn Hến",
+      "mention_count": 2,
+      "avg_rating": 5.0,
+      "confidence": 1.0
+    },
+    {
+      "stt": 20,
+      "place_id": "place_8229",
+      "place_name": "Com Hen Hoa Dong",
+      "dish_id": "dish_dish_0074",
+      "dish_name": "Bún hến",
+      "mention_count": 2,
+      "avg_rating": 5.0,
+      "confidence": 1.0
+    },
+    {
+      "stt": 21,
+      "place_id": "place_8134",
+      "place_name": "Tai Phu Restaurant",
+      "dish_id": "dish_dish_0196",
+      "dish_name": "Bánh khoái Huế",
+      "mention_count": 2,
+      "avg_rating": 4.5,
+      "confidence": 0.9
+    },
+    {
+      "stt": 22,
+      "place_id": "place_8094",
+      "place_name": "Huyen Anh",
+      "dish_id": "dish_dish_0239",
+      "dish_name": "Nem lụi Huế",
+      "mention_count": 2,
+      "avg_rating": 4.0,
+      "confidence": 0.8
+    },
+    {
+      "stt": 23,
+      "place_id": "place_8366",
+      "place_name": "Quan Com Hen",
+      "dish_id": "dish_dish_0143",
+      "dish_name": "Cơm hến Huế",
+      "mention_count": 2,
+      "avg_rating": 4.0,
+      "confidence": 0.8
+    },
+    {
+      "stt": 24,
+      "place_id": "place_8088",
+      "place_name": "Hang Me Me",
+      "dish_id": "dish_dish_0198",
+      "dish_name": "Bánh bèo Huế",
+      "mention_count": 2,
+      "avg_rating": 3.5,
+      "confidence": 0.7
+    },
+    {
+      "stt": 25,
+      "place_id": "place_8235",
+      "place_name": "Bun Bo Hue My Tam",
+      "dish_id": "dish_dish_0038",
+      "dish_name": "Bún bò Huế",
+      "mention_count": 2,
+      "avg_rating": 3.5,
+      "confidence": 0.7
+    }
+  ]
+}

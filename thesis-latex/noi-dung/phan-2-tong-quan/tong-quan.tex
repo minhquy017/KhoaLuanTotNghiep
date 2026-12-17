@@ -27,38 +27,9 @@ Dựa trên công thức (\ref{eq:haversine}), một cạnh quan hệ lân cận
 \end{equation}
 trong đó $\tau_{\text{spatial}}$ là ngưỡng bán kính lân cận không gian được thiết lập phù hợp với khoảng cách đi bộ thực tế. Để khắc phục sự khác biệt giữa hình học mặt cầu và mạng lưới giao thông đô thị thực tế, các hệ thống định vị hiện đại thường kết hợp lọc thô theo khoảng cách Haversine (\ref{eq:haversine}) ở tầng đồ thị với định tuyến đường bộ chi tiết $D_{\text{OSRM}}(u, v)$ qua OSRM, phản ánh đúng cự ly uốn khúc của mạng đường bộ đô thị.
 
-\subsection*{1.2. Sự tiến hóa từ Naive RAG sang GraphRAG và Agentic RAG}
+\subsection*{1.2. Mô hình không gian véc-tơ và kỹ thuật nhúng ngữ nghĩa đa ngôn ngữ}
 \phantomsection
-\addcontentsline{toc}{subsection}{1.2. Sự tiến hóa từ Naive RAG sang GraphRAG và Agentic RAG}
-
-Kiến trúc tăng cường tạo sinh truy xuất RAG được đề xuất ban đầu nhằm khắc phục hiện tượng ảo giác và bổ sung tri thức chuyên biệt cho LLM mà không cần tái huấn luyện toàn bộ trọng số mô hình~\cite{lewis2020rag}. Quá trình phát triển của công nghệ RAG đã trải qua ba thế hệ tiến hóa phương pháp luận căn bản:
-
-Thế hệ thứ nhất là Naive RAG, hoạt động dựa trên nguyên lý phân đoạn văn bản thành các khối nhỏ, chuyển đổi các khối văn bản thành véc-tơ đặc trưng thông qua mô hình nhúng ngữ nghĩa, và truy xuất các đoạn văn bản liên quan nhất bằng độ đo tương đồng cô-sin:
-\begin{equation}
-    \text{Sim}(\mathbf{q}, \mathbf{d}) = \frac{\mathbf{q} \cdot \mathbf{d}}{\|\mathbf{q}\|_2 \|\mathbf{d}\|_2}
-    \label{eq:cosine-sim}
-\end{equation}
-trong đó $\mathbf{q} \in \mathbb{R}^D$ là véc-tơ biểu diễn câu hỏi truy vấn của người dùng; $\mathbf{d} \in \mathbb{R}^D$ là véc-tơ biểu diễn khối tài liệu lưu trữ; $\|\cdot\|_2$ là chuẩn Euclid cấp 2; và $\text{Sim}(\mathbf{q}, \mathbf{d}) \in [-1, 1]$ là hệ số tương đồng cô-sin đo lường mức độ đồng hướng ngữ nghĩa trong không gian véc-tơ $D$ chiều.
-
-Hạn chế cốt lõi của Naive RAG trong bài toán du lịch là tính chất ``mù không gian'': công thức (\ref{eq:cosine-sim}) chỉ đo tương đồng từ vựng bề mặt nên có thể truy xuất các địa điểm trùng từ khóa nhưng cách xa vị trí người dùng. Thế hệ thứ hai là GraphRAG~\cite{edge2024graphrag}, tổ chức tri thức dưới dạng đồ thị có cấu trúc để khai thác các đường đi liên kết đa chặng thay vì chỉ đọc đoạn văn bản rời rạc. Thế hệ thứ ba là Agentic RAG, chuyển từ luồng xử lý tuyến tính sang mô hình tác tử có khả năng tự đánh giá chất lượng ngữ cảnh truy xuất và rẽ nhánh động sang tìm kiếm bổ sung theo cơ chế tăng cường tạo sinh truy xuất có hiệu chỉnh CRAG~\cite{yan2024crag}.
-
-\subsection*{1.3. Khung điều phối trạng thái LangGraph và mô hình trọng số mở Qwen2.5-VL:7B}
-\phantomsection
-\addcontentsline{toc}{subsection}{1.3. Khung điều phối trạng thái LangGraph và mô hình trọng số mở Qwen2.5-VL:7B}
-
-Để hiện thực hóa kiến trúc Agentic RAG với khả năng kiểm soát luồng thực thi có cấu trúc, LangGraph được sử dụng làm nền tảng điều phối dưới dạng đồ thị trạng thái hữu hạn~\cite{langgraph2024}. Mỗi trạng thái lưu giữ ngữ cảnh xuyên suốt các bước trích xuất thực thể, truy vấn đồ thị, thẩm định độ tin cậy, tìm kiếm bổ trợ và sinh câu trả lời, với các cạnh rẽ nhánh có điều kiện.
-
-Về mô hình suy luận đa phương thức, họ mô hình trọng số mở Qwen2.5-VL~\cite{qwen2024team} hỗ trợ hiểu tiếng Việt, phân tích hình ảnh thực địa và tuân thủ định dạng đầu ra có cấu trúc JSON. Việc triển khai mô hình trọng số mở qua hạ tầng suy luận cục bộ giúp kiểm soát dữ liệu và không phụ thuộc vào dịch vụ API thương mại.
-
-\subsection*{1.4. Khai phá thực đơn ngầm từ dữ liệu nhận xét du khách}
-\phantomsection
-\addcontentsline{toc}{subsection}{1.4. Khai phá thực đơn ngầm từ dữ liệu nhận xét du khách}
-
-Một hạn chế của các hệ thống gợi ý ẩm thực truyền thống là chỉ dựa vào danh mục kinh doanh đăng ký ban đầu mà không phản ánh các món đặc sản được du khách thực sự yêu thích. Để khai phá thực đơn ngầm từ ngữ liệu nhận xét~\cite{tripadvisor2024}, phương pháp trích xuất thực thể dựa trên từ điển chuyên ngành kết hợp bộ đối sánh cụm từ theo nguyên tắc ưu tiên khớp chuỗi dài nhất giúp loại bỏ trùng lặp biến thể tên gọi. Cạnh quan hệ phục vụ món ăn chỉ được thiết lập khi mức độ đồng thuận cộng đồng vượt ngưỡng quy định, bảo đảm phản ánh khách quan thị hiếu thực tế mà không cần cơ sở kinh doanh tự nhập liệu.
-
-\subsection*{1.5. Mô hình không gian véc-tơ và kỹ thuật nhúng ngữ nghĩa đa ngôn ngữ}
-\phantomsection
-\addcontentsline{toc}{subsection}{1.5. Mô hình không gian véc-tơ và kỹ thuật nhúng ngữ nghĩa đa ngôn ngữ}
+\addcontentsline{toc}{subsection}{1.2. Mô hình không gian véc-tơ và kỹ thuật nhúng ngữ nghĩa đa ngôn ngữ}
 
 Trong các hệ thống xử lý ngôn ngữ tự nhiên hiện đại, mô hình không gian véc-tơ biểu diễn các đơn vị ngôn ngữ như từ, đoạn văn bản hoặc câu hỏi truy vấn dưới dạng các véc-tơ liên tục trong không gian véc-tơ thực $D$ chiều~\cite{reimers2019sentencebert}. Quá trình ánh xạ này được thực thi bởi mạng nơ-ron Transformer thông qua hàm ánh xạ mã hóa ngữ nghĩa:
 \begin{equation}
@@ -67,45 +38,44 @@ Trong các hệ thống xử lý ngôn ngữ tự nhiên hiện đại, mô hìn
 \end{equation}
 trong đó $\mathcal{S}$ là tập hợp chuỗi văn bản đầu vào; $s \in \mathcal{S}$ là câu truy vấn hoặc đoạn văn bản cẩm nang du lịch; và $\mathbf{e} \in \mathbb{R}^D$ là véc-tơ nhúng ngữ nghĩa tương ứng. Để khử bỏ ảnh hưởng của độ dài chuỗi văn bản đến độ lớn véc-tơ, chuẩn hóa $L_2$ luôn được áp dụng: $\hat{\mathbf{e}} = \mathbf{e} / \|\mathbf{e}\|_2$.
 
-Để hỗ trợ tiếng Việt và bảo đảm tốc độ truy xuất véc-tơ thấp, mô hình nhúng đa ngôn ngữ Sentence-BERT phiên bản \texttt{paraphrase-\allowbreak multilingual-\allowbreak MiniLM-\allowbreak L12-\allowbreak v2} với không gian $D = 384$ chiều được áp dụng để mã hóa các đoạn nhận xét đã phân đoạn bảo toàn ngữ nghĩa vào cơ sở dữ liệu véc-tơ ChromaDB~\cite{reimers2019sentencebert}. Tuy nhiên, mô hình véc-tơ thuần túy chỉ đo được sự tương đồng phân bố từ vựng nên cần kết hợp với đồ thị tri thức không gian để bảo đảm cả ngữ nghĩa lẫn cự ly thực tế.
+Để hỗ trợ tiếng Việt và bảo đảm tốc độ truy xuất thấp, mô hình nhúng đa ngôn ngữ Sentence-BERT phiên bản \texttt{paraphrase-\allowbreak multilingual-\allowbreak MiniLM-\allowbreak L12-\allowbreak v2} với không gian $D = 384$ chiều được áp dụng để mã hóa các đoạn nhận xét đã phân đoạn bảo toàn ngữ nghĩa vào cơ sở dữ liệu véc-tơ ChromaDB~\cite{reimers2019sentencebert}. Tuy nhiên, mô hình véc-tơ thuần túy chỉ đo được sự tương đồng phân bố từ vựng nên cần kết hợp với đồ thị tri thức không gian để bảo đảm cả ngữ nghĩa lẫn cự ly thực tế.
 
-\subsection*{1.6. Cơ chế tự suy ngẫm và phân luồng định tuyến tin cậy trong Agentic RAG}
+\subsection*{1.3. Quá trình phát triển từ Naive RAG sang GraphRAG và cơ chế tự kiểm chứng CRAG}
 \phantomsection
-\addcontentsline{toc}{subsection}{1.6. Cơ chế tự suy ngẫm và phân luồng định tuyến tin cậy trong Agentic RAG}
+\addcontentsline{toc}{subsection}{1.3. Quá trình phát triển từ Naive RAG sang GraphRAG và cơ chế tự kiểm chứng CRAG}
 
-Khác biệt cốt lõi giữa hệ thống RAG thụ động truyền thống và hệ thống RAG hướng tác tử Agentic RAG nằm ở khả năng tự suy ngẫm và đánh giá chất lượng tài liệu trước khi tạo sinh câu trả lời~\cite{asai2024selfrag, yan2024crag}. Thay vì chuyển tiếp thụ động toàn bộ ngữ cảnh truy xuất vào câu nhắc của mô hình ngôn ngữ lớn, tác tử thực thi bước phản tư nhằm thẩm định tính xác thực và mức độ đầy đủ của ngữ cảnh đối chiếu với câu hỏi của người dùng.
+Kiến trúc tăng cường tạo sinh truy xuất RAG được đề xuất nhằm khắc phục hiện tượng ảo giác và bổ sung tri thức chuyên biệt cho LLM mà không cần tái huấn luyện toàn bộ trọng số mô hình~\cite{lewis2020rag}. Công nghệ RAG đã trải qua ba giai đoạn phát triển chính:
 
-Quy trình thẩm định tin cậy vận hành dựa trên cơ chế đánh giá kép, kết hợp giữa độ tương đồng ngữ nghĩa trong không gian véc-tơ và độ bảo chứng thực thể trên đồ thị tri thức không gian, với chi tiết công thức và ngưỡng cài đặt được trình bày tại Chương 1. Khi định vị được thực thể trên đồ thị hoặc điểm tin cậy đạt ngưỡng chấp thuận $\tau$, máy trạng thái chuyển sang nút tạo sinh câu trả lời có kiểm soát; ngược lại, cơ chế tự suy ngẫm sẽ kích hoạt nhánh tìm kiếm mạng trực tuyến để bổ sung thông tin cập nhật và hạn chế ảo giác.
+Giai đoạn thứ nhất là Naive RAG, hoạt động dựa trên nguyên lý phân đoạn văn bản thành các khối nhỏ, chuyển đổi thành véc-tơ đặc trưng theo ánh xạ (\ref{eq:embedding-func}) và truy xuất các đoạn liên quan nhất bằng độ đo tương đồng cô-sin:
+\begin{equation}
+    \text{Sim}(\mathbf{q}, \mathbf{d}) = \frac{\mathbf{q} \cdot \mathbf{d}}{\|\mathbf{q}\|_2 \|\mathbf{d}\|_2}
+    \label{eq:cosine-sim}
+\end{equation}
+trong đó $\mathbf{q} \in \mathbb{R}^D$ là véc-tơ biểu diễn câu hỏi truy vấn của người dùng; $\mathbf{d} \in \mathbb{R}^D$ là véc-tơ biểu diễn khối tài liệu lưu trữ; $\|\cdot\|_2$ là chuẩn Euclid cấp 2; và $\text{Sim}(\mathbf{q}, \mathbf{d}) \in [-1, 1]$ là hệ số tương đồng cô-sin. Hạn chế cốt lõi của Naive RAG trong bài toán du lịch là tính chất ``mù không gian'': công thức (\ref{eq:cosine-sim}) chỉ đo tương đồng từ vựng bề mặt nên dễ truy xuất các địa điểm trùng từ khóa nhưng cách xa vị trí người dùng.
 
-\subsection*{1.7. Cơ sở lý thuyết bài toán thiết kế chuyến đi du lịch có ràng buộc}
+Giai đoạn thứ hai là GraphRAG~\cite{edge2024graphrag}, tổ chức tri thức dưới dạng đồ thị có cấu trúc để khai thác các đường đi liên kết đa chặng thay vì chỉ đọc đoạn văn bản rời rạc. Giai đoạn thứ ba là Agentic RAG với cơ chế tự kiểm chứng theo mô hình tăng cường tạo sinh truy xuất có hiệu chỉnh CRAG~\cite{asai2024selfrag, yan2024crag}. Thay vì chuyển tiếp thụ động toàn bộ ngữ cảnh truy xuất vào câu nhắc của LLM, tác tử thực thi bước thẩm định kép dựa trên độ tương đồng véc-tơ và mức độ xác thực thực thể trên đồ thị tri thức không gian. Khi điểm tin cậy đạt ngưỡng chấp thuận $\tau$, luồng xử lý chuyển sang tạo sinh có kiểm soát; ngược lại, tác tử tự động kích hoạt nhánh tìm kiếm mạng trực tuyến để bổ sung thông tin cập nhật và hạn chế ảo giác.
+
+\subsection*{1.4. Khung điều phối LangGraph và các mô hình đa phương thức}
 \phantomsection
-\addcontentsline{toc}{subsection}{1.7. Cơ sở lý thuyết bài toán thiết kế chuyến đi du lịch có ràng buộc}
+\addcontentsline{toc}{subsection}{1.4. Khung điều phối LangGraph và các mô hình đa phương thức}
 
-Bài toán thiết kế chuyến đi du lịch TTDP là một bài toán tối ưu hóa tổ hợp kinh điển thuộc lớp bài toán định tuyến có thưởng theo giới hạn thời gian~\cite{vansteenwegen2011orienteering}. Mục tiêu cốt lõi của bài toán là xác định một chuỗi các điểm dừng chân tham quan và trải nghiệm ẩm thực trong không gian đô thị nhằm tối đa hóa tổng giá trị trải nghiệm và mức độ hài lòng của du khách, đồng thời thỏa mãn một tập hợp các điều kiện ràng buộc thực địa chặt chẽ về mặt thời gian, không gian và chi phí.
+Để triển khai kiến trúc Agentic RAG với khả năng kiểm soát luồng thực thi có cấu trúc, LangGraph được sử dụng làm nền tảng điều phối dưới dạng đồ thị trạng thái hữu hạn~\cite{langgraph2024}. Mỗi trạng thái lưu giữ ngữ cảnh xuyên suốt các bước trích xuất thực thể, truy vấn đồ thị, thẩm định độ tin cậy, tìm kiếm bổ trợ và sinh câu trả lời, với các cạnh rẽ nhánh có điều kiện.
 
-Trong bài toán thiết kế hành trình du lịch đô thị, mô hình tối ưu cần đồng thời đáp ứng năm nhóm ràng buộc thực tế: quỹ thời gian tổng thể trong ngày bao gồm cả thời lượng tham quan và di chuyển, khung giờ mở cửa hợp lệ của từng điểm đến, tính khả thi trên mạng lưới đường bộ thực tế thay vì đường chim bay, bán kính lân cận khi ghép nối điểm ăn uống, và nguyên tắc phân cụm địa lý theo ranh giới tự nhiên như hai bờ sông để tránh di chuyển chéo tuyến nhiều lần trong cùng một buổi.
+Về mô hình suy luận đa phương thức, họ mô hình trọng số mở Qwen2.5-VL~\cite{qwen2024team} hỗ trợ hiểu tiếng Việt, phân tích hình ảnh thực địa và tuân thủ định dạng đầu ra có cấu trúc JSON khi triển khai cục bộ. Song song với đó, nhằm hỗ trợ tìm kiếm điểm mốc di tích trực tiếp từ ảnh chụp thực địa, mô hình ngôn ngữ -- thị giác tương phản CLIP~\cite{radford2021clip} với nhánh thị giác Vision Transformer ViT-B/32 chia ảnh đầu vào $224 \times 224$ pixel thành lưới mảng $32 \times 32$ pixel, xử lý qua cơ chế tự chú ý đa đầu~\cite{vaswani2017attention} để xuất véc-tơ 512 chiều chuẩn hóa $L_2$, cho phép so khớp trực tiếp trên ChromaDB mà không cần huấn luyện lại mô hình nền tảng.
 
-\subsection*{1.8. Mô hình thị giác đa phương thức CLIP và kiến trúc Vision Transformer}
+\subsection*{1.5. Khai phá thực đơn ngầm từ dữ liệu nhận xét du khách}
 \phantomsection
-\addcontentsline{toc}{subsection}{1.8. Mô hình thị giác đa phương thức CLIP và kiến trúc Vision Transformer}
+\addcontentsline{toc}{subsection}{1.5. Khai phá thực đơn ngầm từ dữ liệu nhận xét du khách}
 
-Nhằm hỗ trợ tìm kiếm điểm mốc di tích trực tiếp từ ảnh chụp thực địa, mô hình Học biểu diễn ngôn ngữ -- thị giác tương phản CLIP do Radford và cộng sự phát triển~\cite{radford2021clip} được sử dụng để mã hóa ảnh và văn bản vào cùng một không gian nhúng. Nhánh thị giác Vision Transformer ViT-B/32 chia nhỏ ảnh đầu vào kích thước $224 \times 224$ pixel thành lưới các mảng vuông $32 \times 32$ pixel và xử lý qua cơ chế tự chú ý đa đầu~\cite{vaswani2017attention} để xuất véc-tơ 512 chiều chuẩn hóa $L_2$. Nhờ biểu diễn tương phản trong không gian chung này, hệ thống so khớp trực tiếp độ tương đồng cô-sin với kho chỉ mục ảnh mẫu trên ChromaDB mà không cần huấn luyện lại mô hình nền tảng.
+Một hạn chế của các hệ thống gợi ý ẩm thực truyền thống là chỉ dựa vào danh mục kinh doanh đăng ký ban đầu mà không phản ánh các món đặc sản được du khách thực sự yêu thích. Để khai phá thực đơn ngầm từ ngữ liệu nhận xét~\cite{tripadvisor2024}, phương pháp trích xuất thực thể dựa trên từ điển chuyên ngành kết hợp bộ đối sánh cụm từ theo nguyên tắc ưu tiên khớp chuỗi dài nhất giúp loại bỏ trùng lặp biến thể tên gọi. Quan hệ phục vụ món ăn chỉ được thiết lập khi mức độ đồng thuận cộng đồng vượt ngưỡng quy định, bảo đảm phản ánh khách quan thị hiếu thực tế mà không cần cơ sở kinh doanh tự nhập liệu.
 
-\subsection*{1.9. Kỹ thuật định tuyến mạng lưới đường bộ OSRM}
+\subsection*{1.6. Bài toán thiết kế chuyến đi du lịch có ràng buộc và định tuyến OSRM}
 \phantomsection
-\addcontentsline{toc}{subsection}{1.9. Kỹ thuật định tuyến mạng lưới đường bộ OSRM}
+\addcontentsline{toc}{subsection}{1.6. Bài toán thiết kế chuyến đi du lịch có ràng buộc và định tuyến OSRM}
 
-Để chuyển đổi từ cự ly đường chim bay lý thuyết sang khoảng cách di chuyển thực tế của du khách, nghiên cứu tích hợp công cụ mã nguồn mở Open Source Routing Machine viết tắt là OSRM~\cite{luxen2011osrm}. OSRM vận hành trực tiếp trên dữ liệu mạng lưới giao thông đường bộ trích xuất từ OpenStreetMap, mô hình hóa hạ tầng giao thông đô thị dưới dạng đồ thị có hướng $\mathcal{G}_{\text{road}} = (\mathcal{V}_{\text{road}}, \mathcal{E}_{\text{road}})$, trong đó các nút $\mathcal{V}_{\text{road}}$ biểu diễn các giao lộ và các cạnh $\mathcal{E}_{\text{road}}$ đại diện cho các cung đường với trọng số thời gian di chuyển hoặc độ dài vật lý.
+Bài toán thiết kế chuyến đi du lịch TTDP thuộc lớp bài toán tối ưu hóa định tuyến có thưởng theo giới hạn thời gian~\cite{vansteenwegen2011orienteering}, với mục tiêu xác định chuỗi điểm dừng chân tham quan và ẩm thực nhằm tối đa hóa tổng giá trị trải nghiệm trong khi thỏa mãn năm nhóm ràng buộc: quỹ thời gian trong ngày, khung giờ mở cửa, tính khả thi trên mạng đường bộ thực tế, bán kính lân cận khi ghép nối điểm ăn uống và nguyên tắc phân cụm địa lý theo hai bờ sông để tránh di chuyển chéo tuyến.
 
-Nhờ cơ chế tiền xử lý chỉ mục đồ thị đường bộ chuyên dụng, OSRM cho phép tính toán tuyến đường ngắn nhất $D_{\text{OSRM}}(u, v)$ theo thời gian thực~\cite{luxen2011osrm}, phản ánh sát mạng lưới đường phố, tuyến đường một chiều và hệ thống cầu cống thực tế thay cho đường chim bay.
-
-\subsection*{1.10. Nền tảng lưu trữ đám mây NoSQL và quản trị định danh phân tán}
-\phantomsection
-\addcontentsline{toc}{subsection}{1.10. Nền tảng lưu trữ đám mây NoSQL và quản trị định danh phân tán}
-
-Bên cạnh các cơ sở dữ liệu quan hệ và véc-tơ cho tri thức tham chiếu, việc quản lý dữ liệu tương tác động như lịch sử trò chuyện đa phiên, lộ trình lưu trữ và phản hồi người dùng đòi hỏi mô hình lưu trữ phân tán linh hoạt. Kiến trúc hệ thống sử dụng nền tảng Google Firebase~\cite{moroney2017firebase} với cơ sở dữ liệu tài liệu NoSQL Google Cloud Firestore~\cite{davoudian2018nosql, google2024firestore}, tổ chức dữ liệu theo bộ sưu tập và tài liệu bán cấu trúc dạng khóa -- giá trị để tránh các phép nối bảng phức tạp, đồng thời hỗ trợ đồng bộ thời gian thực và bộ đệm ngoại tuyến.
-
-Về quản trị định danh và phân quyền, giao thức chuẩn mở OAuth 2.0 kết hợp Firebase Authentication~\cite{hardt2012oauth} cho phép xác thực người dùng bằng mã thông báo JWT ký số mật mã và kiểm soát quyền truy xuất độc lập theo từng tài khoản.
+Để chuyển đổi từ cự ly đường chim bay (\ref{eq:haversine}) sang khoảng cách di chuyển thực tế, nghiên cứu tích hợp công cụ mã nguồn mở Open Source Routing Machine viết tắt là OSRM~\cite{luxen2011osrm}. OSRM mô hình hóa hạ tầng giao thông OpenStreetMap dưới dạng đồ thị có hướng $\mathcal{G}_{\text{road}} = (\mathcal{V}_{\text{road}}, \mathcal{E}_{\text{road}})$ với các giao lộ $\mathcal{V}_{\text{road}}$ và các cung đường $\mathcal{E}_{\text{road}}$, cho phép tính toán tuyến đường ngắn nhất $D_{\text{OSRM}}(u, v)$ bám sát đường phố, đường một chiều và các cây cầu thực tế.
 
 \section*{2. Tổng quan các công trình nghiên cứu liên quan}
 \phantomsection
@@ -117,7 +87,7 @@ Về quản trị định danh và phân quyền, giao thức chuẩn mở OAuth
 
 Kể từ khi kiến trúc RAG được Lewis và cộng sự giới thiệu vào năm 2020~\cite{lewis2020rag}, ứng dụng của nó trong lĩnh vực du lịch và dịch vụ lữ hành đã thu hút sự quan tâm rộng rãi của giới nghiên cứu. Hầu hết các nghiên cứu giai đoạn đầu tập trung vào việc nhúng các cẩm nang hướng dẫn du lịch vào kho véc-tơ và áp dụng mô hình ngôn ngữ lớn để trả lời câu hỏi của người dùng. Tuy nhiên, các báo cáo gần đây chỉ ra rằng các hệ thống Naive RAG thuần túy bộc lộ tỷ lệ ảo giác đáng kể đối với các địa danh ít phổ biến và gặp khó khăn lớn khi phải tổng hợp thông tin phân bố qua nhiều trang tài liệu khác nhau.
 
-Sự xuất hiện của GraphRAG do Edge và cộng sự đề xuất vào năm 2024~\cite{edge2024graphrag} đã đánh dấu một bước chuyển dịch quan trọng, chứng minh rằng việc xây dựng đồ thị tri thức từ văn bản cho phép LLM nắm bắt được cấu trúc toàn cục và thực hiện suy luận tổng hợp vượt trội so với việc chỉ đối sánh các đoạn văn bản cục bộ trên các bài toán tổng hợp tri thức toàn cục~\cite{edge2024graphrag}. Nghiên cứu của Pan và cộng sự năm 2024~\cite{pan2024unifying} đã hệ thống hóa lộ trình hợp nhất giữa LLM và đồ thị tri thức, kế thừa các tiếp cận suy luận đồ thị kinh điển như mạng tích chập đồ thị GCN~\cite{kipf2017gcn} và kiến trúc kết hợp QA-GNN~\cite{yasunaga2021qagnn}, qua đó khẳng định rằng đồ thị đóng vai trò là một cơ sở đối chứng thực tế, giúp hạn chế hiện tượng ảo giác của LLM thông qua các ràng buộc logic có cấu trúc. Dù vậy, phần lớn các công trình GraphRAG hiện nay vẫn chỉ tập trung vào các quan hệ ngữ nghĩa văn bản trừu tượng mà chưa tích hợp sâu các đặc tính không gian địa lý vào cấu trúc đồ thị.
+Sự xuất hiện của kiến trúc GraphRAG~\cite{edge2024graphrag} đã cho thấy việc xây dựng đồ thị tri thức từ văn bản giúp LLM nắm bắt được cấu trúc toàn cục và thực hiện suy luận tổng hợp vượt trội so với việc chỉ đối sánh các đoạn văn bản rời rạc trên các bài toán truy vấn đa nguồn toàn cục. Nghiên cứu của Pan và cộng sự năm 2024~\cite{pan2024unifying} đã hệ thống hóa lộ trình hợp nhất giữa LLM và đồ thị tri thức, kế thừa các tiếp cận suy luận đồ thị kinh điển như mạng tích chập đồ thị GCN~\cite{kipf2017gcn} và kiến trúc kết hợp QA-GNN~\cite{yasunaga2021qagnn}, qua đó khẳng định rằng đồ thị đóng vai trò là một cơ sở đối chứng thực tế, giúp hạn chế hiện tượng ảo giác của LLM thông qua các ràng buộc logic có cấu trúc. Dù vậy, phần lớn các công trình GraphRAG hiện nay vẫn chỉ tập trung vào các quan hệ ngữ nghĩa văn bản trừu tượng mà chưa tích hợp sâu các đặc tính không gian địa lý vào cấu trúc đồ thị.
 
 \subsection*{2.2. Các giải pháp định tuyến và lập lịch trình du lịch thông minh}
 \phantomsection
@@ -125,7 +95,7 @@ Sự xuất hiện của GraphRAG do Edge và cộng sự đề xuất vào năm
 
 Trong các nghiên cứu trước đây về bài toán TTDP~\cite{vansteenwegen2011orienteering}, các tiếp cận truyền thống thường sử dụng các thuật giải di truyền, tối ưu hóa bầy đàn hoặc quy hoạch động để tìm kiếm tuyến đường tối đa hóa điểm số ưa thích của du khách trong giới hạn ngân sách thời gian.
 
-Trong những năm gần đây, xu hướng tích hợp LLM vào bài toán TTDP đã mở ra khả năng hiểu sâu ngôn ngữ tự nhiên và nắm bắt sở thích phức tạp của người dùng. Tuy nhiên, việc để LLM tự do sinh lịch trình mà không có sự kiểm soát của giải thuật không gian thường dẫn đến các tuyến đường đi lại chéo tuyến, phân bố thời gian phi thực tế và vi phạm nghiêm trọng cự ly di chuyển giữa các điểm đến. Nghiên cứu của Ballatore và cộng sự~\cite{ballatore2014spatial} đã nhấn mạnh tầm quan trọng của việc kiểm soát chất lượng dữ liệu không gian trong các dịch vụ định vị. Đặc biệt, như khảo cứu của Gavalas và cộng sự~\cite{gavalas2014context} đã chỉ ra, việc bổ sung các yếu tố ngữ cảnh động thời gian thực, tiêu biểu là điều kiện thời tiết và khí tượng, vào quá trình lập lịch trình ảnh hưởng trực tiếp đến tính khả thi và độ hài lòng của du khách, ngăn ngừa tình trạng du khách bị động trước các biến động môi trường bất lợi. Do đó, việc kết hợp giữa năng lực hiểu ngôn ngữ của LLM, giải thuật phân cụm không gian và cơ chế thích ứng khí tượng thời gian thực là hướng tiếp cận phù hợp để xây dựng các lịch trình du lịch khả thi trong thực tiễn.
+Trong những năm gần đây, xu hướng tích hợp LLM vào bài toán TTDP đã mở ra khả năng hiểu sâu ngôn ngữ tự nhiên và nắm bắt sở thích phức tạp của người dùng. Tuy nhiên, việc để LLM tự do sinh lịch trình mà không có sự kiểm soát của giải thuật không gian thường dẫn đến các tuyến đường đi lại chéo tuyến, phân bố thời gian phi thực tế và vi phạm nghiêm trọng cự ly di chuyển giữa các điểm đến. Bên cạnh đó, việc kiểm soát chất lượng dữ liệu không gian trong các dịch vụ định vị cũng đóng vai trò thiết yếu~\cite{ballatore2014spatial}. Đặc biệt, các khảo cứu về lập lịch trình thích ứng ngữ cảnh~\cite{gavalas2014context} đã chỉ ra việc bổ sung các yếu tố động thời gian thực, tiêu biểu là điều kiện thời tiết và khí tượng, vào quá trình lập lịch trình ảnh hưởng trực tiếp đến tính khả thi và độ hài lòng của du khách, ngăn ngừa tình trạng du khách bị động trước các biến động môi trường bất lợi. Do đó, việc kết hợp giữa năng lực hiểu ngôn ngữ của LLM, giải thuật phân cụm không gian và cơ chế thích ứng khí tượng thời gian thực là hướng tiếp cận phù hợp để xây dựng các lịch trình du lịch khả thi trong thực tiễn.
 
 \section*{3. Nhận diện các khoảng trống nghiên cứu}
 \phantomsection
