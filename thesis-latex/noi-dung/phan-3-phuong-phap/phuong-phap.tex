@@ -15,7 +15,7 @@
 \phantomsection
 \addcontentsline{toc}{subsection}{1.1. Tổng quan các nguồn dữ liệu và quy mô thu thập}
 
-Nghiên cứu được thiết lập dựa trên một cơ sở dữ liệu đa nguồn tích hợp tại Thành phố Huế, kết hợp chặt chẽ giữa thông tin tọa độ không gian chính xác, kho ngữ liệu nhận xét trải nghiệm thực tế từ cộng đồng du khách, hệ thống từ điển ẩm thực chuẩn hóa và kho hình ảnh di sản thực địa. Toàn bộ cơ sở dữ liệu tại Huế được cấu thành từ năm nguồn thành phần chính: (1) dữ liệu tọa độ địa lý WGS84 chuẩn hóa từ OpenStreetMap~\cite{openstreetmap2024} và Google Maps gồm 612 địa điểm du lịch -- dịch vụ tại Huế, cùng tập 200 địa điểm tiêu biểu hiển thị trên bản đồ số và Hộ chiếu Di sản; (2) kho ngữ liệu 44.355 bài đánh giá thực tế của du khách tại Huế thu thập và bóc tách từ TripAdvisor; (3) bộ từ điển ẩm thực chuẩn hóa gồm 570 món ăn đặc sản; (4) đồ thị tri thức không gian tại Huế gồm 1.183 nút thực thể và 6.527 cạnh quan hệ; và (5) bộ dữ liệu thị giác 3.528 hình ảnh thực địa di sản -- dịch vụ tại Huế phục vụ mô hình CLIP ViT-B/32 (trong đó 1.388 ảnh thuộc 95 di tích và làng nghề dùng cho kiểm định chéo LOOCV mở rộng), kèm tập kiểm thử độc lập ngoài mẫu gồm 102 ảnh mới tại 17 di tích.
+Nghiên cứu được thiết lập dựa trên một cơ sở dữ liệu đa nguồn tích hợp tại Thành phố Huế, kết hợp chặt chẽ giữa thông tin tọa độ không gian chính xác, kho ngữ liệu nhận xét trải nghiệm thực tế từ cộng đồng du khách, hệ thống từ điển ẩm thực chuẩn hóa và kho hình ảnh di sản thực địa. Toàn bộ cơ sở dữ liệu tại Huế được cấu thành từ năm nguồn thành phần chính: (1) dữ liệu tọa độ địa lý WGS84 chuẩn hóa từ OpenStreetMap~\cite{openstreetmap2024} và Google Maps gồm 612 địa điểm du lịch -- dịch vụ tại Huế, cùng tập 200 địa điểm tiêu biểu hiển thị trên bản đồ số và Hộ chiếu Di sản; (2) kho ngữ liệu 44.355 bài đánh giá thực tế của du khách tại Huế thu thập và bóc tách từ TripAdvisor; (3) bộ từ điển ẩm thực chuẩn hóa gồm 570 món ăn đặc sản; (4) đồ thị tri thức không gian tại Huế gồm 1.183 nút thực thể và 6.527 cạnh quan hệ; và (5) bộ dữ liệu thị giác 3.528 hình ảnh thực địa di sản -- dịch vụ tại Huế phục vụ mô hình CLIP ViT-B/32, gồm 1.388 ảnh thuộc 95 di tích và làng nghề dùng cho kiểm định chéo LOOCV mở rộng, kèm tập kiểm thử độc lập gồm 102 ảnh mới tại 17 di tích.
 
 Các thông số tổng hợp về quy mô lưu trữ, số lượng bản ghi và định dạng cấu trúc của các nguồn dữ liệu thành phần tại Huế được thống kê chi tiết tại Bảng \ref{tab:dataset-summary}.
 
@@ -42,7 +42,7 @@ Từ số liệu tại Bảng \ref{tab:dataset-summary}, việc kết hợp đa 
 
 Về nguồn gốc hình thành, dữ liệu nghiên cứu được phân tách rõ giữa phần kế thừa từ nguồn mở công khai và phần tự xây dựng. Các nguồn công khai tham chiếu ban đầu gồm dữ liệu nền tọa độ đường phố từ OpenStreetMap, thông tin hành chính Thành phố Huế, biểu giá vé tham quan niêm yết của Trung tâm Bảo tồn Di tích Cố đô Huế~\cite{hmdc2024tickets}, cùng nguồn ảnh mở có giấy phép chia sẻ trên Wikimedia Commons và Wikipedia.
 
-Trên nền tham chiếu đó, tác giả trực tiếp thu thập, làm sạch và xây dựng dữ liệu theo lộ trình từ tháng 09 đến tháng 12/2026: tiếp nhận và chuẩn hóa tập nhận xét nền TripAdvisor cùng bộ từ điển 570 món ăn đặc sản Việt Nam (tháng 09/2026); thu thập bổ sung kho nhận xét thực địa tại Huế qua bộ thu thập Python tự phát triển (tháng 10/2026); kiểm toán tọa độ trên 612 địa điểm Huế (khống chế hộp giới hạn GPS, hiệu chỉnh 53 tọa độ lỗi và khử trùng lặp $d < 50\text{ m}$), trích xuất 140 cạnh thực đơn ngầm $\text{SERVES}$, hoàn thiện đồ thị tri thức không gian Huế và kho 3.528 ảnh thực địa chuẩn hóa RGB/MD5 (tháng 11/2026); và thu thập bổ sung tập 102 ảnh kiểm thử độc lập ngoài mẫu cùng bộ 120 kịch bản kiểm thử du lịch Huế (tháng 12/2026).
+Trên nền tham chiếu đó, quy trình thu thập và làm sạch dữ liệu của đề tài được triển khai theo lộ trình từ tháng 09 đến tháng 12/2026. Trong hai tháng đầu, đề tài tiếp nhận và chuẩn hóa tập nhận xét nền TripAdvisor cùng bộ từ điển kế thừa 570 món ăn Việt Nam với trọng tâm 45 đặc sản Huế, đồng thời vận hành bộ thu thập Python bổ sung kho nhận xét thực địa tại Huế. Sang tháng 11/2026, toàn bộ 612 địa điểm Huế được kiểm toán tọa độ bằng cách khống chế hộp giới hạn GPS, hiệu chỉnh 53 tọa độ lỗi và khử trùng lặp trong bán kính $d < 50\text{ m}$, tiếp theo là trích xuất 140 cạnh thực đơn ngầm $\text{SERVES}$ và chuẩn hóa kho 3.528 ảnh thực địa theo chuẩn RGB và MD5. Cuối cùng, vào tháng 12/2026, đề tài thu thập bổ sung tập 102 ảnh kiểm thử độc lập và hoàn thiện bộ 120 kịch bản đánh giá hệ thống.
 
 Để trực quan hóa cấu trúc thực tế của các nguồn dữ liệu đầu vào trước khi đưa vào quy trình tiền xử lý và xây dựng đồ thị, Hình~\ref{fig:hue-data-samples} trích dẫn các bản ghi mẫu thực tế từ cơ sở dữ liệu địa điểm chuẩn hóa WGS84, kho nhận xét TripAdvisor, bộ từ điển ẩm thực JSON và tập ảnh thực địa di sản Cố đô Huế.
 
@@ -53,9 +53,9 @@ Trên nền tham chiếu đó, tác giả trực tiếp thu thập, làm sạch 
 \label{fig:hue-data-samples}
 \end{figure}
 
-\subsection*{1.2. Phân tích cấu trúc tập dữ liệu 44.355 bài đánh giá thực tế tại Huế}
+\subsection*{1.2. Phân tích tập dữ liệu 44.355 đánh giá tại Huế}
 \phantomsection
-\addcontentsline{toc}{subsection}{1.2. Phân tích cấu trúc tập dữ liệu 44.355 bài đánh giá thực tế tại Huế}
+\addcontentsline{toc}{subsection}{1.2. Phân tích tập dữ liệu 44.355 đánh giá tại Huế}
 
 Tập dữ liệu 44.355 bài nhận xét du khách tại Huế là nguồn dữ liệu trọng tâm phục vụ bài toán khai phá thực đơn ngầm và neo giữ ngữ cảnh cho mô hình ngôn ngữ lớn. Mỗi bản ghi nhận xét trong tệp dữ liệu được tổ chức theo một lược đồ cấu trúc thống nhất gồm tám trường thông tin thuộc tính chính: liên kết địa điểm trên TripAdvisor, mã hồ sơ người đánh giá giúp theo dõi tính độc lập giữa các lượt phản hồi, tiêu đề bài viết thể hiện cảm nhận ngắn gọn, nội dung nhận xét chi tiết bằng ngôn ngữ tự nhiên với độ dài trung bình 86 từ mỗi bài, điểm đánh giá số học theo thang điểm 5 sao, phân loại kiểu hình chuyến đi, thời điểm trải nghiệm thực tế và ngôn ngữ bài viết.
 
@@ -100,16 +100,16 @@ Gia đình & 4.281 lượt & 9,65\% & Chú trọng sự tiện lợi, an toàn, 
 Công tác & 368 lượt & 0,83\% & Thời gian lưu trú ngắn, yêu cầu vị trí gần trung tâm hội nghị \\
 Chưa phân loại & 16.519 lượt & 37,24\% & Du khách không cung cấp phân loại nhóm chuyến đi \\
 \hline
-\textbf{Tổng cộng} & \textbf{44.355 lượt} & \textbf{100,00\%} & \textbf{Bao phủ 500 địa điểm dịch vụ du lịch trọng điểm tại Huế} \\
+\textbf{Tổng cộng} & \textbf{44.355 lượt} & \textbf{100,00\%} & \textbf{Bao phủ 500/612 địa điểm có nhận xét trên TripAdvisor} \\
 \hline
 \end{tabularx}
 \end{table}
 
 Từ Bảng \ref{tab:trip-type-distribution}, tính trên toàn bộ 44.355 bản ghi, nhóm du khách đi theo cặp đôi chiếm 31,55\% và nhóm bạn bè chiếm 14,49\%, cộng gộp đạt 46,04\% tổng số bài đánh giá, tương đương 73,36\% nếu xét riêng trên 27.836 bản ghi có khai báo kiểu hình chuyến đi. Thực tế này đặt ra yêu cầu hệ thống gợi ý lịch trình phải ưu tiên các chuỗi hành trình kết hợp hài hòa giữa tham quan di tích lịch sử ban ngày và trải nghiệm ẩm thực, phố đi bộ ven sông Hương vào buổi tối nhằm đáp ứng trúng thị hiếu của các phân khúc khách hàng chủ đạo.
 
-\subsection*{1.3. Thống kê đặc trưng và cơ cấu 612 địa điểm du lịch tại Huế}
+\subsection*{1.3. Thống kê cơ cấu 612 địa điểm du lịch Huế}
 \phantomsection
-\addcontentsline{toc}{subsection}{1.3. Thống kê đặc trưng và cơ cấu 612 địa điểm du lịch tại Huế}
+\addcontentsline{toc}{subsection}{1.3. Thống kê cơ cấu 612 địa điểm du lịch Huế}
 
 Xét riêng trên địa bàn Thành phố Huế và các vùng phụ cận, tập dữ liệu bao gồm 612 thực thể địa lý đã được chuẩn hóa cấu trúc và tọa độ GPS cùng địa chỉ hành chính. Sự phân bố số lượng cơ sở dịch vụ theo từng phân loại danh mục và theo đơn vị hành chính được tổng hợp tại Bảng \ref{tab:hue-places-distribution}.
 
@@ -160,7 +160,7 @@ Quan sát Hình \ref{fig:top10-dishes-hue}, tính trên các món đặc sản g
 \phantomsection
 \addcontentsline{toc}{subsection}{1.4. Bộ từ điển ẩm thực Việt Nam và đặc sản Cố đô Huế}
 
-Bộ từ điển ẩm thực gồm 570 món ăn đặc sản Việt Nam chuẩn hóa (trong đó có 45 món gắn xuất xứ Cố đô Huế và 35 món đạt ngưỡng đồng thuận tạo cạnh $\text{SERVES}$ tại Huế) đóng vai trò là không gian nhãn chuẩn tắc để thuật toán thực thi liên kết thực thể mờ. Mỗi bản ghi món ăn trong từ điển được cấu trúc chặt chẽ gồm: tên định danh chuẩn hóa tiếng Việt, danh sách các tên gọi biến thể viết tắt hoặc không dấu, nhóm phân loại như món nước, món bánh, món cơm, chè tráng miệng, và danh sách từ khóa kích hoạt nhận diện. Bảng \ref{tab:culinary-sample} trích dẫn một số món ăn tiêu biểu của Huế trong bộ từ điển kèm các biến thể đối sánh chuỗi.
+Bộ từ điển ẩm thực kế thừa gồm 570 món ăn Việt Nam chuẩn hóa, trong đó có 45 món gắn xuất xứ Cố đô Huế và 35 món đạt ngưỡng đồng thuận tạo cạnh $\text{SERVES}$ tại Huế, đóng vai trò là danh mục chuẩn hóa phục vụ bước đối sánh và liên kết tên món ăn từ nhận xét. Mỗi bản ghi món ăn trong từ điển được cấu trúc chặt chẽ gồm: tên định danh chuẩn hóa tiếng Việt, danh sách các tên gọi biến thể viết tắt hoặc không dấu, nhóm phân loại như món nước, món bánh, món cơm, chè tráng miệng, và danh sách từ khóa kích hoạt nhận diện. Bảng \ref{tab:culinary-sample} trích dẫn một số món ăn tiêu biểu của Huế trong bộ từ điển kèm các biến thể đối sánh chuỗi.
 
 \begin{table}[H]
 \centering
@@ -229,7 +229,7 @@ Bước 2 -- Kiểm toán tính hợp lệ của tọa độ trắc địa: Đ�
     \end{cases}
     \label{eq:bounding-box}
 \end{equation}
-Hộp giới hạn tại Công thức (\ref{eq:bounding-box}) ôm sát phạm vi địa lý của Thành phố Huế, trong đó kinh độ cực đông được khống chế chặt chẽ tại $108{,}15^{\circ}\text{E}$, ngay đỉnh đèo Hải Vân tại $108{,}13^{\circ}\text{E}$, nhằm tránh nguy cơ chồng lấn sang địa phận thành phố Đà Nẵng vốn nằm từ $108{,}18^{\circ}\text{E}$ đến $108{,}25^{\circ}\text{E}$. Đồng thời, hệ thống kết hợp bộ lọc nhãn địa giới hành chính thuộc địa bàn Thành phố Huế từ dữ liệu thuộc tính của OpenStreetMap và Google Maps để bảo đảm 100\% thực thể nằm đúng phạm vi nghiên cứu. Qua rà soát hậu kỳ trên 612 địa điểm tại Huế, quá trình kiểm toán đã phát hiện và hiệu chỉnh 53 bản ghi có sai lệch tọa độ gốc từ dữ liệu thu thập tự động, gồm 9 điểm khuyết tọa độ $(0{,}0;\ 0{,}0)$, 8 điểm lệch sang địa bàn tỉnh khác hoặc ngoại ô cách xa tuyến đường thực tế, 16 điểm trùng lặp vào các cụm tọa độ đại diện giả như khu vực Đại Nội hoặc điểm làm tròn trung tâm và 20 điểm lệch trục đường nội đô. Sau khi hiệu chỉnh tọa độ chuẩn WGS84 cho toàn bộ các điểm này, ma trận cạnh lân cận không gian $\text{NEAR\_BY}$ được tái tính toán bằng cấu trúc chỉ mục không gian cKDTree, qua đó loại bỏ hoàn toàn các liên kết lân cận sai lệch như việc kéo các cơ sở tại khu phố Tây Phú Hội hoặc phường Phú Bài vào vùng lân cận Đại Nội.
+Hộp giới hạn tại Công thức (\ref{eq:bounding-box}) ôm sát phạm vi địa lý của Thành phố Huế, trong đó kinh độ cực đông được khống chế chặt chẽ tại $108{,}15^{\circ}\text{E}$, ngay đỉnh đèo Hải Vân tại $108{,}13^{\circ}\text{E}$, nhằm tránh nguy cơ chồng lấn sang địa phận thành phố Đà Nẵng vốn nằm từ $108{,}18^{\circ}\text{E}$ đến $108{,}25^{\circ}\text{E}$. Đồng thời, hệ thống kết hợp bộ lọc nhãn địa giới hành chính thuộc địa bàn Thành phố Huế từ dữ liệu thuộc tính của OpenStreetMap và Google Maps để bảo đảm 100\% thực thể nằm đúng phạm vi nghiên cứu. Qua rà soát hậu kỳ trên 612 địa điểm tại Huế, quá trình kiểm toán đã phát hiện và hiệu chỉnh 53 bản ghi có sai lệch tọa độ gốc từ dữ liệu thu thập tự động, gồm 9 điểm khuyết tọa độ $(0{,}0;\ 0{,}0)$, 8 điểm lệch sang địa bàn tỉnh khác hoặc ngoại ô cách xa tuyến đường thực tế, 16 điểm trùng lặp vào các cụm tọa độ đại diện giả như khu vực Đại Nội hoặc điểm làm tròn trung tâm và 20 điểm lệch trục đường nội đô. Sau khi hiệu chỉnh tọa độ chuẩn WGS84 cho toàn bộ các điểm này, ma trận cạnh lân cận không gian $\text{NEAR\_BY}$ được tái tính toán bằng cấu trúc chỉ mục không gian cKDTree, qua đó loại bỏ các liên kết lân cận sai lệch như việc kéo các cơ sở tại khu phố Tây Phú Hội hoặc phường Phú Bài vào vùng lân cận Đại Nội.
 
 Bước 3 -- Khử trùng lặp thực thể: Bằng cách kết hợp bán kính không gian nhỏ $d < 50\text{ m}$ với độ đo tương đồng chuỗi Levenshtein trên tên gọi chuẩn hóa, hệ thống đã loại bỏ các bản ghi trùng lặp trên địa bàn Huế từ nguồn hợp nhất OpenStreetMap và Google Maps ban đầu, thu được tập dữ liệu chuẩn hóa gồm 612 thực thể du lịch -- dịch vụ duy nhất tại Huế.
 
@@ -258,8 +258,8 @@ Mỗi đoạn văn bản sau khi tách đều được gắn kèm thuộc tính 
 
 Quy trình thực hiện nghiên cứu và kiểm chứng hệ thống được tổ chức theo bốn bước liên thông từ dữ liệu đến đánh giá định lượng:
 \begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
-    \item \textit{Chuẩn hóa dữ liệu và đồ thị không gian:} Lọc tọa độ WGS84 trong khung địa lý Huế ($16{,}00^\circ\text{N} \le \phi \le 16{,}85^\circ\text{N}$, $107{,}00^\circ\text{E} \le \lambda \le 108{,}15^\circ\text{E}$), tái lập chỉ mục lân cận \texttt{cKDTree} và xây dựng đồ thị NetworkX với các cạnh $\text{NEAR\_BY}$ ($d \le 1{,}5\text{ km}$), $\text{LOCATED\_IN}$, $\text{ORIGINATED\_FROM}$.
-    \item \textit{Khai phá thực đơn và chỉ mục đa phương thức:} Đối soát 44.355 nhận xét với từ điển 570 món ăn để gán cạnh $\text{SERVES}$ ($\text{Conf} \ge 0{,}70$), phân đoạn bảo toàn ngữ nghĩa qua Sentence-BERT (384 chiều) và lập chỉ mục 3.528 ảnh thực địa qua CLIP ViT-B/32 (512 chiều) trên ChromaDB.
-    \item \textit{Điều phối tác tử và lập lịch trình theo ràng buộc:} Thiết kế đồ thị trạng thái LangGraph theo mô hình CRAG kết hợp Qwen2.5-VL:7B và định tuyến OSRM phân cụm theo hai bờ sông Hương.
-    \item \textit{Giao thức đánh giá thực nghiệm:} Đối sánh ba phương pháp (Zero-shot, Naive RAG, Spatial GraphRAG) trên 100 kịch bản chuẩn kèm 20 tình huống mở rộng và ngoại lệ, cùng kiểm định LOOCV 1.388 ảnh (95 địa điểm) và 102 ảnh mới ngoài mẫu tại 17 di tích.
+    \item Chuẩn hóa dữ liệu và đồ thị không gian: Lọc tọa độ WGS84 trong khung địa lý Huế ($16{,}00^\circ\text{N} \le \phi \le 16{,}85^\circ\text{N}$, $107{,}00^\circ\text{E} \le \lambda \le 108{,}15^\circ\text{E}$), tái lập chỉ mục lân cận \texttt{cKDTree} và xây dựng đồ thị NetworkX với các cạnh $\text{NEAR\_BY}$ ($d \le 1{,}5\text{ km}$), $\text{LOCATED\_IN}$, $\text{ORIGINATED\_FROM}$.
+    \item Khai phá thực đơn và chỉ mục đa phương thức: Đối soát 44.355 nhận xét với từ điển 570 món ăn để gán cạnh $\text{SERVES}$ ($\text{Conf} \ge 0{,}70$), phân đoạn bảo toàn ngữ nghĩa qua Sentence-BERT 384 chiều và lập chỉ mục 3.528 ảnh thực địa qua CLIP ViT-B/32 512 chiều trên ChromaDB.
+    \item Điều phối tác tử và lập lịch trình theo ràng buộc: Thiết kế đồ thị trạng thái LangGraph theo mô hình CRAG kết hợp Qwen2.5-VL:7B và định tuyến OSRM phân cụm theo hai bờ sông Hương.
+    \item Giao thức đánh giá thực nghiệm: Đối sánh ba phương pháp gồm Zero-shot, Naive RAG và Spatial GraphRAG trên 100 kịch bản chuẩn kèm 20 tình huống mở rộng, cùng kiểm định LOOCV 1.388 ảnh thuộc 95 địa điểm và 102 ảnh mới độc lập tại 17 di tích.
 \end{enumerate}

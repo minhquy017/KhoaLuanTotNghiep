@@ -157,9 +157,9 @@ OOD-20 & Ngoài phạm vi (Nhóm D) & Thời tiết ở Hội An cuối tuần n
 \vspace{0.8cm}
 
 \clearpage
-\section*{Phụ lục B: Danh mục 10 món ăn đặc sản Huế tiêu biểu trong đồ thị tri thức}
+\section*{Phụ lục B: 10 món đặc sản Huế tiêu biểu trên đồ thị}
 \phantomsection
-\addcontentsline{toc}{section}{Phụ lục B: Danh mục 10 món ăn đặc sản Huế tiêu biểu trong đồ thị tri thức}
+\addcontentsline{toc}{section}{Phụ lục B: 10 món đặc sản Huế tiêu biểu trên đồ thị}
 
 Bảng dưới đây trích giới thiệu 10 món ăn đặc sản Huế tiêu biểu nhất từ bộ từ điển ẩm thực 570 món phục vụ cho nhóm kịch bản kiểm thử ẩm thực; các món bổ sung như Cơm chay, Trà cung đình hay Bánh ép vẫn nằm đầy đủ trong bộ từ điển ẩm thực chuẩn hóa của hệ thống.
 
@@ -189,9 +189,9 @@ HUE\_10 & Bún mắm nêm & Bún tươi thịt luộc, tai mũi heo, mắm nêm 
 \vspace{0.8cm}
 
 \clearpage
-\section*{Phụ lục C: Giao diện và các tính năng của hệ thống web Spatial GraphRAG}
+\section*{Phụ lục C: Giao diện nguyên mẫu web Spatial GraphRAG}
 \phantomsection
-\addcontentsline{toc}{section}{Phụ lục C: Giao diện và các tính năng của hệ thống web Spatial GraphRAG}
+\addcontentsline{toc}{section}{Phụ lục C: Giao diện nguyên mẫu web Spatial GraphRAG}
 
 Phụ lục này trình bày các hình ảnh giao diện thực tế được ghi nhận trực tiếp từ hệ thống web trợ lý du lịch thông minh Cố đô Huế. Hệ thống được thiết kế và triển khai trên nền tảng web hiện đại tích hợp bản đồ số GIS, kết nối đồng bộ với máy chủ FastAPI phục vụ kiến trúc Spatial GraphRAG và luồng tác tử điều phối trạng thái LangGraph. Các hình ảnh đều được chụp trực tiếp từ giao diện thực tế ở độ phân giải cao để bảo đảm độ rõ nét khi quan sát.
 
@@ -201,12 +201,7 @@ Phụ lục này trình bày các hình ảnh giao diện thực tế được g
 
 \subsection*{C.1. Giao diện chính tích hợp bản đồ không gian và hội thoại AI}
 
-Giao diện chính của hệ thống (Hình \ref{fig:web_main_interface}) áp dụng bố cục phân tách trực quan song song giữa bản đồ và khung đàm thoại:
-\begin{itemize}
-    \item \textit{Khung bản đồ không gian tương tác:} Tích hợp nền bản đồ GIS với 200 điểm di tích, cơ sở dịch vụ và quán ăn trọng điểm tại Huế trích chọn từ 612 thực thể Huế đã chuẩn hóa trong đồ thị tri thức, đồng bộ với khung mục tiêu 200 điểm trên thanh tiến độ hộ chiếu khám phá. Hệ thống tự động phân cụm mật độ điểm, gắn mã màu trực quan theo danh mục gồm Di tích màu đỏ cam, Ẩm thực màu nâu cam, Cà phê màu tím và Khách sạn màu xanh lam đậm, tích hợp thanh tìm kiếm thông minh và các bộ lọc phân loại nhanh.
-    \item \textit{Bảng điều khiển trợ lý AI:} Nơi du khách tương tác bằng ngôn ngữ tự nhiên để tra cứu lịch sử, tìm quán ăn lân cận, hoặc yêu cầu sinh lịch trình du lịch thông minh.
-    \item \textit{Thanh tiện ích bên:} Cung cấp tiện ích thời tiết động thời gian thực tại Thành phố Huế, lối tắt truy cập Sổ tay du lịch, Lịch trình đã lưu, Bảng dự toán chi phí và trình đơn Cài đặt cá nhân hóa.
-\end{itemize}
+Giao diện chính của hệ thống tại Hình~\ref{fig:web_main_interface} bố trí song song giữa khung bản đồ không gian GIS bên trái và vùng hội thoại trợ lý AI bên phải. Trên bản đồ, 200 điểm di tích, cơ sở ẩm thực, quán cà phê và khách sạn tiêu biểu trích từ 612 thực thể chuẩn hóa tại Huế được phân cụm mật độ và gắn mã màu trực quan theo từng danh mục kèm thanh tìm kiếm và bộ lọc nhanh. Cột điều hướng bên trái tích hợp tiện ích thời tiết Thành phố Huế theo thời gian thực cùng các lối tắt truy cập Sổ tay du lịch, Lịch trình đã lưu, Dự toán chi phí và quản lý phiên hội thoại.
 
 \begin{figure}[H]
     \centering
@@ -216,29 +211,21 @@ Giao diện chính của hệ thống (Hình \ref{fig:web_main_interface}) áp d
 \end{figure}
 
 \clearpage
-\subsection*{C.2. Luồng hỏi đáp tác tử Spatial GraphRAG với trích dẫn XAI và thẻ ghim địa điểm}
+\subsection*{C.2. Luồng hỏi đáp Spatial GraphRAG và thẻ ghim địa điểm}
 
-Khi du khách đặt câu hỏi truy vấn không gian phức tạp, ví dụ như ``\textit{Ăn bún bò ở đâu ngon và gần Đại Nội Huế nhất?}'', hệ thống kích hoạt luồng tác tử truy xuất đồ thị tri thức và hiển thị minh bạch toàn bộ chuỗi lập luận (Hình \ref{fig:web_chat_spatial_rag}):
-\begin{itemize}
-    \item \textit{Chuỗi lập luận kiểm toán:} Ở phiên bản kiểm thử XAI (Hình \ref{fig:web_chat_spatial_rag}), giao diện hiển thị trực quan tiến trình xử lý 4 bước gồm phân loại ý định, lọc bán kính $d \le 1{,}5\text{ km}$, khai thác liên kết đồ thị tri thức và chấm điểm tin cậy. Ở phiên bản vận hành tối giản hiện tại, vết suy luận này được lưu ngầm qua API và Cloud Firestore để phục vụ hậu kiểm, nhường không gian hội thoại cho phản hồi truyền luồng SSE và thẻ địa điểm.
-    \item \textit{Thẻ địa điểm gợi ý tương tác:} Cung cấp các nút tương tác gắn biểu tượng chuyên biệt như Bún bò Mụ Rơi, Đại Nội Huế, Chợ Đông Ba cho phép ghim trực tiếp tọa độ lên bản đồ GIS chỉ với một thao tác nhấp chuột.
-\end{itemize}
+Khi du khách đặt câu hỏi gắn ràng buộc không gian như ``Ăn bún bò ở đâu ngon và gần Đại Nội Huế nhất?'' trên Hình~\ref{fig:web_chat_spatial_rag}, hệ thống truy xuất đồ thị tri thức không gian trong bán kính $d \le 1{,}5\text{ km}$ và truyền phát phản hồi trực tiếp theo thời gian thực qua giao thức SSE. Ngay bên dưới câu trả lời tiếng Việt, giao diện sinh tự động các thẻ địa điểm tương tác như Bún Bò Mụ Rơi, Đại Nội Huế và Chợ Đông Ba, cho phép người dùng nhấp chọn để ghim tọa độ và đồng bộ vùng nhìn trực tiếp trên bản đồ GIS bên cạnh.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.98\textwidth]{img/web_chat_spatial_rag.png}
-    \caption{Phản hồi trực quan của trợ lý AI kết hợp cây suy luận XAI và thẻ tương tác địa điểm}
+    \caption{Phản hồi trực quan của trợ lý AI kèm thẻ tương tác địa điểm và đồng bộ bản đồ GIS}
     \label{fig:web_chat_spatial_rag}
 \end{figure}
 
 \clearpage
-\subsection*{C.3. Trực quan hóa tuyến tour tối ưu và điều hướng chặng OSRM trên bản đồ GIS}
+\subsection*{C.3. Trực quan hóa lịch trình và điều hướng OSRM trên bản đồ GIS}
 
-Để phục vụ bài toán di chuyển thực tế của du khách, hệ thống tích hợp công cụ mô phỏng đường đi chính xác theo mạng lưới giao thông đô thị Huế (Hình \ref{fig:web_route_itinerary_map}):
-\begin{itemize}
-    \item \textit{Đường đa giác tuyến đường OSRM:} Vẽ tuyến đường liên kết thông suốt từ điểm xuất phát Cầu Trường Tiền qua các điểm ẩm thực và di tích gồm Bún bò Mụ Rơi gần Đại Nội $\to$ Chùa Thiên Mụ $\to$ Lăng Tự Đức, bám sát các cây cầu và cung đường ven sông Hương.
-    \item \textit{Bộ đánh số chặng dừng chân:} Đánh số thứ tự trực quan từng điểm đến theo thứ tự $A, 2, 3, 4$, hỗ trợ du khách hình dung rõ ràng thứ tự hành trình theo cấu trúc không gian tối ưu.
-\end{itemize}
+Đối với yêu cầu lập lịch trình đa ngày minh họa trên Hình~\ref{fig:web_route_itinerary_map}, hệ thống hiển thị đồng thời thẻ lịch trình theo từng ngày ở khung phải và đường dẫn OSRM bám sát mạng giao thông thực tế ở bản đồ bên trái. Các điểm dừng trong cùng cụm địa lý bờ Nam như Lăng Tự Đức, Không Gian Xưa 98 Minh Mạng và Lăng Khải Định được đánh số thứ tự chặng trực quan, kèm thanh chuyển đổi chế độ xem toàn cảnh ngày hoặc từng chặng di chuyển để tránh chồng chéo tuyến đường.
 
 \begin{figure}[H]
     \centering
@@ -249,11 +236,7 @@ Khi du khách đặt câu hỏi truy vấn không gian phức tạp, ví dụ nh
 \clearpage
 \subsection*{C.4. Công cụ khởi tạo nhanh lịch trình theo điểm xuất phát GPS và khẩu vị}
 
-Nhằm nâng cao trải nghiệm người dùng, hệ thống cung cấp thẻ lập lịch trình nhanh ngay trên giao diện bản đồ (Hình \ref{fig:web_quick_planner}):
-\begin{itemize}
-    \item \textit{Tự động định vị điểm xuất phát:} Nhận diện tọa độ GPS thực tế của du khách hoặc mặc định tại điểm trung tâm Cố đô là Cầu Trường Tiền, hiển thị trên giao diện minh họa dưới tên gọi Cầu Tràng Tiền.
-    \item \textit{Tùy biến tham số hành trình:} Cho phép lựa chọn thời lượng chuyến đi 1, 2 hoặc 3 ngày, nhóm đối tượng đồng hành gồm cặp đôi, gia đình, bạn bè và danh mục các món ăn đặc sản ưu tiên thưởng thức thông qua hệ thống thẻ chọn nhanh.
-\end{itemize}
+Bên cạnh khung nhập liệu hội thoại, hệ thống cung cấp thẻ khởi tạo nhanh lịch trình ngay trên không gian làm việc như minh họa tại Hình~\ref{fig:web_quick_planner}. Công cụ tự động nhận diện tọa độ GPS hiện tại của du khách hoặc lấy điểm trung tâm mặc định tại Cầu Trường Tiền, đồng thời cho phép chọn nhanh thời lượng chuyến đi từ 1 đến 3 ngày, nhóm đồng hành như cặp đôi, gia đình, bạn bè và các món đặc sản Huế ưu tiên thưởng thức.
 
 \begin{figure}[H]
     \centering
@@ -265,11 +248,7 @@ Nhằm nâng cao trải nghiệm người dùng, hệ thống cung cấp thẻ l
 \clearpage
 \subsection*{C.5. Tính năng nhận diện thị giác di sản và món ăn đa phương thức}
 
-Khung nhập liệu hội thoại hỗ trợ cơ chế tiếp nhận hình ảnh đa phương thức (Hình \ref{fig:web_multimodal_vision}):
-\begin{itemize}
-    \item \textit{Thanh xem trước hình ảnh đính kèm:} Cho phép du khách tải lên hình ảnh di tích kiến trúc hoặc món ăn thực tế chụp tại hiện trường.
-    \item \textit{Truy vấn kết hợp đa phương thức:} Mô hình thị giác máy tính trích xuất đặc trưng hình ảnh, đối sánh với kho véc-tơ mẫu và đồ thị tri thức để định danh chính xác công trình di sản như Cổng Ngọ Môn cùng thông tin lịch sử và vị trí trên bản đồ.
-\end{itemize}
+Khung nhập liệu hội thoại tại Hình~\ref{fig:web_multimodal_vision} hỗ trợ tiếp nhận trực tiếp ảnh chụp di tích kiến trúc hoặc món ăn thực địa kèm thanh xem trước tệp đính kèm. Khi gửi truy vấn đa phương thức, máy chủ kết hợp đối sánh véc-tơ thị giác CLIP ViT-B/32 trên ChromaDB với suy luận ngữ nghĩa Qwen2.5-VL:7B để nhận diện công trình di sản như Cổng Ngọ Môn, neo giữ nút thực thể trên đồ thị tri thức và thuyết minh thông tin lịch sử kèm vị trí bản đồ.
 
 \begin{figure}[H]
     \centering
@@ -281,12 +260,7 @@ Khung nhập liệu hội thoại hỗ trợ cơ chế tiếp nhận hình ảnh
 \clearpage
 \subsection*{C.6. Cửa sổ cá nhân hóa hồ sơ và phong cách du lịch}
 
-Nhằm đáp ứng yêu cầu cá nhân hóa trong mô hình Spatial GraphRAG, hệ thống cung cấp giao diện quản lý hồ sơ du khách (Hình \ref{fig:web_traveler_persona}):
-\begin{itemize}
-    \item \textit{Khẩu vị \& Dinh dưỡng đặc sản Huế:} Lựa chọn các cấp độ cay như Ăn cay chuẩn Huế, Ít cay/Vừa phải, thực đơn ăn chay, hoặc hạn chế dị ứng như Không ăn hải sản. Các tham số này được tác tử tự động nhúng vào cấu trúc truy vấn để lọc bỏ các cơ sở ăn uống không tương thích.
-    \item \textit{Phong cách trải nghiệm ưu tiên:} Tùy chọn trọng số trải nghiệm như \textit{Di sản \& Lịch sử}, \textit{Ẩm thực truyền thống}, \textit{Sống ảo \& Check-in}, hoặc \textit{Nghỉ dưỡng \& Thiên nhiên}.
-    \item \textit{Phương tiện di chuyển chính:} Lựa chọn phương tiện gồm đi bộ/xe đạp, thuê xe máy hoặc taxi/xe công nghệ để tác tử lập lịch trình tính toán vận tốc trung bình và ma trận khoảng cách OSRM phù hợp.
-\end{itemize}
+Giao diện quản lý hồ sơ du khách tại Hình~\ref{fig:web_traveler_persona} cho phép thiết lập các ràng buộc cá nhân hóa gồm cấp độ khẩu vị cay chuẩn Huế, ít cay, ăn chay hoặc kiêng hải sản, cùng nhóm phong cách trải nghiệm ưu tiên từ di sản lịch sử, ẩm thực truyền thống đến nghỉ dưỡng sinh thái. Người dùng cũng có thể chọn phương tiện di chuyển chính như đi bộ, xe đạp, xe máy hoặc taxi để bộ lập lịch trình điều chỉnh bán kính tìm kiếm và ước lượng thời gian OSRM tương ứng.
 
 \begin{figure}[H]
     \centering
@@ -298,11 +272,7 @@ Nhằm đáp ứng yêu cầu cá nhân hóa trong mô hình Spatial GraphRAG, h
 \clearpage
 \subsection*{C.7. Giao diện sổ tay du lịch Cố đô và hộ chiếu khám phá di sản}
 
-Giao diện sổ tay du lịch Cố đô (Hình \ref{fig:web_heritage_passport} và Hình \ref{fig:travel-notebook}) hỗ trợ lưu vết hành trình, đánh dấu địa điểm yêu thích và thiết lập khẩu vị cá nhân thông qua cơ chế tích điểm -- mở khóa cấp bậc:
-\begin{itemize}
-    \item \textit{Hộ chiếu khám phá:} Theo dõi tiến độ tham quan qua thanh cấp bậc người dùng từ Cấp 01 - \textit{Khách bộ hành Cố đô} đến Cấp 04 - \textit{Chuyên gia Di sản Cố đô}. Mỗi điểm di tích hoặc quán ăn du khách đặt chân đến được đánh dấu tem mộc xác nhận cùng mốc thời gian thực tế.
-    \item \textit{Danh mục yêu thích và gu du lịch:} Lưu trữ các địa điểm do du khách chủ động đánh dấu trên bản đồ kèm ghi chú cá nhân và tùy biến khẩu vị, phương tiện cho bộ lập lịch.
-\end{itemize}
+Giao diện sổ tay du lịch Cố đô trên Hình~\ref{fig:web_heritage_passport} và Hình~\ref{fig:travel-notebook} hỗ trợ theo dõi tiến độ tham quan thông qua cơ chế Hộ chiếu khám phá di sản với các cấp bậc từ Khách bộ hành Cố đô đến Chuyên gia Di sản Cố đô kèm dấu mốc thời gian xác nhận tại từng điểm đến. Phân hệ này đồng thời lưu trữ danh sách địa điểm yêu thích do du khách đánh dấu trên bản đồ cùng ghi chú trải nghiệm cá nhân và cấu hình sở thích lữ hành.
 
 \begin{figure}[H]
     \centering
@@ -333,12 +303,7 @@ Giao diện sổ tay du lịch Cố đô (Hình \ref{fig:web_heritage_passport} 
 \clearpage
 \subsection*{C.8. Bảng dự toán ngân sách lịch trình du lịch chi tiết}
 
-Bảng dự toán ngân sách (Hình \ref{fig:web_trip_budget}) cung cấp công cụ tự động bóc tách chi phí minh bạch cho toàn bộ tour tham quan do tác tử AI khởi tạo:
-\begin{itemize}
-    \item \textit{Biểu phí vé tham quan chính thức:} Tự động tra cứu giá vé niêm yết từ Trung tâm Bảo tồn Di tích Cố đô Huế, áp dụng chính sách miễn/giảm cho trẻ em và gói vé tuyến di tích gộp.
-    \item \textit{Định mức ẩm thực \& lưu trú:} Ước tính chi phí ăn uống theo số lượng thành viên đoàn và phong cách ẩm thực đã chọn trong hồ sơ cá nhân.
-    \item \textit{Chi phí di chuyển OSRM:} Tính toán cước phí phương tiện dựa trên tổng quãng đường di chuyển thực tế mô phỏng qua mạng lưới giao thông đường bộ.
-\end{itemize}
+Bảng dự toán ngân sách tại Hình~\ref{fig:web_trip_budget} tự động bóc tách chi phí dự kiến cho toàn bộ hành trình tham quan dựa trên biểu phí vé niêm yết của Trung tâm Bảo tồn Di tích Cố đô Huế, bao gồm chính sách miễn giảm cho trẻ em và gói vé gộp tuyến di tích tiết kiệm. Bên cạnh tiền vé, công cụ kết hợp định mức chi tiêu ẩm thực, lưu trú theo quy mô đoàn và chi phí phương tiện tính từ tổng quãng đường di chuyển thực tế qua mạng lưới đường bộ OSRM.
 
 \begin{figure}[H]
     \centering
@@ -350,12 +315,7 @@ Bảng dự toán ngân sách (Hình \ref{fig:web_trip_budget}) cung cấp công
 \clearpage
 \subsection*{C.9. Ngăn kéo thông tin chi tiết địa điểm và đánh giá du khách}
 
-Khi người dùng nhấn chọn bất kỳ biểu tượng địa danh nào trên bản đồ hoặc trong phản hồi của trợ lý AI, hệ thống sẽ kích hoạt ngăn kéo trượt thông tin chi tiết (Hình \ref{fig:web_poi_details}):
-\begin{itemize}
-    \item \textit{Hồ sơ văn hóa - lịch sử:} Trích xuất trực tiếp thông tin thuộc tính từ đồ thị tri thức gồm tên địa điểm, phân loại di tích, điểm đánh giá trung bình, địa chỉ hành chính và đoạn giới thiệu tóm tắt.
-    \item \textit{Đánh giá cộng đồng du khách:} Biểu đồ phân bổ sao đánh giá từ 1 đến 5 sao, tỷ lệ đánh giá thực tế và khu vực viết nhận xét trải nghiệm có xác thực tài khoản.
-    \item \textit{Thanh tác vụ nhanh:} Cung cấp các nút tương tác tức thì bao gồm: \textit{Yêu thích}, \textit{Check-in}, \textit{Mở Google Maps}, \textit{Chỉ đường từ vị trí hiện tại}, \textit{Thêm vào Tour} và \textit{Hỏi AI chi tiết về địa điểm này}.
-\end{itemize}
+Khi người dùng chọn một biểu tượng địa danh trên bản đồ hoặc nhấp vào thẻ địa điểm trong khung hội thoại, hệ thống mở ngăn kéo thông tin chi tiết như tại Hình~\ref{fig:web_poi_details}. Ngăn kéo hiển thị hồ sơ thuộc tính trích từ đồ thị tri thức gồm phân loại, địa chỉ hành chính, điểm xếp hạng sao, biểu đồ phân bố đánh giá cộng đồng cùng thanh tác vụ nhanh hỗ trợ lưu yêu thích, đánh dấu điểm đến, chỉ đường từ vị trí hiện tại, thêm vào lịch trình hoặc hỏi sâu trợ lý AI về địa danh đó.
 
 \begin{figure}[H]
     \centering
@@ -367,12 +327,7 @@ Khi người dùng nhấn chọn bất kỳ biểu tượng địa danh nào tr�
 \clearpage
 \subsection*{C.10. Cửa sổ đóng góp đánh giá và phản hồi trải nghiệm du khách}
 
-Nhằm xây dựng kho dữ liệu phản hồi thực địa liên tục làm giàu cho hệ thống, ứng dụng cung cấp giao diện gửi đánh giá đa chiều (Hình \ref{fig:web_poi_review_modal}):
-\begin{itemize}
-    \item \textit{Bộ chọn đánh giá sao tương tác:} Cho phép du khách đánh giá chất lượng từ 1 đến 5 sao kèm nhãn đánh giá tương ứng như \textit{5/5 · Tuyệt vời / Rất khuyến nghị}.
-    \item \textit{Thẻ phân loại mục đích \& ấn tượng nổi bật:} Hệ thống các nút chọn nhanh phân loại mục đích chuyến đi gồm \textit{Gia đình, Cặp đôi, Bạn bè, Độc hành} và các điểm ấn tượng gồm \textit{Cảnh quan đẹp, Không gian yên tĩnh, Kiến trúc độc đáo, Giá cả hợp lý}.
-    \item \textit{Khu vực nhận xét chi tiết:} Ô nhập nội dung chia sẻ cảm nhận thực tế với bộ đếm ký tự thời gian thực phục vụ tinh chỉnh dữ liệu đánh giá.
-\end{itemize}
+Nhằm bổ sung dữ liệu phản hồi thực địa từ cộng đồng, ứng dụng tích hợp hộp thoại gửi đánh giá trực tiếp tại Hình~\ref{fig:web_poi_review_modal}. Giao diện cung cấp bộ chọn mức độ hài lòng từ 1 đến 5 sao, các thẻ phân loại nhanh hình thức chuyến đi như gia đình, cặp đôi, bạn bè, độc hành cùng nhóm nhãn cảm nhận nổi bật về cảnh quan, không gian, kiến trúc, giá cả và ô nhập nhận xét chi tiết có kiểm soát độ dài ký tự.
 
 \begin{figure}[H]
     \centering
@@ -384,12 +339,7 @@ Nhằm xây dựng kho dữ liệu phản hồi thực địa liên tục làm g
 \clearpage
 \subsection*{C.11. Cửa sổ đăng nhập, đăng ký và xác thực người dùng}
 
-Để cá nhân hóa trải nghiệm, đồng bộ lịch sử hội thoại đa thiết bị lên Cloud Firestore và bảo vệ quyền riêng tư dữ liệu phiên, hệ thống tích hợp hộp thoại xác thực hai chế độ (Hình~\ref{fig:web_auth_system}):
-\begin{itemize}
-    \item \textit{Xác thực một chạm Google OAuth 2.0:} Cho phép đăng nhập nhanh bằng tài khoản Google tại nút \textit{Tiếp tục với Google} thông qua Firebase Authentication để cấp phát mã JWT ký số mật mã (Hình~\ref{subfig:web-auth-login}).
-    \item \textit{Đăng nhập và đăng ký qua Email -- mật khẩu:} Hỗ trợ tạo tài khoản mới với họ tên, email, mật khẩu tối thiểu 6 ký tự (Hình~\ref{subfig:web-auth-register}) hoặc đăng nhập truyền thống kèm nút bật/tắt hiển thị mật khẩu; tùy chọn \textit{Ghi nhớ mật khẩu} trên giao diện chỉ lưu địa chỉ email trong \texttt{localStorage} và ủy quyền điền mật khẩu cho trình quản lý mật khẩu chuẩn của trình duyệt qua \texttt{autocomplete="current-password"}, tuyệt đối không lưu mật khẩu vào bộ nhớ đệm cục bộ theo khuyến nghị OWASP.
-    \item \textit{Chế độ khách vãng lai:} Liên kết \textit{Dùng thử nhanh không cần đăng nhập} giúp du khách trải nghiệm ngay các tính năng hỏi đáp không gian, nhận diện di tích và lập lịch trình trước khi quyết định đồng bộ dữ liệu lên đám mây.
-\end{itemize}
+Để đồng bộ lịch sử hội thoại và lịch trình đa thiết bị trên Cloud Firestore đồng thời bảo vệ dữ liệu phiên cá nhân, hệ thống cung cấp hộp thoại xác thực tại Hình~\ref{fig:web_auth_system} hỗ trợ đăng nhập nhanh Google OAuth 2.0 cấp mã JWT qua Firebase Authentication hoặc đăng ký tài khoản bằng email và mật khẩu. Tùy chọn ghi nhớ đăng nhập chỉ lưu địa chỉ email trong \texttt{localStorage} và ủy quyền điền mật khẩu qua thuộc tính \texttt{autocomplete} chuẩn của trình duyệt, không lưu mật khẩu vào bộ nhớ cục bộ theo khuyến nghị OWASP; ngoài ra chế độ khách vãng lai vẫn cho phép dùng thử ngay các tính năng cốt lõi.
 
 \begin{figure}[H]
 \centering

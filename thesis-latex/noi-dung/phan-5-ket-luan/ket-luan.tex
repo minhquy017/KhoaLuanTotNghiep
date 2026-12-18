@@ -8,26 +8,24 @@
 
 Khóa luận tốt nghiệp đã hoàn thành các mục tiêu nghiên cứu và nhiệm vụ kỹ thuật đã đề ra cho đề tài \textbf{\tendetai}. Nghiên cứu đã đề xuất và kiểm chứng khung kiến trúc Spatial GraphRAG, kết hợp tính toán không gian, đồ thị tri thức, thị giác đa phương thức và mô hình ngôn ngữ lớn trọng số mở cho bài toán tư vấn du lịch tự động.
 
-Những đóng góp trọng tâm của khóa luận được tổng hợp theo ba trục chính:
+Những đóng góp trọng tâm của khóa luận tập trung vào ba nội dung chính. Thứ nhất, đề tài xây dựng và kiểm toán đồ thị tri thức không gian du lịch Huế gồm 1.183 nút và 6.527 cạnh, trong đó có 612 địa điểm đã chuẩn hóa tọa độ WGS84 sau khi hiệu chỉnh 53 tọa độ lỗi. Trên nền bộ từ điển kế thừa 570 món ăn Việt Nam với trọng tâm 45 đặc sản Huế và 44.355 bài nhận xét TripAdvisor, thuật toán khai phá thực đơn ngầm trích xuất được 140 cạnh $\text{SERVES}$ thuộc 35 món đạt ngưỡng $\text{Conf} \ge 0{,}70$ cùng 45 cạnh $\text{ORIGINATED\_FROM}$.
 
-\textit{Thứ nhất, xây dựng và kiểm toán đồ thị tri thức không gian du lịch Huế kết hợp khai phá thực đơn ngầm.} Đề tài đã kiểm toán làm sạch 612 địa điểm du lịch -- dịch vụ tại Huế (gắn tọa độ WGS84, sửa 53 tọa độ lỗi), chuẩn hóa bộ từ điển 570 món ăn đặc sản Việt Nam và trích xuất 140 cạnh $\text{SERVES}$ (thuộc 35 món đạt ngưỡng $\text{Conf} \ge 0{,}70$) cùng 45 cạnh $\text{ORIGINATED\_FROM}$ từ 44.355 bài nhận xét TripAdvisor, tạo thành đồ thị 1.183 nút (648 nút hoạt động chính) và 6.527 cạnh quan hệ.
+Thứ hai, nghiên cứu thiết kế kiến trúc Spatial GraphRAG kết hợp truy xuất đồ thị, lọc lân cận Haversine với bán kính $d \le 1{,}5\text{ km}$ và khung điều phối tác tử tự kiểm chứng LangGraph có ngưỡng $\tau = 0{,}40$. Việc vận hành mô hình Qwen2.5-VL:7B lượng tử hóa 4-bit qua Ollama trên GPU NVIDIA Tesla T4 giúp neo giữ thực thể xác thực, hạn chế ảo giác và tránh phát sinh chi phí gọi API LLM thương mại, chỉ cần chi phí hạ tầng máy chủ GPU.
 
-\textit{Thứ hai, thiết kế kiến trúc Spatial GraphRAG kết hợp truy xuất đồ thị, ràng buộc không gian và LLM trọng số mở.} Khung tác tử tự kiểm chứng trên LangGraph (CRAG, $\tau = 0{,}40$) kết hợp lọc lân cận Haversine ($d \le 1{,}5\text{ km}$) và mô hình Qwen2.5-VL:7B lượng tử hóa 4-bit qua Ollama trên GPU NVIDIA Tesla T4 cho phép neo giữ thực thể rõ ràng, hạn chế ảo giác và không phát sinh chi phí gọi API LLM thương mại (vẫn bao gồm chi phí hạ tầng GPU vận hành).
+Thứ ba, đề tài thực hiện đánh giá đối chứng định lượng trên 120 kịch bản du lịch Huế và hoàn thiện nguyên mẫu web kèm cổng API RESTful trên FastAPI đề xuất khả năng tích hợp với Hue-S. Kết quả cho thấy Spatial GraphRAG đạt tỷ lệ xử lý xác thực 96,7\%, tỷ lệ hợp lệ toàn phần 94,2\%, kéo ảo giác xuống 3,3\%, vi phạm cự ly xuống 1,7\% và rút ngắn cự ly trung bình đến điểm neo còn 1,2~km với độ trễ trung bình 7,1 giây.
 
-\textit{Thứ ba, thực nghiệm đối chứng định lượng và xây dựng nguyên mẫu web/API.} Đánh giá trên 120 kịch bản (100 kịch bản chuẩn và 20 tình huống mở rộng, ngoại lệ) cho thấy Spatial GraphRAG đạt Grounding Rate 96,7\%, tỷ lệ hợp lệ toàn phần 94,2\%, kéo ảo giác xuống 3,3\%, vi phạm cự ly xuống 1,7\% và cự ly trung bình đến điểm neo còn 1,2~km (độ trễ TB 7,1 giây). Hệ thống hoàn thiện nguyên mẫu web thích ứng và cổng API RESTful trên FastAPI, đề xuất khả năng tích hợp với nền tảng Hue-S.
-
-Bên cạnh ba đóng góp chính, các thành phần kỹ thuật hỗ trợ hoàn thiện nguyên mẫu gồm phân hệ nhận diện ảnh CLIP ViT-B/32 trên 3.528 ảnh (LOOCV 1.388 ảnh đạt Top-1 60,3\%, Top-3 69,5\%, 42,5~ms/ảnh; kết hợp Qwen2.5-VL:7B trên 34 ảnh ngoài mẫu nâng nhận diện đúng từ 29,4\% lên 47,1\%), giải thuật heuristic lập lịch trình hai bờ sông Hương theo OSRM kèm dự toán vé gộp tiết kiệm 80.000--120.000 VNĐ, tiện ích thời tiết và lưu trữ Cloud Firestore.
+Bên cạnh ba đóng góp chính, các mô-đun hỗ trợ triển khai nguyên mẫu gồm phân hệ nhận diện ảnh CLIP ViT-B/32 trên 3.528 ảnh, giải thuật heuristic lập lịch trình hai bờ sông Hương theo OSRM kèm dự toán vé gộp tiết kiệm từ 80.000 đến 120.000 VNĐ, tiện ích thời tiết và lưu trữ Cloud Firestore. Trên tập kiểm định chéo LOOCV 1.388 ảnh, nhánh CLIP đạt Top-1 60,3\% và Top-3 69,5\% ở tốc độ 42,5~ms/ảnh; khi kết hợp Qwen2.5-VL:7B trên 34 ảnh kiểm thử độc lập, tỷ lệ nhận diện đúng tăng từ 29,4\% lên 47,1\%.
 
 \section*{2. Những hạn chế của nghiên cứu}
 \phantomsection
 \addcontentsline{toc}{section}{2. Những hạn chế của nghiên cứu}
-Bên cạnh những kết quả đạt được, nghiên cứu vẫn còn ba hạn chế xuất phát từ phạm vi dữ liệu và hạ tầng tính toán:
+Bên cạnh những kết quả đạt được, nghiên cứu vẫn còn ba hạn chế xuất phát từ phạm vi dữ liệu và hạ tầng tính toán.
 
-Trước hết là giới hạn trên các tình huống nằm ngoài phạm vi đồ thị và ảnh thực địa tương đồng: trên 20 tình huống mở rộng và ngoại lệ, tỷ lệ xử lý đạt chuẩn chỉ đạt 65,0\%; ở nhánh thị giác đơn lẻ CLIP, Top-1 đạt 60,3\% (LOOCV 1.388 ảnh) và 41,2\% (102 ảnh ngoài mẫu, Cosine TB 0,840--0,871); và ở nhóm 40 kịch bản ẩm thực có 25 ca ngoại ô thiếu món hiếm trong $1{,}5\text{ km}$ khiến khớp món nhóm này đạt 17,1\%.
+Trước hết là giới hạn trên các tình huống nằm ngoài phạm vi đồ thị và ảnh thực địa tương đồng. Trên 20 tình huống mở rộng và ngoại lệ, tỷ lệ xử lý đạt chuẩn của hệ thống mới đạt 65,0\%. Ở nhánh thị giác đơn lẻ CLIP, độ chính xác Top-1 đạt 60,3\% trên tập LOOCV 1.388 ảnh và 41,2\% trên 102 ảnh mới độc lập do điểm tương đồng cô-sin trung bình giữa các di tích kiến trúc gần giống nhau ở mức 0,840 đến 0,871. Ngoài ra, trong 40 kịch bản ẩm thực có 25 ca vùng ngoại ô thiếu quán phục vụ món hiếm trong bán kính $1{,}5\text{ km}$, khiến tỷ lệ khớp món nhóm này chỉ đạt 17,1\%.
 
-Ngoài ra, hệ thống chưa tích hợp các biến số thời gian thực như ùn tắc giao thông giờ cao điểm, ngập lụt mùa mưa lũ hay lịch đóng cửa đột xuất của một số di tích khi trùng tu hoặc đại lễ.
+Hạn chế thứ hai là hệ thống chưa tích hợp các biến số giao thông và vận hành theo thời gian thực như ùn tắc giờ cao điểm, ngập lụt mùa mưa lũ hay lịch đóng cửa đột xuất của một số di tích khi trùng tu hoặc tổ chức đại lễ.
 
-Hạn chế còn lại nằm ở chi phí tính toán và độ trễ suy luận của mô hình Qwen2.5-VL:7B (lượng tử hóa 4-bit, dung lượng xấp xỉ 4,7~GB) khi vận hành trên một GPU đơn như NVIDIA Tesla T4 (16~GB VRAM). Thời gian đáp ứng trung bình 7,1 giây mỗi lượt hỏi cùng cơ chế xử lý tuần tự trên đơn GPU dễ gây nghẽn cổ chai khi có nhiều người dùng truy cập đồng thời nếu chưa nâng cấp lên cụm máy chủ GPU chuyên dụng hoặc phục vụ suy luận song song.
+Hạn chế còn lại nằm ở chi phí tính toán và độ trễ suy luận của mô hình Qwen2.5-VL:7B định lượng 4-bit nặng khoảng 4,7~GB khi vận hành trên một GPU đơn NVIDIA Tesla T4 có 16~GB VRAM. Thời gian đáp ứng trung bình 7,1 giây mỗi lượt hỏi cùng cơ chế xử lý tuần tự trên đơn GPU dễ làm tăng thời gian chờ khi có nhiều người dùng truy cập đồng thời nếu chưa nâng cấp lên cụm GPU chuyên dụng hoặc suy luận song song.
 
 \section*{3. Kiến nghị và hướng phát triển tiếp theo}
 \enlargethispage{0.8cm}
@@ -44,6 +42,6 @@ Về dữ liệu không gian, đồ thị tri thức có thể mở rộng liên
 
 Về triển khai, cần phối hợp với IOC Thành phố Huế thử nghiệm cổng API trên Hue-S.
 
-Bên cạnh đó, có thể tích hợp nhận dạng và tổng hợp tiếng nói (Text-to-Speech) đa ngôn ngữ để du khách hỏi đáp rảnh tay và nghe thuyết minh GPS tự động như hướng dẫn viên ảo.
+Bên cạnh đó, có thể tích hợp nhận dạng và tổng hợp tiếng nói đa ngôn ngữ để du khách hỏi đáp rảnh tay và nghe thuyết minh GPS tự động như hướng dẫn viên ảo.
 
 Sau cùng, Cloud Firestore cần nâng cấp sang subcollection theo phiên kèm phân trang để tránh giới hạn 1~MB.

@@ -1,6 +1,6 @@
 \begingroup
 \let\clearpage\relax
-\chapter{Kiến trúc hệ thống Spatial GraphRAG và khai phá thực đơn ngầm}
+\chapter{Kiến trúc Spatial GraphRAG và khai phá thực đơn ngầm}
 \label{ch:kien-truc}
 \endgroup
 \renewcommand{\thefigure}{\thechapter.\arabic{figure}}
@@ -57,7 +57,7 @@ Theo lược đồ tại Hình \ref{fig:spatial-kg-schema}, hệ thống mô hì
 \subsection{Cấu trúc liên kết và quy mô dữ liệu đồ thị}
 \label{subsec:ch1-topo}
 
-Sau quá trình xử lý và liên kết tự động trên địa bàn Thành phố Huế, đồ thị tri thức không gian đạt quy mô cấu trúc gồm 1.183 nút thực thể và 6.527 cạnh quan hệ ngữ nghĩa. Trong đó, có đúng \textbf{648 nút hoạt động} tham gia trực tiếp vào mạng lưới truy xuất địa điểm -- phục vụ gồm $\text{LOCATED\_IN}$, $\text{NEAR\_BY}$ và $\text{SERVES}$ (gồm 612 địa điểm tại Huế, 35 nút món ăn đạt ngưỡng đồng thuận $\text{Conf} \ge 0{,}70$ để tạo 140 cạnh $\text{SERVES}$, và 1 nút đơn vị hành chính Thành phố Huế). Sở dĩ bộ từ điển ẩm thực có tới 570 nút món ăn nhưng chỉ có 35 món liên kết $\text{SERVES}$ trực tiếp tại Huế là vì đây là \textit{bộ từ điển 570 món ăn đặc sản Việt Nam} (dùng chung cho quy mô toàn quốc): trong đó 45 món gắn nhãn nguồn gốc Huế qua cạnh $\text{ORIGINATED\_FROM}$ (một số món chỉ mang liên kết xuất xứ địa lý mà chưa đạt đủ ngưỡng đồng thuận tại một quán cụ thể để tạo cạnh $\text{SERVES}$), còn phần lớn các món còn lại là đặc sản của các vùng miền khác nên ít hoặc không xuất hiện trong nhận xét du khách tại Huế. Cấu trúc đồ thị thể hiện rõ đặc trưng của đồ thị hình học không gian có mật độ kết cụm cục bộ cao quanh các di tích trung tâm: các điểm di tích đóng vai trò là các nút trọng điểm có bậc nút cao, kết nối dày đặc với hàng chục cơ sở ẩm thực và dịch vụ lưu trú xung quanh thông qua các cạnh $\text{NEAR\_BY}$. Bảng \ref{tab:kg-statistics} tổng hợp chi tiết phân bố số lượng nút theo từng lớp thực thể và số lượng cạnh theo từng mối quan hệ của đồ thị tri thức không gian tại Huế.
+Sau quá trình xử lý và liên kết tự động trên địa bàn Thành phố Huế, đồ thị tri thức không gian đạt quy mô cấu trúc gồm 1.183 nút thực thể và 6.527 cạnh quan hệ ngữ nghĩa. Trong đó, có đúng 648 nút hoạt động tham gia trực tiếp vào mạng lưới truy xuất địa điểm -- phục vụ gồm $\text{LOCATED\_IN}$, $\text{NEAR\_BY}$ và $\text{SERVES}$, bao gồm 612 địa điểm tại Huế, 35 nút món ăn đạt ngưỡng đồng thuận $\text{Conf} \ge 0{,}70$ tạo thành 140 cạnh $\text{SERVES}$, và 1 nút đơn vị hành chính Thành phố Huế. Sở dĩ bộ từ điển ẩm thực có tới 570 nút món ăn nhưng chỉ 35 món có liên kết $\text{SERVES}$ trực tiếp tại Huế là do bộ từ điển được kế thừa theo phạm vi toàn quốc. Trong số này, 45 món gắn nhãn xuất xứ Huế qua cạnh $\text{ORIGINATED\_FROM}$ nhưng một số món chưa đạt đủ ngưỡng đồng thuận tại quán cụ thể, còn phần lớn các món khác thuộc đặc sản vùng miền ngoài Huế nên ít xuất hiện trong nhận xét địa phương. Cấu trúc đồ thị thể hiện rõ đặc trưng của đồ thị hình học không gian có mật độ kết cụm cục bộ cao quanh các di tích trung tâm: các điểm di tích đóng vai trò là các nút trọng điểm có bậc nút cao, kết nối dày đặc với hàng chục cơ sở ẩm thực và dịch vụ lưu trú xung quanh thông qua các cạnh $\text{NEAR\_BY}$. Bảng \ref{tab:kg-statistics} tổng hợp chi tiết phân bố số lượng nút theo từng lớp thực thể và số lượng cạnh theo từng mối quan hệ của đồ thị tri thức không gian tại Huế.
 
 \begin{table}[H]
 \centering
@@ -92,14 +92,14 @@ Quy mô định lượng tại Bảng \ref{tab:kg-statistics} cho thấy các li
 \section{Khai phá thực đơn ngầm từ dữ liệu nhận xét du khách}
 \label{sec:ch1-menu-mining}
 
-Để giải quyết bài toán thiếu hụt thực đơn chi tiết về món ăn đặc sản, nghiên cứu ứng dụng quy trình khai phá dữ liệu nhận xét dựa trên bộ từ điển 570 món ăn đặc sản Việt Nam (trong đó 45 món gắn xuất xứ Huế và 35 món đạt ngưỡng đồng thuận tạo cạnh $\text{SERVES}$ tại các cơ sở ở Huế). Mỗi bài nhận xét được quét qua bộ đối sánh cụm từ theo từ điển kết hợp quy tắc khử nhiễu từ đồng âm, chẳng hạn phân biệt món ``chè'' tráng miệng với ``nước chè/chè chén'', hay món ``vả trộn'' đặc sản với động từ ``vả'' hoặc tên gọi địa danh thông thường.
+Để giải quyết bài toán thiếu hụt thực đơn chi tiết về món ăn đặc sản, nghiên cứu ứng dụng quy trình khai phá dữ liệu nhận xét dựa trên bộ từ điển kế thừa 570 món ăn Việt Nam, trong đó có 45 món gắn xuất xứ Huế và 35 món đạt ngưỡng đồng thuận tạo cạnh $\text{SERVES}$ tại các cơ sở ở Huế. Mỗi bài nhận xét được quét qua bộ đối sánh cụm từ theo từ điển kết hợp quy tắc khử nhiễu từ đồng âm, chẳng hạn phân biệt món ``chè'' tráng miệng với ``nước chè/chè chén'', hay món ``vả trộn'' đặc sản với động từ ``vả'' hoặc tên gọi địa danh thông thường.
 
 Khi phát hiện sự xuất hiện đồng thời của món ăn trong ngữ liệu đánh giá về một cơ sở ẩm thực $u$, hệ thống tính mức độ đồng thuận cộng đồng từ điểm đánh giá trung bình theo thang 5 sao của các nhận xét nhắc đến món $m$:
 \begin{equation}
     \text{Conf}(u, m) = \frac{\bar{r}_{u, m}}{5{,}0}
     \label{eq:menu-conf}
 \end{equation}
-trong đó $\bar{r}_{u, m}$ là điểm đánh giá trung bình (thang 5 sao) của $n_{u, m}$ bài nhận xét độc lập nhắc đến món $m$ tại cơ sở $u$. Quan hệ phục vụ món ăn $(u, \text{SERVES}, m)$ chỉ được thiết lập trên đồ thị tri thức khi $\text{Conf}(u, m) \ge 0{,}70$ (tương đương $\bar{r}_{u,m} \ge 3{,}5$ sao), đồng thời lưu thuộc tính số lượt nhắc $n_{u,m}$ để bộ truy xuất ưu tiên xếp hạng theo hàm tổng hợp $2\,n_{u,m} + 5\,\bar{r}_{u,m}$, giúp hạn chế nhiễu từ các món chỉ được nhắc đơn lẻ. Cần lưu ý rằng cạnh $\text{SERVES}$ được suy luận từ dữ liệu nhận xét lịch sử của du khách, phản ánh các món nổi bật được cộng đồng nhắc nhiều chứ không đồng nghĩa với việc xác nhận thực đơn kinh doanh hiện tại của quán. Bảng \ref{tab:mined-dishes-sample} minh họa kết quả đối soát tại các quán ăn truyền thống nổi tiếng ở Huế (kèm tệp kiểm tra 25 cạnh $\text{SERVES}$ hàng đầu lưu trong kho mã nguồn).
+trong đó $\bar{r}_{u, m}$ là điểm đánh giá trung bình theo thang 5 sao của $n_{u, m}$ bài nhận xét độc lập nhắc đến món $m$ tại cơ sở $u$. Quan hệ phục vụ món ăn $(u, \text{SERVES}, m)$ chỉ được thiết lập trên đồ thị tri thức khi $\text{Conf}(u, m) \ge 0{,}70$, tương đương $\bar{r}_{u,m} \ge 3{,}5$ sao, đồng thời lưu thuộc tính số lượt nhắc $n_{u,m}$ để bộ truy xuất ưu tiên xếp hạng theo hàm tổng hợp $2\,n_{u,m} + 5\,\bar{r}_{u,m}$, giúp hạn chế nhiễu từ các món chỉ được nhắc đơn lẻ. Cần lưu ý rằng cạnh $\text{SERVES}$ được suy luận từ dữ liệu nhận xét lịch sử của du khách, phản ánh các món nổi bật được cộng đồng nhắc nhiều chứ không đồng nghĩa với việc xác nhận thực đơn kinh doanh hiện tại của quán. Bảng \ref{tab:mined-dishes-sample} minh họa kết quả đối soát tại các quán ăn truyền thống nổi tiếng ở Huế, kèm tệp kiểm tra 25 cạnh $\text{SERVES}$ hàng đầu lưu trong kho mã nguồn.
 \begin{table}[H]
 \centering
 \caption{Mẫu đối soát kết quả khai phá thực đơn ngầm từ nhận xét du khách tại Huế}
@@ -137,7 +137,7 @@ Kiến trúc tác tử thông minh của Spatial GraphRAG được cài đặt d
 
 Theo kiến trúc minh họa tại Hình \ref{fig:langgraph-architecture}, quy trình xử lý của tác tử trải qua năm nút trạng thái tuần tự và có điều kiện:
 
-Nút 1: Kiểm soát phạm vi miền và trích xuất ý định lai hai tầng. Trước khi truy xuất tri thức, bộ lọc phạm vi miền du lịch Huế kiểm tra tức thì câu hỏi đầu vào nhằm từ chối lịch sự các truy vấn ngoài miền du lịch Huế như thể thao, giải toán hoặc địa phương khác. Đối với các truy vấn hợp lệ, hệ thống áp dụng cơ chế định tuyến ý định lai hai tầng: Tầng 1 đối sánh nhanh theo luật và từ điển địa danh song ngữ, còn Tầng 2 kích hoạt phân loại ngữ nghĩa bằng Qwen2.5-VL:7B dưới định dạng JSON khi gặp cách diễn đạt khẩu ngữ tự nhiên ngoài mẫu từ khóa cứng, bao gồm cả nhu cầu lưu trú, ẩm thực, di sản và thời tiết thực tế hoặc chuyến bay sắp tới.
+Nút 1: Kiểm soát phạm vi miền và trích xuất ý định lai hai tầng. Trước khi truy xuất tri thức, bộ lọc phạm vi miền du lịch Huế kiểm tra tức thì câu hỏi đầu vào nhằm từ chối lịch sự các truy vấn ngoài miền du lịch Huế như thể thao, giải toán hoặc địa phương khác. Đối với các truy vấn hợp lệ, hệ thống áp dụng cơ chế định tuyến ý định lai hai tầng: Tầng 1 đối sánh nhanh theo luật và từ điển địa danh song ngữ, còn Tầng 2 kích hoạt phân loại ngữ nghĩa bằng Qwen2.5-VL:7B dưới định dạng JSON khi gặp cách diễn đạt khẩu ngữ tự nhiên nằm ngoài tập từ khóa cố định, bao gồm cả nhu cầu lưu trú, ẩm thực, di sản và thời tiết thực tế hoặc chuyến bay sắp tới.
 
 Nút 2: Truy vấn đồ thị tri thức không gian. Dựa trên điểm neo thực thể hoặc nhóm ý định đã nhận diện, hệ thống truy xuất các nút láng giềng trên đồ thị NetworkX qua các cạnh $\text{NEAR\_BY}$ trong bán kính $d \le 1{,}5\text{ km}$, kết hợp lọc theo cạnh $\text{SERVES}$ cho ẩm thực, truy vấn bổ sung Haversine cho cơ sở lưu trú và đối soát ChromaDB. Do áp dụng bộ lọc cứng trên cạnh $\text{NEAR\_BY}$ và $\text{SERVES}$, toàn bộ thực thể chuyển sang Nút 3 đều được neo giữ không gian hợp lệ và ngăn ngừa vi phạm cự ly trên nhánh truy xuất đồ thị nội bộ.
 
@@ -147,7 +147,7 @@ Nút 4: Phân luồng dự phòng tìm kiếm mạng. Khi phát hiện ngữ c�
 
 Nút 5: Tạo sinh câu trả lời có kiểm soát và truyền phát thời gian thực. Dựa trên cơ chế nhận diện ngôn ngữ động và bộ quy tắc neo giữ ngữ cảnh chặt chẽ, mô hình Qwen2.5-VL:7B chỉ tạo sinh nội dung từ các thực thể đã xác thực trên đồ thị nhằm hạn chế tối đa nguy cơ tự bịa đặt tên quán ăn hay cơ sở lưu trú ngoài dữ liệu, đồng thời truyền phát từng từ phản hồi qua giao thức truyền luồng SSE để giảm độ trễ hiển thị tức thời cho người dùng.
 
-Bên cạnh năng lực tạo sinh, khung tác tử lưu vết đầy đủ chuỗi suy luận đồ thị gồm điểm neo, quan hệ lân cận không gian và chứng thực món ăn từ thực đơn ngầm trong phản hồi API và Cloud Firestore. Luồng xử lý chi tiết của tác tử được hình thức hóa qua mã giả tại Bảng~\ref{tab:algo-spatial-rag}.
+Bên cạnh nội dung tạo sinh, máy chủ lưu ngầm siêu dữ liệu truy xuất đồ thị gồm điểm neo, quan hệ lân cận và món ăn khớp nối trong gói phản hồi API và Cloud Firestore để phục vụ hậu kiểm kỹ thuật. Luồng xử lý chi tiết của tác tử được hình thức hóa qua mã giả tại Bảng~\ref{tab:algo-spatial-rag}.
 
 \begin{table}[H]
 \centering
@@ -177,7 +177,7 @@ Bên cạnh năng lực tạo sinh, khung tác tử lưu vết đầy đủ chu�
 \end{tabularx}
 \end{table}
 
-Để bảo đảm tính minh bạch và khả năng tái lập thực nghiệm, toàn bộ các tham số, ngưỡng quyết định và cơ sở lựa chọn trong kiến trúc Spatial GraphRAG (từ tiền xử lý, xây dựng đồ thị đến điều phối tác tử và nhận diện thị giác) được tổng hợp tại Bảng~\ref{tab:system-parameters}.
+Để bảo đảm tính minh bạch và khả năng tái lập thực nghiệm, toàn bộ các tham số, ngưỡng quyết định và cơ sở lựa chọn từ khâu tiền xử lý, xây dựng đồ thị đến điều phối tác tử và nhận diện thị giác được tổng hợp tại Bảng~\ref{tab:system-parameters}.
 
 \begin{table}[H]
 \centering
@@ -198,7 +198,7 @@ Ngưỡng đồng thuận $\text{Conf}$ & $\ge 0{,}70$ & Cạnh $\text{SERVES}$ 
 \hline
 Ngưỡng tin cậy $\tau$ & $0{,}40$ & Rẽ nhánh dự phòng CRAG & Chọn theo thực nghiệm sơ bộ nhằm cân bằng giữa tận dụng tri thức nội bộ và kích hoạt DuckDuckGo. \\
 \hline
-Ngưỡng thị giác $\text{Sim}_{\text{clip}}$ & $\ge 0{,}60$ & CLIP ViT-B/32 (ChromaDB) & Chọn theo kinh nghiệm sơ bộ (LOOCV đạt TB $0{,}871$, ngoài mẫu $0{,}840$); dưới $0{,}60$ kích hoạt Qwen2.5-VL dự phòng (cần nâng ngưỡng ở bản cải tiến). \\
+Ngưỡng thị giác $\text{Sim}_{\text{clip}}$ & $\ge 0{,}60$ & CLIP ViT-B/32 (ChromaDB) & Chọn theo kinh nghiệm sơ bộ (LOOCV đạt TB $0{,}871$, tập ảnh độc lập $0{,}840$); dưới $0{,}60$ kích hoạt Qwen2.5-VL dự phòng. \\
 \hline
 Ngưỡng phân đoạn & $120\text{ từ}$ & Tiền xử lý Atomic Chunking & Chọn theo phân bố thực tế (trung bình $86\text{ từ}$/nhận xét), chỉ tách khía cạnh với bài dài. \\
 \hline
@@ -214,7 +214,7 @@ Như thể hiện tại Bảng~\ref{tab:algo-spatial-rag} và Bảng~\ref{tab:sy
 \section{Tầng lưu trữ NoSQL và quản lý đa phiên hội thoại}
 \label{sec:ch1-cloud-storage}
 
-\subsection{Cấu trúc lược đồ dữ liệu phân tán trên Cloud Firestore}
+\subsection{Lược đồ dữ liệu phân tán trên Cloud Firestore}
 \label{subsec:ch1-firestore-schema}
 
 Để đáp ứng yêu cầu lưu trữ linh hoạt các tương tác động giữa du khách và hệ thống mà không làm tăng tải cho máy chủ suy luận LLM, toàn bộ dữ liệu trạng thái phiên, hành trình du lịch và đánh giá thực địa được lưu trữ trên nền tảng Google Firebase~\cite{moroney2017firebase} với cơ sở dữ liệu tài liệu NoSQL Cloud Firestore~\cite{davoudian2018nosql, google2024firestore}. Mô hình bán cấu trúc dạng khóa -- giá trị giúp tránh các phép nối bảng phức tạp, hỗ trợ đồng bộ thời gian thực, kết hợp giao thức OAuth 2.0 và Firebase Authentication~\cite{hardt2012oauth} để xác thực qua mã JWT và phân quyền truy xuất độc lập theo từng tài khoản. Dữ liệu được tổ chức theo bốn collection cốt lõi gồm \texttt{chat\_sessions}, \texttt{itineraries}, \texttt{ai\_feedbacks} và \texttt{places}, tóm tắt tại Bảng \ref{tab:firestore-schema}.
@@ -254,7 +254,7 @@ Quá trình tương tác của du khách được quản lý qua vòng đời ph
 
 Trong thực tế trải nghiệm du lịch, câu hỏi của du khách thường mang tính xâu chuỗi với nhiều đại từ đồng tham chiếu hoặc tỉnh lược chủ thể. Nếu xử lý từng lượt độc lập, bộ trích xuất thực thể sẽ mất dấu địa danh trên đồ thị tri thức không gian $\mathcal{G} = (\mathcal{V}, \mathcal{E}, \mathcal{R})$. Để khắc phục mà không phát sinh độ trễ 1,5--3,0 giây như kỹ thuật viết lại truy vấn bằng LLM phụ, hệ thống thiết kế phân hệ trí nhớ ngữ cảnh theo luật duy trì định danh phiên, chủ đề hội thoại, đỉnh địa danh neo, món ăn trọng tâm và bộ đếm lượt trao đổi. Trước khi vào LangGraph, bộ phân giải tự động thay thế các đại từ chỉ nơi chốn bằng nhãn địa danh neo với thời gian thực thi dưới 1~ms, đồng thời áp dụng bộ lọc phủ định để phân biệt mốc quá khứ ``\textit{ở đó}'' với GPS thời gian thực ``\textit{ở đây}'', ``\textit{gần đây}'', loại trừ cụm thời gian ``\textit{từ đó đến nay}'' và bảo vệ tên riêng ``\textit{Bánh bèo Bà Đỏ}''.
 
-Về an toàn dữ liệu, mọi tham số ngữ cảnh từ máy khách đều được xác thực theo nguyên tắc tin cậy tối thiểu: mã địa danh neo phải khớp nút hợp lệ trong NetworkX, tên món ăn phải thuộc danh mục 570 món chuẩn hóa và tên hiển thị luôn lấy trực tiếp từ nút trên máy chủ để ngăn chặn tấn công chèn lệnh. Toàn bộ kết quả phân giải đồng tham chiếu được ghi nhận vào chuỗi truy vết suy luận XAI nhằm phục vụ kiểm chứng và gỡ lỗi.
+Về an toàn dữ liệu, mọi tham số ngữ cảnh từ máy khách đều được xác thực theo nguyên tắc tin cậy tối thiểu: mã địa danh neo phải khớp nút hợp lệ trong NetworkX, tên món ăn phải thuộc danh mục 570 món chuẩn hóa và tên hiển thị luôn lấy trực tiếp từ nút trên máy chủ để ngăn chặn tấn công chèn lệnh.
 
 \subsection{Thu nhận đánh giá thực địa cộng đồng}
 \label{subsec:ch1-crowdsourced-reviews}
@@ -265,7 +265,7 @@ Về kiến trúc lưu trữ, dữ liệu đánh giá mới được cập nhậ
 \section{Thiết kế giao diện web tương tác không gian}
 \label{sec:ch1-frontend-design}
 
-\subsection{Kiến trúc giao diện web thích ứng, quản lý phiên và bảo mật}
+\subsection{Giao diện web thích ứng, phiên và bảo mật}
 \label{subsec:ch1-web-client-security}
 
 Hệ thống phát triển giao diện web tích hợp trực tiếp khung hội thoại và bản đồ số, đáp ứng đồng bộ trên cả máy tính lẫn thiết bị di động~\cite{sugumaran2010spatial, marcotte2010responsive}. Để bảo đảm tính trực quan, an toàn phiên và khả năng tiếp cận khi sử dụng thực địa, giao diện kết hợp cơ chế xác thực OAuth 2.0 theo khuyến nghị an toàn ứng dụng web mở OWASP, lưu trữ tối đa 40 lượt thoại gần nhất dưới $100\text{ KB}$, chế độ nền tối đạt chuẩn khả năng tiếp cận nội dung web WCAG 2.1 AA và chuyển đổi song ngữ Anh -- Việt tức thời. Toàn bộ các đặc tả kiến trúc giao diện và bảo mật được tổng hợp chi tiết tại Bảng \ref{tab:web-security-architecture}.
@@ -295,7 +295,7 @@ Kiến trúc tổng hợp tại Bảng \ref{tab:web-security-architecture} cho t
 \subsection{Tiện ích thời tiết du lịch theo thời gian thực}
 \label{subsec:ch1-weather}
 
-Điều kiện thời tiết tại Cố đô Huế mang tính đặc thù rõ nét với hai thái cực giữa mùa mưa dầm kéo dài và mùa nắng nóng gay gắt. Một lộ trình du lịch dù được tối ưu hóa về mặt cự ly hình học vẫn có thể trở thành trải nghiệm bất tiện nếu bắt du khách di chuyển ngoài trời giữa cơn mưa lớn hoặc lúc trưa nắng gắt. Do đó, việc mở rộng bài toán định tuyến du lịch truyền thống sang mô hình lập lịch trình thích ứng ngữ cảnh thời gian thực là yêu cầu cấp thiết~\cite{gavalas2014context}. Hệ thống tích hợp trực tiếp một tiện ích khí tượng thời gian thực kết nối với giao diện lập trình ứng dụng Open-Meteo~\cite{zippenfenig2023openmeteo} thông qua tọa độ trắc địa trung tâm Thành phố Huế tại $\phi = 16{,}4637^\circ\text{N}, \lambda = 107{,}5909^\circ\text{E}$.
+Điều kiện thời tiết tại Cố đô Huế mang tính đặc thù rõ nét với hai thái cực giữa mùa mưa dầm kéo dài và mùa nắng nóng gay gắt. Một lộ trình du lịch dù được rút ngắn về mặt cự ly hình học vẫn có thể trở thành trải nghiệm bất tiện nếu bắt du khách di chuyển ngoài trời giữa cơn mưa lớn hoặc lúc trưa nắng gắt. Do đó, việc mở rộng bài toán định tuyến du lịch truyền thống sang mô hình lập lịch trình thích ứng ngữ cảnh thời gian thực là yêu cầu cấp thiết~\cite{gavalas2014context}. Hệ thống tích hợp trực tiếp một tiện ích khí tượng thời gian thực kết nối với giao diện lập trình ứng dụng Open-Meteo~\cite{zippenfenig2023openmeteo} thông qua tọa độ trắc địa trung tâm Thành phố Huế tại $\phi = 16{,}4637^\circ\text{N}, \lambda = 107{,}5909^\circ\text{E}$.
 
 Bộ tham số khí tượng thu nhận tức thời bao gồm nhiệt độ không khí $T$ tính theo $^\circ\text{C}$, độ ẩm tương đối $H$ theo \% phục vụ hiển thị trên giao diện, lượng mưa tích lũy $P$ theo mm và mã hiện tượng thời tiết $c_{\text{wmo}}$ tuân theo bảng mã tiêu chuẩn WMO Code Table 4677 của Tổ chức Khí tượng Thế giới~\cite{wmo2019codes}. Dựa trên các chỉ số này, bộ quy tắc thích ứng ngữ cảnh tự động phân loại trạng thái thời tiết và điều chỉnh gợi ý điểm đến tương ứng. Chi tiết ma trận quy tắc thích ứng lộ trình theo ngữ cảnh khí tượng được tổng hợp tại Bảng \ref{tab:weather-rules}.
 
@@ -329,18 +329,18 @@ Ma trận quy tắc tại Bảng \ref{tab:weather-rules} cung cấp cơ chế l�
 Để bảo đảm chất lượng đầu vào cho bài toán đối sánh hình ảnh giữa điều kiện chụp thực địa đa dạng và kho dữ liệu lưu trữ, quy trình tiền xử lý ảnh được thiết kế tách biệt thành hai pha: pha ngoại tuyến xây dựng kho mẫu và pha trực tuyến xử lý ảnh truy vấn của người dùng:
 
 \begin{enumerate}
-    \item \textit{Pha tiền xử lý ngoại tuyến trên kho 3.528 ảnh mẫu:} Nguồn ảnh địa danh, di tích, làng nghề và ẩm thực Huế được thu thập tự động từ Wikimedia Commons, Wikipedia và mạng phân phối ảnh du lịch, sau đó sàng lọc theo hai điều kiện kỹ thuật gồm loại bỏ tệp hỏng có dung lượng dưới 8~KB và loại bỏ ảnh độ phân giải thấp có kích thước cạnh nhỏ hơn $250 \times 250$~pixel. Để chống trùng lặp chỉ mục giữa các nguồn, từng tệp ảnh được băm kiểm tra bằng hàm băm MD5 nhằm loại bỏ các bản sao trùng khớp nội dung. Các ảnh đạt chuẩn được chuyển đổi về không gian màu RGB thống nhất, thu nhỏ đồng tỷ lệ bằng phép nội suy Lanczos sao cho cạnh dài không vượt quá 1.024~pixel và nén chuẩn JPEG ở chất lượng nén 88, hình thành tập chuẩn gồm 3.528 ảnh mẫu.
-    \item \textit{Pha tiền xử lý trực tuyến cho ảnh truy vấn từ người dùng:} Khi du khách tải lên ảnh chụp hoặc dán trực tiếp từ bộ nhớ tạm với các định dạng JPG, PNG, WEBP, trình duyệt sử dụng HTML5 Canvas phủ nền trắng đối với ảnh PNG có kênh trong suốt và xuất đồng thời hai phiên bản JPEG nén theo tỷ lệ. Phiên bản thứ nhất giữ cạnh dài tối đa 1.600~pixel ở chất lượng 0{,}85 để gửi máy chủ phân tích thị giác nhằm bảo toàn chi tiết hoa văn kiến trúc và món ăn; phiên bản thứ hai thu gọn về cạnh dài 520~pixel ở chất lượng 0{,}68 để lưu trữ lịch sử hội thoại trên Cloud Firestore, bảo đảm không vượt giới hạn 1~MB mỗi tài liệu. Khi tiếp nhận yêu cầu, máy chủ giải mã chuỗi Base64 trở lại đối tượng ảnh RGB chuẩn qua thư viện Pillow trước khi đưa vào hai nhánh nhận diện.
+    \item Pha tiền xử lý ngoại tuyến trên kho 3.528 ảnh mẫu: Nguồn ảnh địa danh, di tích, làng nghề và ẩm thực Huế được thu thập tự động từ Wikimedia Commons, Wikipedia và mạng phân phối ảnh du lịch, sau đó sàng lọc theo hai điều kiện kỹ thuật gồm loại bỏ tệp hỏng có dung lượng dưới 8~KB và loại bỏ ảnh độ phân giải thấp có kích thước cạnh nhỏ hơn $250 \times 250$~pixel. Để chống trùng lặp chỉ mục giữa các nguồn, từng tệp ảnh được băm kiểm tra bằng hàm băm MD5 nhằm loại bỏ các bản sao trùng khớp nội dung. Các ảnh đạt chuẩn được chuyển đổi về không gian màu RGB thống nhất, thu nhỏ đồng tỷ lệ bằng phép nội suy Lanczos sao cho cạnh dài không vượt quá 1.024~pixel và nén chuẩn JPEG ở chất lượng nén 88, hình thành tập chuẩn gồm 3.528 ảnh mẫu.
+    \item Pha tiền xử lý trực tuyến cho ảnh truy vấn từ người dùng: Khi du khách tải lên ảnh chụp hoặc dán trực tiếp từ bộ nhớ tạm với các định dạng JPG, PNG, WEBP, trình duyệt sử dụng HTML5 Canvas phủ nền trắng đối với ảnh PNG có kênh trong suốt và xuất đồng thời hai phiên bản JPEG nén theo tỷ lệ. Phiên bản thứ nhất giữ cạnh dài tối đa 1.600~pixel ở chất lượng 0{,}85 để gửi máy chủ phân tích thị giác nhằm bảo toàn chi tiết hoa văn kiến trúc và món ăn; phiên bản thứ hai thu gọn về cạnh dài 520~pixel ở chất lượng 0{,}68 để lưu trữ lịch sử hội thoại trên Cloud Firestore, bảo đảm không vượt giới hạn 1~MB mỗi tài liệu. Khi tiếp nhận yêu cầu, máy chủ giải mã chuỗi Base64 trở lại đối tượng ảnh RGB chuẩn qua thư viện Pillow trước khi đưa vào hai nhánh nhận diện.
 \end{enumerate}
 
-\subsection{Nguyên lý trích xuất và nhúng đặc trưng thị giác qua CLIP ViT-B/32}
+\subsection{Trích xuất đặc trưng thị giác bằng CLIP ViT-B/32}
 \label{subsec:ch1-clip-principle}
 
 Trong hành trình khám phá di sản, du khách thường bắt gặp những cổng tam quan, lăng tẩm hoặc bức phù điêu nhưng không rõ tên gọi để đặt câu hỏi bằng văn bản. Nhằm thu hẹp khoảng cách giữa thị giác thực địa và tri thức lịch sử, hệ thống tích hợp phân hệ nhận diện điểm mốc thị giác dựa trên mô hình CLIP ViT-B/32~\cite{radford2021clip} theo nguyên lý mã hóa đa phương thức đã trình bày ở Phần II.
 
 Ở pha xây dựng dữ liệu ngoại tuyến, toàn bộ 3.528 ảnh mẫu được trích xuất véc-tơ đặc trưng 512 chiều chuẩn hóa $\|\mathbf{z}_I\|_2 = 1$ theo từng lô kích thước 64 ảnh và nạp vào collection chỉ mục thị giác \texttt{hue\_landmarks\_visual} trên ChromaDB sử dụng cấu trúc HNSW không gian cô-sin, gắn kèm thuộc tính mô tả gồm \texttt{place\_id}, tên địa danh, tọa độ GPS và mô tả ngữ cảnh.
 
-\subsection{Cơ chế truy xuất lai đa phương thức và neo giữ đồ thị}
+\subsection{Truy xuất lai đa phương thức và neo giữ đồ thị}
 \label{subsec:ch1-visual-retrieval}
 
 Luồng vận hành hoàn chỉnh từ khâu tiền xử lý kho ảnh mẫu đến suy luận trực tuyến kết hợp giữa CLIP ViT-B/32 và mô hình thị giác ngôn ngữ Qwen2.5-VL:7B được minh họa trên Hình~\ref{fig:visual-processing-pipeline}.
@@ -361,9 +361,9 @@ Nếu điểm tương đồng cao nhất đạt ngưỡng $\text{Sim}_{\text{cli
 
 Song song với đối sánh véc-tơ, nhánh suy luận thị giác ngôn ngữ sử dụng mô hình Qwen2.5-VL:7B để phân tích ngữ nghĩa khung hình và trích xuất đầu ra ba trường có cấu trúc gồm tên đối tượng, phân loại di tích/thắng cảnh/ẩm thực và câu mô tả nét đặc trưng. Nhánh này vừa bổ sung mô tả chi tiết cho ảnh chụp cận cảnh hay món ăn đường phố, vừa đóng vai trò nhánh dự phòng khi độ tương đồng CLIP dưới ngưỡng $0{,}60$ bằng cách ánh xạ tên đối tượng trích xuất qua từ điển bí danh địa danh và bộ tìm kiếm thực thể của đồ thị.
 
-Ngay khi khóa được nút neo \texttt{place\_id} trên đồ thị tri thức không gian NetworkX, luồng điều phối LangGraph tự động mở rộng truy vấn các thực thể láng giềng qua cạnh $\text{NEAR\_BY}$ trong bán kính $d \le 1{,}5\text{ km}$, kết hợp thông tin thực đơn ngầm và các bài nhận xét thực tế từ TripAdvisor để sinh lời thuyết minh tiếng Việt gắn vết suy luận XAI và đồng bộ vị trí trên bản đồ GIS.
+Ngay khi khóa được nút neo \texttt{place\_id} trên đồ thị tri thức không gian NetworkX, luồng điều phối LangGraph tự động mở rộng truy vấn các thực thể láng giềng qua cạnh $\text{NEAR\_BY}$ trong bán kính $d \le 1{,}5\text{ km}$, kết hợp thông tin thực đơn ngầm và các bài nhận xét thực tế từ TripAdvisor để sinh lời thuyết minh tiếng Việt và đồng bộ vị trí trên bản đồ GIS.
 
-\section{Mô hình hóa gu du lịch và công cụ dự toán ngân sách lộ trình}
+\section{Hồ sơ sở thích du khách và dự toán ngân sách}
 \label{sec:ch1-budget-persona}
 
 \subsection{Phân nhóm sở thích du khách}
@@ -371,17 +371,17 @@ Ngay khi khóa được nút neo \texttt{place\_id} trên đồ thị tri thức
 
 Thị hiếu của du khách khi đến Huế rất đa dạng tùy thuộc vào mục đích chuyến đi, nên một lịch trình cố định khó đáp ứng trọn vẹn mọi đối tượng. Do đó, hệ thống phân loại bốn nhóm hồ sơ du khách đặc trưng:
 
-Nhóm \textit{Di sản và lịch sử} dành cho du khách muốn tìm hiểu chiều sâu văn hóa triều Nguyễn, ưu tiên phân bổ thời gian cho Đại Nội, hệ thống lăng tẩm, Bảo tàng Cổ vật Cung đình và các nhà vườn cổ xứ Huế.
+Nhóm Di sản và lịch sử dành cho du khách muốn tìm hiểu chiều sâu văn hóa triều Nguyễn, ưu tiên phân bổ thời gian cho Đại Nội, hệ thống lăng tẩm, Bảo tàng Cổ vật Cung đình và các nhà vườn cổ xứ Huế.
 
-Nhóm \textit{Khám phá ẩm thực Cố đô} hướng đến du khách mong muốn trải nghiệm trọn vẹn ẩm thực cung đình lẫn dân gian, ưu tiên các lộ trình kết nối quán bún bò chuẩn vị, bánh bèo, nậm, lọc, cơm hến đảo Cồn Hến và chợ đêm Đông Ba.
+Nhóm Khám phá ẩm thực Cố đô hướng đến du khách mong muốn trải nghiệm trọn vẹn ẩm thực cung đình lẫn dân gian, ưu tiên các lộ trình kết nối quán bún bò chuẩn vị, bánh bèo, nậm, lọc, cơm hến đảo Cồn Hến và chợ đêm Đông Ba.
 
-Nhóm \textit{Thiên nhiên và sinh thái ngoại ô} phù hợp với nhóm bạn trẻ và gia đình ưa chuộng dã ngoại, ngắm hoàng hôn tại Đồi Vọng Cảnh, trải nghiệm vùng đầm phá Đầm Chuồn -- Tam Giang và tham quan Cầu ngói Thanh Toàn.
+Nhóm Thiên nhiên và sinh thái ngoại ô phù hợp với nhóm bạn trẻ và gia đình ưa chuộng dã ngoại, ngắm hoàng hôn tại Đồi Vọng Cảnh, trải nghiệm vùng đầm phá Đầm Chuồn -- Tam Giang và tham quan Cầu ngói Thanh Toàn.
 
-Nhóm \textit{Nghỉ dưỡng và tâm linh} phục vụ du khách tìm kiếm không gian tĩnh lặng, ưu tiên viếng thăm các cổ tự như Chùa Thiên Mụ, Chùa Từ Hiếu, Chùa Huyền Không Sơn Thượng kết hợp thưởng thức ẩm thực chay truyền thống Huế.
+Nhóm Nghỉ dưỡng và tâm linh phục vụ du khách tìm kiếm không gian tĩnh lặng, ưu tiên viếng thăm các cổ tự như Chùa Thiên Mụ, Chùa Từ Hiếu, Chùa Huyền Không Sơn Thượng kết hợp thưởng thức ẩm thực chay truyền thống Huế.
 
 Nhằm cá nhân hóa trải nghiệm theo từng phân khúc du khách, hệ thống mô hình hóa sở thích người dùng dưới dạng véc-tơ ba chiều $\mathbf{p} = (\mathcal{D}_{\text{diet}}, \mathcal{S}_{\text{style}}, \mathcal{T}_{\text{trans}})$, bao gồm: ràng buộc khẩu vị $\mathcal{D}_{\text{diet}}$ như cay chuẩn vị, cay vừa, ăn chay hoặc kiêng hải sản; phong cách trải nghiệm $\mathcal{S}_{\text{style}}$ như di sản, ẩm thực, khám phá cảnh đẹp hoặc nghỉ dưỡng; và phương tiện di chuyển $\mathcal{T}_{\text{trans}}$ như đi bộ/xe đạp, xe máy hoặc taxi/xe công nghệ. Véc-tơ $\mathbf{p}$ được nạp vào máy trạng thái LangGraph dưới dạng tập ràng buộc mềm, cho phép tác tử AI cá nhân hóa nội dung câu trả lời, tinh chỉnh bán kính quét theo phương tiện và tự động lọc bỏ các cơ sở ăn uống vi phạm kiêng cữ dinh dưỡng ngay từ tầng truy xuất đồ thị tri thức.
 
-\subsection{Công cụ dự toán chi phí và ngân sách lộ trình thực tế}
+\subsection{Công cụ dự toán ngân sách lộ trình}
 \label{subsec:ch1-budget-calculator}
 
 Một trong những băn khoăn lớn nhất của du khách khi lên kế hoạch du lịch là vấn đề tài chính. Trước nhu cầu kiểm soát chi tiêu thực tế, hệ thống tích hợp công cụ dự toán ngân sách chuyến đi. Tổng chi phí ước tính của một chuyến đi được hợp thành từ bốn cấu phần chi tiêu gồm vé tham quan di tích, ẩm thực, phương tiện di chuyển đường bộ và lưu trú.
@@ -417,5 +417,5 @@ Tuyến 04 điểm: Đại Nội -- Tự Đức -- Khải Định -- Minh Mạng
 \end{table}
 \endgroup
 
-Bảng \ref{tab:hmdc-ticket-pricing} làm cơ sở cho thuật toán áp dụng chính sách vé tuyến gộp tối ưu khi lịch trình gồm các di tích trọng điểm. Ngoài vé tham quan, hệ thống ước lượng chi phí ẩm thực địa phương từ 35.000--50.000 VNĐ mỗi bữa bình dân như bún bò, cơm hến đến 150.000--300.000 VNĐ mỗi bữa cung đình, cùng chi phí di chuyển gồm thuê xe máy 120.000--150.000 VNĐ mỗi ngày, thuyền rồng ca Huế 100.000 VNĐ mỗi khách và lưu trú theo phân khúc. Công cụ hỗ trợ xuất tệp PDF khổ A4 để in với chế độ ẩn thanh điều hướng web để du khách lưu di động hoặc in cầm tay.
+Bảng \ref{tab:hmdc-ticket-pricing} làm cơ sở cho thuật toán áp dụng chính sách vé tuyến gộp tiết kiệm khi lịch trình gồm các di tích trọng điểm. Ngoài vé tham quan, hệ thống ước lượng chi phí ẩm thực địa phương từ 35.000--50.000 VNĐ mỗi bữa bình dân như bún bò, cơm hến đến 150.000--300.000 VNĐ mỗi bữa cung đình, cùng chi phí di chuyển gồm thuê xe máy 120.000--150.000 VNĐ mỗi ngày, thuyền rồng ca Huế 100.000 VNĐ mỗi khách và lưu trú theo phân khúc. Công cụ hỗ trợ xuất tệp PDF khổ A4 để in với chế độ ẩn thanh điều hướng web để du khách lưu di động hoặc in cầm tay.
 
