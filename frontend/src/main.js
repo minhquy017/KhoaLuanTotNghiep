@@ -251,6 +251,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   const mapSearchDropdown = document.getElementById('map-search-dropdown');
   const btnClearSearch = document.getElementById('btn-clear-search');
 
+  // Theo dõi thời điểm lấy tọa độ GPS gần nhất để tránh giữ mãi vị trí cũ
+  let lastGpsTimestamp = 0;
+
   // Định vị GPS người dùng (HTML5 Geolocation với Fallback Cầu Tràng Tiền)
   function locateUserPosition(silent = false) {
     if (!navigator.geolocation) {
@@ -269,6 +272,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         btnLocateUser?.classList.remove('loading');
         const lat = pos.coords.latitude;
         const lng = pos.coords.longitude;
+        lastGpsTimestamp = Date.now();
 
         // Kiểm tra xem vị trí có nằm trong hoặc gần tỉnh Thừa Thiên Huế (15.8 - 16.8 N, 107.0 - 108.3 E)
         const isNearHue = (lat >= 15.8 && lat <= 16.8 && lng >= 107.0 && lng <= 108.3);
@@ -280,7 +284,10 @@ document.addEventListener('DOMContentLoaded', async () => {
           mapStudio.panTo(lat, lng, 16);
           btnLocateUser?.classList.add('active');
         }
-        btnLocateUser.title = `${i18n.t('gpsBadge', 'Đã định vị')}: ${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+        const accText = pos.coords.accuracy ? ` (±${Math.round(pos.coords.accuracy)}m)` : '';
+        if (btnLocateUser) {
+          btnLocateUser.title = `${i18n.t('gpsBadge', 'Đã định vị')}: ${lat.toFixed(4)}, ${lng.toFixed(4)}${accText}`;
+        }
       },
       (err) => {
         btnLocateUser?.classList.remove('loading');
@@ -293,11 +300,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!silent) {
           mapStudio.panTo(defaultHueLat, defaultHueLng, 16);
           btnLocateUser?.classList.add('active');
-          btnLocateUser.title = `${i18n.t('defaultHueCenter', 'Cầu Tràng Tiền, Huế')}`;
+          if (btnLocateUser) {
+            btnLocateUser.title = `${i18n.t('defaultHueCenter', 'Cầu Tràng Tiền, Huế')}`;
+          }
           alert(i18n.t('geoDenied', 'Không thể lấy vị trí thực tế của bạn (trình duyệt chặn hoặc chưa cấp quyền). Hệ thống đã đặt vị trí xuất phát mặc định tại Cầu Tràng Tiền, trung tâm Huế!'));
         }
       },
-      { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+      { enableHighAccuracy: true, timeout: silent ? 8000 : 12000, maximumAge: 0 }
     );
   }
 
@@ -511,7 +520,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const selectTripType = document.getElementById('select-trip-type');
 
   async function getUserCoordinates() {
-    if (mapStudio.userLocation && mapStudio.userLocation.lat && mapStudio.userLocation.lng) {
+    const isFreshGps = lastGpsTimestamp > 0 && (Date.now() - lastGpsTimestamp < 15000);
+    if (isFreshGps && mapStudio.userLocation && mapStudio.userLocation.lat && mapStudio.userLocation.lng) {
       return {
         lat: mapStudio.userLocation.lat,
         lng: mapStudio.userLocation.lng,
@@ -524,12 +534,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         const pos = await new Promise((resolve, reject) => {
           navigator.geolocation.getCurrentPosition(resolve, reject, {
             enableHighAccuracy: true,
-            timeout: 2500,
-            maximumAge: 60000
+            timeout: 5000,
+            maximumAge: 0
           });
         });
         const lat = pos.coords.latitude;
         const lng = pos.coords.longitude;
+        lastGpsTimestamp = Date.now();
         const isNearHue = (lat >= 15.8 && lat <= 16.8 && lng >= 107.0 && lng <= 108.3);
         const locName = isNearHue
           ? i18n.t('userLocationHere', 'Vị trí hiện tại của bạn')
@@ -538,7 +549,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         updatePlannerOriginDisplay();
         return { lat, lng, name: locName };
       } catch (e) {
-        console.info('Không lấy được GPS tức thời, sử dụng vị trí mặc định Huế:', e);
+        console.info('Không lấy được GPS tức thời, sử dụng vị trí đã lưu hoặc mặc định Huế:', e);
+        if (mapStudio.userLocation && mapStudio.userLocation.lat && mapStudio.userLocation.lng) {
+          return {
+            lat: mapStudio.userLocation.lat,
+            lng: mapStudio.userLocation.lng,
+            name: mapStudio.userLocation.name || i18n.t('userLocationHere', 'Vị trí hiện tại của bạn')
+          };
+        }
       }
     }
 

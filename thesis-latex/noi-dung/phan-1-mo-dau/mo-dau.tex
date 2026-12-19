@@ -57,12 +57,7 @@ Xuất phát từ những đòi hỏi thực tiễn của chính quyền Thành 
 
 Mục tiêu tổng quát của khóa luận là thiết kế, xây dựng và đánh giá định lượng hệ thống hỏi đáp và gợi ý lịch trình du lịch thông minh Spatial GraphRAG tại Thành phố Huế, kết hợp đồ thị tri thức không gian, khai phá thực đơn ngầm từ nhận xét thực tế và khung điều phối mô hình ngôn ngữ lớn trọng số mở nhằm hạn chế ảo giác thực thể và kiểm soát ràng buộc cự ly di chuyển.
 
-Để đạt được mục tiêu tổng quát, nghiên cứu tập trung vào ba mục tiêu cốt lõi:
-\begin{itemize}
-    \item \textbf{Mục tiêu 1:} Xây dựng và kiểm toán đồ thị tri thức không gian du lịch Huế gắn tọa độ WGS84, lọc lân cận Haversine trong bán kính $d \le 1{,}5\text{ km}$ kết hợp khai phá thực đơn ngầm từ 44.355 nhận xét TripAdvisor trên nền bộ từ điển kế thừa 570 món ăn Việt Nam với trọng tâm 45 đặc sản Huế.
-    \item \textbf{Mục tiêu 2:} Thiết kế kiến trúc Spatial GraphRAG kết hợp truy xuất đồ thị không gian, ràng buộc khoảng cách và điều phối tác tử tự kiểm chứng LangGraph (CRAG) vận hành bằng mô hình trọng số mở Qwen2.5-VL:7B qua Ollama.
-    \item \textbf{Mục tiêu 3:} Thực hiện đánh giá đối chứng định lượng giữa Zero-shot LLM, Naive RAG và Spatial GraphRAG trên bộ 120 kịch bản kiểm thử du lịch Huế, đồng thời xây dựng nguyên mẫu web/API đề xuất khả năng tích hợp với nền tảng Hue-S.
-\end{itemize}
+Để đạt được mục tiêu tổng quát, nghiên cứu tập trung giải quyết ba mục tiêu cụ thể. Thứ nhất là xây dựng và kiểm toán đồ thị tri thức không gian du lịch Huế gắn tọa độ WGS84, lọc lân cận Haversine trong bán kính $d \le 1{,}5\text{ km}$ kết hợp khai phá thực đơn ngầm từ 44.355 nhận xét TripAdvisor trên nền bộ từ điển kế thừa 570 món ăn Việt Nam với trọng tâm 45 đặc sản Huế. Thứ hai là thiết kế kiến trúc Spatial GraphRAG kết hợp truy xuất đồ thị không gian, ràng buộc khoảng cách và điều phối tác tử tự kiểm chứng LangGraph/CRAG vận hành bằng mô hình trọng số mở Qwen2.5-VL:7B qua Ollama. Thứ ba là thực hiện đánh giá đối chứng định lượng giữa Zero-shot LLM, Naive RAG và Spatial GraphRAG trên bộ 120 kịch bản kiểm thử du lịch Huế, đồng thời xây dựng nguyên mẫu web/API đề xuất khả năng tích hợp với nền tảng Hue-S.
 
 Bên cạnh ba trọng tâm nghiên cứu trên, các phân hệ nhận diện ảnh đa phương thức CLIP ViT-B/32, giải thuật heuristic lập lịch trình theo mạng đường bộ OSRM, công cụ dự toán ngân sách theo biểu giá vé di tích, tiện ích thời tiết, xác thực người dùng và lưu trữ Firebase/Cloud Firestore, cùng cổng FastAPI đóng vai trò là các mô-đun hỗ trợ triển khai nguyên mẫu ứng dụng.
 
