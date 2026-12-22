@@ -1074,16 +1074,16 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
                     mentions = int(sp.get("mention_count", 0) or 0)
                     rating = float(sp.get("rating_value") or sp.get("dish_avg_rating") or 4.0)
                     reviews = int(sp.get("review_count", 0) or 0)
-                    pop_score = rating * math.log1p(reviews + mentions * 2) - 1.2 * d_km
-                    if is_specialist and d_km <= 2.5:
+                    pop_score = rating * math.log1p(reviews + mentions * 2)
+                    if is_specialist and d_km <= 1.5:
                         tier = 0
-                    elif is_specialist and d_km <= 5.0:
+                    elif is_specialist and d_km <= 2.5:
                         tier = 1
-                    elif mentions >= 3 and d_km <= 2.0:
+                    elif mentions >= 3 and d_km <= 1.5:
                         tier = 2
                     else:
                         tier = 3
-                    return (tier, -round(pop_score, 3), round(d_km, 2))
+                    return (tier, round(d_km, 2), -round(pop_score, 2))
                 serving_places.sort(key=_dish_spatial_rank)
 
             # Đưa origin_place (mốc khởi hành ví dụ Đồi Vọng Cảnh) vào đầu danh sách làm mốc xuất phát
