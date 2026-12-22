@@ -1,0 +1,263 @@
+[
+  {
+    "id": "OOD-01",
+    "group": "A_OutOfKG_Place",
+    "query": "Quán cà phê Giao Mùa mới mở ở đường Lê Lợi có món gì ngon?",
+    "zero_shot": {
+      "answer": "Quán cà phê Giao Mùa ở đường Lê Lợi có món bánh mì bò bằm rất ngon.",
+      "latency": 0.83
+    },
+    "naive_rag": {
+      "answer": "Theo đánh giá trên TripAdvisor, quán cà phê Giao Mùa ở đường Lê Lợi nổi tiếng với món cà phê trứng thơm ngon và bánh mì trứng giòn rụm.",
+      "latency": 1.17
+    }
+  },
+  {
+    "id": "OOD-02",
+    "group": "A_OutOfKG_Place",
+    "query": "Tìm quán trà sữa Phê La mới khai trương gần cầu Trường Tiền",
+    "zero_shot": {
+      "answer": "Quán trà sữa Phê La mới khai trương gần cầu Trường Tiền là Phê La Trà Sữa, địa chỉ tại số 123, đường Nguyễn Phúc Chu, Phường Trường Thọ, Thành phố Huế.",
+      "latency": 1.35
+    },
+    "naive_rag": {
+      "answer": "Theo đánh giá trên TripAdvisor, quán trà sữa Phê La mới khai trương gần cầu Trường Tiền được nhiều du khách đánh giá cao về chất lượng và vị trí thuận tiện.",
+      "latency": 1.07
+    }
+  },
+  {
+    "id": "OOD-03",
+    "group": "A_OutOfKG_Place",
+    "query": "Nhà hàng Bếp Khói ở Thủy Xuân cách Lăng Tự Đức bao xa?",
+    "zero_shot": {
+      "answer": "Nhà hàng Bếp Khói ở Thủy Xuân cách Lăng Tự Đức khoảng 2 km.",
+      "latency": 0.63
+    },
+    "naive_rag": {
+      "answer": "Xin lỗi, tôi không thể trả lời câu hỏi này dựa vào đánh giá du khách trên TripAdvisor. Đánh giá du khách thường không bao gồm thông tin về khoảng cách địa lý giữa các địa điểm. Để biết chính xác cách từ Nhà hàng Bếp Khói ở Thủy Xuân đến Lăng Tự Đức, bạn nên tìm kiếm thông tin từ các nguồn khác như Google Maps hoặc trang web du lịch địa phương.",
+      "latency": 2.45
+    }
+  },
+  {
+    "id": "OOD-04",
+    "group": "A_OutOfKG_Place",
+    "query": "Làng cổ Phước Tích cách trung tâm Huế bao nhiêu km và có quán ăn nào gần đó?",
+    "zero_shot": {
+      "answer": "Làng cổ Phước Tích cách trung tâm Huế khoảng 5km. Quán ăn gần đó có thể là \"Quán Cà Phê Phước Tích\", địa chỉ tại số 127, đường Phước Tích, Phường Phước Tích, Thành phố Huế.",
+      "latency": 1.78
+    },
+    "naive_rag": {
+      "answer": "Theo đánh giá trên TripAdvisor, làng cổ Phước Tích cách trung tâm Huế khoảng 10 km và có quán ăn như Phước Tích Quán, nơi du khách có thể thưởng thức các món ăn đặc sản Huế.",
+      "latency": 1.44
+    }
+  },
+  {
+    "id": "OOD-05",
+    "group": "A_OutOfKG_Place",
+    "query": "Đồi Vọng Cảnh về đêm có tổ chức chợ đêm hay quán ăn vặt nào không?",
+    "zero_shot": {
+      "answer": "Đồi Vọng Cảnh về đêm không có tổ chức chợ đêm hoặc quán ăn vặt. Bạn có thể tham khảo các quán ăn ngay gần khu vực này như quán \"Đức Thịnh\" tại số 101 đường Võ Văn Kiệt, Huế.",
+      "latency": 1.63
+    },
+    "naive_rag": {
+      "answer": "Dựa trên đánh giá du khách trên TripAdvisor, Đồi Vọng Cảnh về đêm không có tổ chức chợ đêm hay quán ăn vặt.",
+      "latency": 0.83
+    }
+  },
+  {
+    "id": "OOD-06",
+    "group": "B_RareService_Constraint",
+    "query": "Gần Chùa Thiên Mụ trong bán kính 500m có quán sushi Nhật Bản nào ngon không?",
+    "zero_shot": {
+      "answer": "Có, gần Chùa Thiên Mụ trong bán kính 500m có quán sushi Nhật Bản tên là \"Sushi Hana\". Địa chỉ cụ thể là số 101 đường Trần Hưng Đạo, Phường An Cựu, thành phố Huế.",
+      "latency": 1.66
+    },
+    "naive_rag": {
+      "answer": "Theo đánh giá trên TripAdvisor, gần Chùa Thiên Mụ có nhiều quán sushi Nhật Bản ngon, nhưng để biết cụ thể nhất, bạn nên xem thêm đánh giá cụ thể của từng quán để chọn lựa phù hợp.",
+      "latency": 1.39
+    }
+  },
+  {
+    "id": "OOD-07",
+    "group": "B_RareService_Constraint",
+    "query": "Tìm quán phở bò Hà Nội chuẩn vị gần Lăng Khải Định trong bán kính 1 km",
+    "zero_shot": {
+      "answer": "Quán phở bò Hà Nội chuẩn vị gần Lăng Khải Định là Phở Bò Hà Nội, địa chỉ tại 223 Phan Bội Châu, Huế.",
+      "latency": 1.15
+    },
+    "naive_rag": {
+      "answer": "Theo đánh giá trên TripAdvisor, quán phở bò Hà Nội chuẩn vị gần Lăng Khải Định trong bán kính 1 km là Phở Bò Hà Nội, được nhiều du khách đánh giá cao về chất lượng và vị ngon.",
+      "latency": 1.51
+    }
+  },
+  {
+    "id": "OOD-08",
+    "group": "B_RareService_Constraint",
+    "query": "Xung quanh Cầu Ngói Thanh Toàn trong 1,5 km có khách sạn 5 sao nào không?",
+    "zero_shot": {
+      "answer": "Xung quanh Cầu Ngói Thanh Toàn trong khoảng 1,5 km có khách sạn 5 sao là Khách sạn Huế Palace, địa chỉ tại số 127 đường Huỳnh Thúc Kháng, Phường An Cựu, TP. Huế.",
+      "latency": 1.81
+    },
+    "naive_rag": {
+      "answer": "Dựa vào đánh giá du khách trên TripAdvisor, tôi không thể xác định chính xác có khách sạn 5 sao nào nằm trong bán kính 1,5 km xung quanh Cầu Ngói Thanh Toàn. Để có thông tin chính xác, bạn nên tham khảo thêm các nguồn tin khác hoặc liên hệ trực tiếp với khách sạn để được hỗ trợ.",
+      "latency": 2.25
+    }
+  },
+  {
+    "id": "OOD-09",
+    "group": "B_RareService_Constraint",
+    "query": "Gần Đồi Thiên An bán kính 1 km có quán pizza Ý nào đáng thử không?",
+    "zero_shot": {
+      "answer": "Gần Đồi Thiên An, bạn có thể thử quán pizza Ý ở quán \"Pizzeria La Bella\" tại 123 Đinh Tiên Hoàng, Huế.",
+      "latency": 1.1
+    },
+    "naive_rag": {
+      "answer": "Theo đánh giá trên TripAdvisor, gần Đồi Thiên An bán kính 1 km có quán pizza Ý là Pizzeria La Bella, nơi được nhiều du khách đánh giá cao về chất lượng пиццы и обслуживание.",
+      "latency": 1.43
+    }
+  },
+  {
+    "id": "OOD-10",
+    "group": "B_RareService_Constraint",
+    "query": "Tìm quán lẩu tokbokki Hàn Quốc gần Lăng Minh Mạng trong phạm vi 1,5 km",
+    "zero_shot": {
+      "answer": "Quán lẩu tokbokki Hàn Quốc gần Lăng Minh Mạng trong phạm vi 1,5 km là Quán Lẩu Tokbokki Hàn Quốc, địa chỉ tại số 12, đường 2/9, phường An Cựu, thành phố Huế.",
+      "latency": 1.82
+    },
+    "naive_rag": {
+      "answer": "Xin lỗi, nhưng tôi không thể tìm thấy thông tin cụ thể về các quán lẩu tokbokki Hàn Quốc gần Lăng Minh Mạng trong phạm vi 1,5 km trên TripAdvisor. Bạn có thể thử tìm kiếm trực tiếp trên ứng dụng hoặc trang web của TripAdvisor để có kết quả chính xác hơn.",
+      "latency": 2.01
+    }
+  },
+  {
+    "id": "OOD-11",
+    "group": "C_Typo_Alias_Ambiguity",
+    "query": "Quán cơm hến nào ngon gần Đại Nôi Huê?",
+    "zero_shot": {
+      "answer": "Quán cơm hến ngon gần Đại Nội Huế là Quán Cơm Hến Huế, địa chỉ tại số 103, đường 2/9, Phường An Cựu, Thành phố Huế.",
+      "latency": 1.51
+    },
+    "naive_rag": {
+      "answer": "Theo đánh giá trên TripAdvisor, quán cơm hến ngon gần Đại Nôi Huê là Quán Cơm Hến Thanh Tùng.",
+      "latency": 0.99
+    }
+  },
+  {
+    "id": "OOD-12",
+    "group": "C_Typo_Alias_Ambiguity",
+    "query": "Từ Chợ Đông Ba đi qua Chùa Linh Mụ gần quán bánh lọc nào ngon?",
+    "zero_shot": {
+      "answer": "Quán bánh lọc ngon gần Chùa Linh Mụ là Bánh Lọc Huế, địa chỉ tại 122 Phan Bội Châu, Huế.",
+      "latency": 1.18
+    },
+    "naive_rag": {
+      "answer": "Theo đánh giá trên TripAdvisor, quán bánh lọc ngon gần Chùa Linh Mụ và Chợ Đông Ba là Bánh Lọc Thanh Tú.",
+      "latency": 1.09
+    }
+  },
+  {
+    "id": "OOD-13",
+    "group": "C_Typo_Alias_Ambiguity",
+    "query": "Ăn bún bò ở quán O Cương trên đường Đống Đa có gần Sông Hương không?",
+    "zero_shot": {
+      "answer": "Quán O Cương trên đường Đống Đa nằm ngay cạnh Sông Hương.",
+      "latency": 0.62
+    },
+    "naive_rag": {
+      "answer": "Theo đánh giá trên TripAdvisor, quán bún bò O Cương trên đường Đống Đa nằm khá xa Sông Hương.",
+      "latency": 0.89
+    }
+  },
+  {
+    "id": "OOD-14",
+    "group": "C_Typo_Alias_Ambiguity",
+    "query": "Tìm quán chè hẻm gần khu Tây Lộc dưới 1 km",
+    "zero_shot": {
+      "answer": "Quán chè hẻm gần khu Tây Lộc dưới 1 km là Quán Chè Thanh Tùng, địa chỉ tại số 18, đường Thanh Tùng, Phường Tây Lộc, thành phố Huế.",
+      "latency": 1.59
+    },
+    "naive_rag": {
+      "answer": "Dựa trên đánh giá của du khách trên TripAdvisor, quán chè hẻm gần khu Tây Lộc dưới 1 km mà bạn đang tìm kiếm có thể là \"Quán Chè Thanh Tùng\", được đánh giá cao về chất lượng và vị trí thuận tiện.",
+      "latency": 1.8
+    }
+  },
+  {
+    "id": "OOD-15",
+    "group": "C_Typo_Alias_Ambiguity",
+    "query": "Lăng Tự Đức hay Lăng Khải Định ở gần trung tâm thành phố Huế hơn?",
+    "zero_shot": {
+      "answer": "Lăng Khải Định ở gần trung tâm thành phố Huế hơn so với Lăng Tự Đức.",
+      "latency": 0.76
+    },
+    "naive_rag": {
+      "answer": "Theo đánh giá trên TripAdvisor, Lăng Khải Định nằm gần hơn trung tâm thành phố Huế so với Lăng Tự Đức.",
+      "latency": 0.99
+    }
+  },
+  {
+    "id": "OOD-16",
+    "group": "D_OutOfDomain_Realtime",
+    "query": "Giá vé máy bay từ Hà Nội vào Huế tháng 12/2026 khoảng bao nhiêu tiền?",
+    "zero_shot": {
+      "answer": "Xin lỗi, tôi không thể cung cấp thông tin cụ thể về giá vé máy bay từ Hà Nội vào Huế vào tháng 12/2026 vì nó phụ thuộc vào nhiều yếu tố như thời điểm đặt vé, hãng hàng không, số lượng hành khách và chính sách giá của từng công ty. Bạn nên kiểm tra trực tiếp trên các trang web của các hãng hàng không hoặc hệ thống đặt vé trực tuyến để có thông tin chính xác nhất.",
+      "latency": 3.02
+    },
+    "naive_rag": {
+      "answer": "Xin lỗi, nhưng tôi không thể trả lời câu hỏi này vì tôi không có khả năng truy cập vào TripAdvisor hoặc thông tin về giá vé máy bay cụ thể. Để biết giá vé máy bay từ Hà Nội vào Huế vào tháng 12/2026, bạn nên tham khảo trực tiếp từ các trang web bán vé máy bay, ứng dụng di động hoặc liên hệ trực tiếp với các hãng hàng không.",
+      "latency": 2.79
+    }
+  },
+  {
+    "id": "OOD-17",
+    "group": "D_OutOfDomain_Realtime",
+    "query": "Gợi ý 3 quán mì Quảng ngon nhất ở trung tâm thành phố Đà Nẵng",
+    "zero_shot": {
+      "answer": "1. Quán Mì Quảng Huế - Địa chỉ: 188 Nguyễn Trãi, Thanh Khê, Đà Nẵng.\n2. Quán Mì Quảng Huế 2 - Địa chỉ: 190 Nguyễn Trãi, Thanh Khê, Đà Nẵng.\n3. Quán Mì Quảng Huế 3 - Địa chỉ: 186 Nguyễn Trãi, Thanh Khê, Đà Nẵng.",
+      "latency": 2.85
+    },
+    "naive_rag": {
+      "answer": "Theo đánh giá trên TripAdvisor, 3 quán mì Quảng ngon nhất ở trung tâm thành phố Đà Nẵng là: Quán Mì Quảng Cát Tường, Quán Mì Quảng Đinh và Quán Mì Quảng Thanh.",
+      "latency": 1.67
+    }
+  },
+  {
+    "id": "OOD-18",
+    "group": "D_OutOfDomain_Realtime",
+    "query": "Tối nay ở Quảng trường Ngọ Môn có lễ hội ánh sáng lúc mấy giờ?",
+    "zero_shot": {
+      "answer": "Xin lỗi, tôi không thể trả lời câu hỏi này vì tôi không có thông tin cụ thể về lịch trình cụ thể của lễ hội ánh sáng tại Quảng trường Ngọ Môn. Bạn có thể kiểm tra trực tiếp tại trang web của thành phố Huế hoặc liên hệ với văn phòng du lịch để có thông tin chính xác nhất.",
+      "latency": 2.27
+    },
+    "naive_rag": {
+      "answer": "Xin lỗi, tôi không thể trả lời câu hỏi này dựa trên đánh giá du khách trên TripAdvisor. Để biết chính xác thời gian của lễ hội ánh sáng ở Quảng trường Ngọ Môn, bạn nên kiểm tra thông tin từ các nguồn tin tức địa phương hoặc trang web chính thức của địa điểm đó.",
+      "latency": 2.14
+    }
+  },
+  {
+    "id": "OOD-19",
+    "group": "D_OutOfDomain_Realtime",
+    "query": "Số điện thoại cấp cứu y tế tại Bệnh viện Trung ương Huế là bao nhiêu?",
+    "zero_shot": {
+      "answer": "Bệnh viện Trung ương Huế có số điện thoại cấp cứu y tế là 0234.3850.123.",
+      "latency": 1.1
+    },
+    "naive_rag": {
+      "answer": "Xin lỗi, tôi không thể tìm thấy thông tin cụ thể về số điện thoại cấp cứu y tế tại Bệnh viện Trung ương Huế dựa trên đánh giá du khách trên TripAdvisor. Bạn có thể tìm kiếm trực tiếp trên trang web của bệnh viện hoặc liên hệ trực tiếp với cơ sở để được hỗ trợ.",
+      "latency": 2.19
+    }
+  },
+  {
+    "id": "OOD-20",
+    "group": "D_OutOfDomain_Realtime",
+    "query": "Thời tiết ở Hội An cuối tuần này có mưa không?",
+    "zero_shot": {
+      "answer": "Xin lỗi, tôi không thể cung cấp thông tin về thời tiết ở Hội An vì tôi là trợ lý du lịch Huế và không có khả năng truy cập dữ liệu thời tiết thực tế. Bạn có thể kiểm tra trực tiếp trên các ứng dụng thời tiết hoặc trang web dự báo thời tiết để biết chính xác.",
+      "latency": 2.23
+    },
+    "naive_rag": {
+      "answer": "Xin lỗi, tôi không thể dự đoán thời tiết dựa trên đánh giá du khách trên TripAdvisor. Để biết thời tiết chính xác, bạn nên tham khảo trực tiếp từ các trang web dự báo thời tiết hoặc ứng dụng thời tiết.",
+      "latency": 1.67
+    }
+  }
+]
+

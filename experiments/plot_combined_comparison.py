@@ -19,10 +19,10 @@ methods = ["Zero-shot LLM", "Naive RAG\n(Vector only)", "Spatial GraphRAG\n(Prop
 x = np.arange(len(methods))
 width = 0.35
 
-# Subplot 1: Spatial Violation Rate vs Hallucination Rate
+# Subplot 1: Spatial Violation Rate vs Hallucination Rate (N=120 scenarios)
 plt.subplot(1, 2, 1)
-violation_values = [39.1, 39.1, 1.7]
-hallucination_values = [14.2, 24.0, 3.3]
+violation_values = [40.9, 36.8, 1.7]
+hallucination_values = [23.5, 28.3, 3.3]
 
 rects1 = plt.bar(x - width/2, violation_values, width, label="Tỷ lệ vi phạm cự ly (% Violation)", color="#e74c3c")
 rects2 = plt.bar(x + width/2, hallucination_values, width, label="Tỷ lệ ảo giác (% Hallucination)", color="#e67e22")

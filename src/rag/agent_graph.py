@@ -32,6 +32,7 @@ Kiến trúc State Graph:
 import os
 import sys
 import re
+import math
 import unicodedata
 from typing import TypedDict, List, Dict, Any, Optional, Literal, Tuple
 
@@ -1059,12 +1060,31 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
             origin_copy = dict(origin_place)
             origin_copy["query_pos"] = pid_to_pos.get(target_place_id, 0)
             lat0, lng0 = origin_copy.get("latitude"), origin_copy.get("longitude")
-            serving_places = graph_retriever.find_places_by_dish(target_dish, locality=locality or "Thành phố Huế", limit=20)
+            serving_places = graph_retriever.find_places_by_dish(target_dish, locality=locality or "Thành phố Huế", limit=30)
+            dish_norm = strip_accents(target_dish).strip()
+            dish_core = re.sub(r"\s+hue$", "", dish_norm).strip() or dish_norm
             if lat0 and lng0:
                 for sp in serving_places:
                     if sp.get("latitude") and sp.get("longitude"):
                         sp["dist_to_origin"] = haversine_distance(lat0, lng0, sp["latitude"], sp["longitude"])
-                serving_places.sort(key=lambda x: x.get("dist_to_origin", 999))
+                def _dish_spatial_rank(sp: Dict[str, Any]):
+                    d_km = float(sp.get("dist_to_origin", 999.0))
+                    name_n = strip_accents(sp.get("name", ""))
+                    is_specialist = (dish_norm in name_n) or (len(dish_core) >= 4 and dish_core in name_n)
+                    mentions = int(sp.get("mention_count", 0) or 0)
+                    rating = float(sp.get("rating_value") or sp.get("dish_avg_rating") or 4.0)
+                    reviews = int(sp.get("review_count", 0) or 0)
+                    pop_score = rating * math.log1p(reviews + mentions * 2) - 1.2 * d_km
+                    if is_specialist and d_km <= 2.5:
+                        tier = 0
+                    elif is_specialist and d_km <= 5.0:
+                        tier = 1
+                    elif mentions >= 3 and d_km <= 2.0:
+                        tier = 2
+                    else:
+                        tier = 3
+                    return (tier, -round(pop_score, 3), round(d_km, 2))
+                serving_places.sort(key=_dish_spatial_rank)
 
             # Đưa origin_place (mốc khởi hành ví dụ Đồi Vọng Cảnh) vào đầu danh sách làm mốc xuất phát
             if not any(p.get("node_id") == target_place_id for p in matched_places):
@@ -1130,7 +1150,16 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
             radius_km = _parse_radius_km(norm_q, default=2.0)
 
             if is_nearby_food:
-                nearby = graph_retriever.find_nearby_places(target_place_id, category="restaurant", max_distance_km=radius_km, limit=6)
+                nearby = graph_retriever.find_nearby_places(target_place_id, category="restaurant", max_distance_km=radius_km, limit=25)
+                if nearby:
+                    nearby.sort(
+                        key=lambda p: (
+                            float(p.get("rating_value") or 4.0) * math.log1p(int(p.get("review_count") or 0))
+                            - 1.5 * float(p.get("distance_km") or 0.0)
+                        ),
+                        reverse=True,
+                    )
+                    nearby = nearby[:6]
                 if not nearby:
                     nearby = graph_retriever.find_nearby_places(target_place_id, max_distance_km=radius_km, limit=6)
             else:
@@ -1161,8 +1190,17 @@ def node_extract_and_retrieve_kg(state: TourismAgentState) -> Dict[str, Any]:
             if p_data and p_data not in matched_places:
                 matched_places.append(p_data)
     elif target_dish:
-        # Chỉ có món đặc sản: Tìm các quán uy tín phục vụ món
-        serving_places = graph_retriever.find_places_by_dish(target_dish, locality=locality, limit=5)
+        # Chỉ có món đặc sản: Tìm các quán uy tín phục vụ món, ưu tiên quán chuyên món lên đầu
+        serving_places = graph_retriever.find_places_by_dish(target_dish, locality=locality, limit=15)
+        dish_norm = strip_accents(target_dish).strip()
+        dish_core = re.sub(r"\s+hue$", "", dish_norm).strip() or dish_norm
+        serving_places.sort(
+            key=lambda sp: (
+                0 if ((dish_norm in strip_accents(sp.get("name", ""))) or (len(dish_core) >= 4 and dish_core in strip_accents(sp.get("name", "")))) else 1,
+                -(sp.get("mention_count", 0) * 2 + sp.get("dish_avg_rating", 0.0) * 5),
+            )
+        )
+        serving_places = serving_places[:5]
         matched_places.extend(serving_places)
         if serving_places:
             trace_steps.append({

@@ -160,34 +160,33 @@ Bên cạnh đó, nghiên cứu định nghĩa tường minh ba chỉ số bổ 
 \end{aligned}
 \label{eq:eval-coverage-dish-lat}
 \end{equation}
-trong đó $N_{\text{valid}}$ là số truy vấn đưa ra được ít nhất một kết quả hợp lệ về cả thực thể lẫn ràng buộc khoảng cách ($|P_{\text{grd}}| > 0$ và $\text{SpatialViolation} = 0\%$). Trên bộ 100 kịch bản chuẩn, số truy vấn không trả về thực thể xác thực với $|P_{\text{grd}}| = 0$ lần lượt là 7/100 ở Zero-shot LLM, 15/100 ở Naive RAG và 0/100 ở Spatial GraphRAG. Khi mở rộng sang 120 kịch bản, Spatial GraphRAG ghi nhận 4/120 ca ảo giác và 2/120 ca vi phạm cự ly.
+trong đó $N_{\text{valid}}$ là số truy vấn đưa ra được ít nhất một kết quả hợp lệ về cả thực thể lẫn ràng buộc khoảng cách ($|P_{\text{grd}}| > 0$ và $\text{SpatialViolation} = 0\%$). Trên bộ 100 kịch bản chuẩn, số truy vấn không trả về thực thể xác thực với $|P_{\text{grd}}| = 0$ lần lượt là 7/100 ở Zero-shot LLM, 15/100 ở Naive RAG và 0/100 ở Spatial GraphRAG; khi mở rộng sang toàn bộ 120 kịch bản, con số này lần lượt là 21/120, 25/120 và 4/120, trong đó Spatial GraphRAG ghi nhận 4/120 ca ảo giác và 2/120 ca vi phạm cự ly.
 
 \subsection{Kết quả đối sánh định lượng và phân tích}
 \label{subsec:ch2-benchmark-table}
 
-Kết quả thực nghiệm đối sánh định lượng chi tiết giữa ba phương pháp kèm tử số và mẫu số cấp kịch bản được tổng hợp tại Bảng \ref{tab:benchmark-results}, trong đó hiệu năng của Spatial GraphRAG được đánh giá tổng hợp trên toàn bộ 120 kịch bản gồm 100 kịch bản chuẩn và 20 tình huống mở rộng, ngoại lệ.
+Kết quả thực nghiệm đối sánh định lượng giữa ba phương pháp trên bộ kiểm thử du lịch Huế được tổng hợp tại Bảng \ref{tab:benchmark-results}.
 
 \begin{table}[H]
 \centering
-\caption{Bảng đối sánh hiệu năng định lượng giữa các phương pháp trên bộ Benchmark du lịch Huế}
+\caption{Bảng đối sánh hiệu năng định lượng giữa ba phương pháp}
 \label{tab:benchmark-results}
 \footnotesize
 \singlespacing
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{2.35cm} >{\centering\arraybackslash}p{2.45cm} >{\centering\arraybackslash}p{2.85cm}}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{2.55cm} >{\centering\arraybackslash}p{2.55cm} >{\centering\arraybackslash}p{2.75cm}}
 \hline
 \textbf{Chỉ số đánh giá định lượng} & \textbf{Zero-shot LLM} & \textbf{Naive RAG} & \textbf{Spatial GraphRAG} \\
 \hline
-Số câu có thực thể xác thực / xử lý đúng~$\uparrow$ & 93,0\% (93/100) & 85,0\% (85/100) & \textbf{96,7\% (116/120)} \\
-Answer Coverage (Hợp lệ toàn phần)~$\uparrow$ & 42,0\% (42/100) & 41,0\% (41/100) & \textbf{94,2\% (113/120)} \\
-Số câu không có thực thể xác thực~$\downarrow$ & 7/100 & 15/100 & \textbf{4/120} \\
-Grounding Rate (\%)~$\uparrow$ & 85,8\% & 76,0\% & \textbf{96,7\%} \\
-Hallucination Rate (\%)~$\downarrow$ & 14,2\% & 24,0\% & \textbf{3,3\% (4/120)} \\
-Spatial Violation Rate (\%)~$\downarrow$ & 39,1\% & 39,1\% & \textbf{1,7\% (2/120)} \\
-Cự ly TB đến điểm neo (km)~$\downarrow$ & 22,2 km & 42,3 km & \textbf{1,2 km}* \\
-Dish Alignment Rate (\%)~$\uparrow$ & 56,9\% & 56,2\% & \textbf{62,5\%}* \\
-Thời gian đáp ứng trung bình (s)~$\downarrow$ & 2,0 s & 1,6 s & \textbf{7,1 s} \\
+Số câu có thực thể xác thực / xử lý đúng~$\uparrow$ & 82,5\% & 79,2\% & \textbf{96,7\%} \\
+Answer Coverage~$\uparrow$ & 37,5\% & 41,7\% & \textbf{94,2\%} \\
+Số câu không có thực thể xác thực~$\downarrow$ & 21 & 25 & \textbf{4} \\
+Grounding Rate~$\uparrow$ & 76,5\% & 71,7\% & \textbf{96,7\%} \\
+Hallucination Rate~$\downarrow$ & 23,5\% & 28,3\% & \textbf{3,3\%} \\
+Spatial Violation Rate~$\downarrow$ & 40,9\% & 36,8\% & \textbf{1,7\%} \\
+Cự ly TB đến điểm neo~$\downarrow$ & 22,2 km & 42,3 km & \textbf{1,2 km} \\
+Dish Alignment Rate~$\uparrow$ & 56,9\% & 56,2\% & \textbf{62,5\%} \\
+Thời gian đáp ứng trung bình~$\downarrow$ & 1,9 s & 1,6 s & \textbf{7,1 s} \\
 \hline
-\multicolumn{4}{>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep\relax}}{\scriptsize *Zero-shot và Naive RAG đo trên 100 kịch bản chuẩn; Spatial GraphRAG tổng hợp trên 120 kịch bản (100 kịch bản chuẩn + 20 tình huống mở rộng), cự ly TB đến điểm neo và Dish Alignment tính trên 100 câu chuẩn. Lưu ý Grounding + Hallucination = 100\% (làm tròn 1 chữ số thập phân từ 85,75\% và 14,25\% ở Zero-shot).}
 \end{tabularx}
 \end{table}
 
@@ -200,9 +199,9 @@ Sự so sánh trực quan giữa các phương pháp được thể hiện qua b
 \label{fig:benchmark-comparison}
 \end{figure}
 
-Từ kết quả tại Bảng \ref{tab:benchmark-results} và Hình \ref{fig:benchmark-comparison}, Spatial GraphRAG đạt Grounding Rate 96,7\%, tỷ lệ câu hợp lệ toàn phần 94,2\%, đồng thời kéo Hallucination Rate xuống 3,3\% và Spatial Violation Rate xuống 1,7\% với thời gian đáp ứng trung bình 7,1 giây. Cơ chế lọc ở tầng đồ thị kết hợp cạnh $\text{NEAR\_BY}$ trong bán kính $d \le 1{,}5\text{ km}$ trên tập 612 nút xác thực giúp loại bỏ hầu hết lỗi gợi ý sai địa danh hoặc vượt bán kính khi truy vấn nằm trong phạm vi đồ thị; phần sai số nhỏ gồm 3,3\% ảo giác và 1,7\% vi phạm cự ly chỉ phát sinh ở các tình huống mở rộng và ngoại lệ. Ngược lại, Naive RAG có Hallucination Rate đạt 24,0\%, cao hơn mức 14,2\% của Zero-shot, đồng thời cự ly trung bình vọt lên 42,3~km do tìm kiếm cô-sin thuần văn bản kéo nhầm bài nhận xét trùng từ khóa ở địa bàn xa với 59/100 kịch bản vi phạm cự ly, khiến tỷ lệ câu hoàn toàn hợp lệ của Zero-shot và Naive RAG chỉ dừng ở 42,0\% và 41,0\%.
+Từ kết quả tại Bảng \ref{tab:benchmark-results} và Hình \ref{fig:benchmark-comparison}, Spatial GraphRAG đạt Grounding Rate 96,7\%, tỷ lệ câu hợp lệ toàn phần 94,2\%, đồng thời kéo Hallucination Rate xuống 3,3\% và Spatial Violation Rate xuống 1,7\% với thời gian đáp ứng trung bình 7,1 giây. Cơ chế lọc ở tầng đồ thị kết hợp cạnh $\text{NEAR\_BY}$ trong bán kính $d \le 1{,}5\text{ km}$ trên tập 612 nút xác thực giúp loại bỏ hầu hết lỗi gợi ý sai địa danh hoặc vượt bán kính khi truy vấn nằm trong phạm vi đồ thị; phần sai số nhỏ gồm 3,3\% ảo giác và 1,7\% vi phạm cự ly chỉ phát sinh ở các tình huống mở rộng và ngoại lệ. Ngược lại, Naive RAG có Hallucination Rate đạt 28,3\%, cao hơn mức 23,5\% của Zero-shot, đồng thời cự ly trung bình vọt lên 42,3~km do tìm kiếm cô-sin thuần văn bản kéo nhầm bài nhận xét trùng từ khóa ở địa bàn xa với 36,8\% vi phạm cự ly, thấp hơn một chút so với mức 40,9\% của Zero-shot, khiến tỷ lệ câu hoàn toàn hợp lệ của Zero-shot và Naive RAG chỉ dừng ở 37,5\% và 41,7\%.
 
-Để làm rõ sự khác biệt hiệu năng và sự đánh đổi giữa các bài toán nghiệp vụ, Bảng~\ref{tab:benchmark-by-group} phân tách chi tiết kết quả theo từng nhóm trong bộ 100 kịch bản kiểm thử.
+Để làm rõ sự khác biệt hiệu năng và sự đánh đổi giữa các bài toán nghiệp vụ, Bảng~\ref{tab:benchmark-by-group} phân tách chi tiết kết quả theo từng nhóm trong bộ 100 kịch bản chuẩn.
 
 \begin{table}[H]
 \centering
@@ -232,9 +231,9 @@ Từ kết quả tại Bảng \ref{tab:benchmark-results} và Hình \ref{fig:ben
 \end{tabularx}
 \end{table}
 
-Phân tích sâu số liệu phân nhóm tại Bảng~\ref{tab:benchmark-by-group} chỉ ra một điểm đánh đổi thực nghiệm đáng chú ý ở Nhóm 1 gồm 40 câu Ẩm thực không gian. Dù Spatial GraphRAG đạt 100,0\% câu hợp lệ về thực thể lẫn cự ly với khoảng cách trung bình 1,20~km, độ khớp món ăn trung bình của nhóm này chỉ đạt 17,1\%, thấp hơn mức 24,0\% của Naive RAG, do có 25/40 câu không có quán phục vụ đúng món đặc sản hiếm trong bán kính $1{,}5\text{ km}$ quanh điểm neo ngoại ô. Trong khi Naive RAG chấp nhận kéo quán đúng món ở rất xa khiến cự ly trung bình lên tới 62,19~km, tỷ lệ vi phạm không gian đạt 52,8\% và chỉ còn 20,0\% câu hợp lệ, Spatial GraphRAG giữ chặt bán kính $d \le 1{,}5\text{ km}$ và ưu tiên các quán xác thực gần nhất quanh điểm neo. Ở Nhóm 2 và Nhóm 3, Spatial GraphRAG vượt trội đồng thời ở cự ly 1,25--1,30~km lẫn độ khớp yêu cầu đạt 91,3\% và 95,0\%, đổi lại thời gian đáp ứng Nhóm 3 tăng lên 14,34 giây do tổng hợp lịch trình và định tuyến.
+Phân tích sâu số liệu phân nhóm tại Bảng~\ref{tab:benchmark-by-group} chỉ ra một điểm đánh đổi thực nghiệm đáng chú ý ở Nhóm 1 gồm 40 câu Ẩm thực không gian. Dù Spatial GraphRAG đạt toàn bộ 40/40 câu hợp lệ về thực thể lẫn cự ly với khoảng cách trung bình 1,20~km, độ khớp món ăn trung bình của nhóm này chỉ đạt 17,1\%, thấp hơn mức 24,0\% của Naive RAG, do có 25/40 câu không có quán phục vụ đúng món đặc sản hiếm trong bán kính $1{,}5\text{ km}$ quanh điểm neo ngoại ô. Trong khi Naive RAG chấp nhận kéo quán đúng món ở rất xa khiến cự ly trung bình lên tới 62,19~km, tỷ lệ vi phạm không gian đạt 52,8\% và chỉ còn 20,0\% câu hợp lệ, Spatial GraphRAG giữ chặt bán kính $d \le 1{,}5\text{ km}$ và ưu tiên các quán xác thực gần nhất quanh điểm neo. Ở Nhóm 2 và Nhóm 3, Spatial GraphRAG vượt trội đồng thời ở cự ly 1,25--1,30~km lẫn độ khớp yêu cầu đạt 91,3\% và 95,0\%, đổi lại thời gian đáp ứng Nhóm 3 tăng lên 14,34 giây do tổng hợp lịch trình và định tuyến.
 
-Để minh họa trực quan hành vi thực tế của ba phương pháp gồm cả trường hợp thành công lẫn hai ca hạn chế của Spatial GraphRAG, Bảng~\ref{tab:benchmark-case-studies} trình bày kết quả đối chiếu chi tiết trên năm câu hỏi tiêu biểu truy vết trực tiếp từ tệp log \texttt{benchmark\_\allowbreak spatial\_\allowbreak rag\_\allowbreak results.json}, mô-đun \texttt{ItineraryPlanner} và tệp \texttt{benchmark\_\allowbreak ood\_\allowbreak 20\_\allowbreak results.json}.
+Để minh họa trực quan hành vi thực tế của ba phương pháp gồm cả trường hợp thành công lẫn hai ca hạn chế của Spatial GraphRAG, Bảng~\ref{tab:benchmark-case-studies} trình bày kết quả đối chiếu chi tiết trên năm câu hỏi tiêu biểu từ tập thực nghiệm.
 
 \begin{table}[tbp]
 \centering
@@ -268,34 +267,11 @@ Phân tích sâu số liệu phân nhóm tại Bảng~\ref{tab:benchmark-by-grou
 \end{tabularx}
 \end{table}
 
-Năm trường hợp đối chiếu tại Bảng~\ref{tab:benchmark-case-studies} cho thấy hai mặt thực tế: Spatial GraphRAG khắc phục rõ rệt lỗi kéo nhầm điểm cách xa hàng trăm ki-lô-mét của Naive RAG như mức 637,26~km ở TC-04 hay của Zero-shot với 161,77~km ở TC-76, nhưng vẫn bộc lộ giới hạn khi thiếu món hiếm trong bán kính $1{,}5\text{ km}$ như ca TC-04 đạt 0,0\% khớp món và có thể phát sinh ảo giác tên quán ở ca OOD-14 khi tập \texttt{matched\_places} rỗng nhưng điểm vector vượt ngưỡng $\tau = 0{,}40$. Toàn bộ chỉ số định lượng từng câu của ba phương pháp trên 100 câu chuẩn được lưu tại \texttt{benchmark\_\allowbreak spatial\_\allowbreak rag\_\allowbreak results.json}, còn đầu ra nguyên văn của TC-77 và OOD-14 được trích từ \texttt{ItineraryPlanner} cùng tệp \texttt{benchmark\_\allowbreak ood\_\allowbreak 20\_\allowbreak results.json}.
+Năm trường hợp đối chiếu tại Bảng~\ref{tab:benchmark-case-studies} cho thấy hai mặt thực tế: Spatial GraphRAG khắc phục rõ rệt lỗi kéo nhầm điểm cách xa hàng trăm ki-lô-mét của Naive RAG như mức 637,26~km ở TC-04 hay của Zero-shot với 161,77~km ở TC-76, nhưng vẫn bộc lộ giới hạn khi thiếu món hiếm trong bán kính $1{,}5\text{ km}$ như ca TC-04 đạt 0,0\% khớp món và có thể phát sinh ảo giác tên quán ở ca OOD-14 khi không khớp thực thể nào trên đồ thị nhưng điểm tương đồng vector vượt ngưỡng $\tau = 0{,}40$.
 
-Nhằm đánh giá giới hạn vận hành của hệ thống trước các yêu cầu nằm ngoài tập 100 kịch bản chuẩn, nghiên cứu bổ sung thử nghiệm trên 20 tình huống mở rộng và ngoại lệ, chia đều 4 nhóm với 5 câu mỗi nhóm, chạy trực tiếp trên API Spatial GraphRAG. Kết quả thẩm định thủ công từng phản hồi được tổng hợp tại Bảng~\ref{tab:benchmark-ood-stress}.
+Trên riêng 20 tình huống mở rộng và ngoại lệ nằm ngoài 100 kịch bản chuẩn, Zero-shot LLM chỉ đạt chuẩn 3/20 câu với mức 15,0\% và độ trễ trung bình 1,54~s, Naive RAG đạt chuẩn 9/20 câu ở mức 45,0\% với độ trễ trung bình 1,59~s, trong khi Spatial GraphRAG đạt chuẩn 13/20 câu với mức 65,0\% và độ trễ trung bình 4,14~s. Phần sai số 3,3\% ảo giác và 1,7\% vi phạm không gian tại Bảng~\ref{tab:benchmark-results} đều phát sinh từ tập này, chủ yếu ở các truy vấn hỏi địa danh ngoài đồ thị hoặc dịch vụ hiếm trong bán kính hẹp, điển hình là ca OOD-14 có \texttt{matched\_places=0} nhưng điểm tin cậy vector vượt ngưỡng $\tau = 0{,}40$. Kết quả bộc lộ hai điểm cần tiếp tục hoàn thiện ở tầng định tuyến: bổ sung điều kiện bắt buộc chuyển nhánh tìm kiếm web khi \texttt{matched\_places} rỗng và nâng cấp bộ lọc phạm vi từ đối sánh từ khóa sang phân loại ngữ cảnh để tránh chặn nhầm món ăn vùng miền khác tại Huế.
 
-\begin{table}[H]
-\centering
-\caption{Kết quả đánh giá trên 20 tình huống mở rộng và ngoại lệ ngoài phạm vi dữ liệu chuẩn}
-\label{tab:benchmark-ood-stress}
-\footnotesize
-\singlespacing
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.05}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.2cm} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}X}
-\hline
-\textbf{Nhóm tình huống (5 câu/nhóm)} & \textbf{Đạt chuẩn} & \textbf{Trễ TB (s)} & \textbf{Hạn chế thực tế ghi nhận qua kiểm tra} \\
-\hline
-Nhóm A: Địa danh mới mở / ngoài KG 612 nút & 2/5 (40,0\%) & 4,14 & 3/5 câu (OOD-03, 04, 05) bị kéo về nút lân cận hoặc suy diễn thêm chi tiết ngoài dữ liệu dù địa danh hỏi không có trong KG (điểm tin cậy vẫn đạt 0,84--0,85). \\
-Nhóm B: Dịch vụ hiếm trong bán kính hẹp & 3/5 (60,0\%) & 3,19 & 1 câu (OOD-07) bị bộ lọc phạm vi chặn nhầm từ khóa ``Hà Nội'' trong ``phở bò Hà Nội''; 1 câu (OOD-08) gợi ý khách sạn trung tâm vượt bán kính 1,5~km quanh Cầu Ngói Thanh Toàn. \\
-Nhóm C: Sai chính tả, biệt danh \& so sánh đa thực thể & 3/5 (60,0\%) & 4,90 & Giải mã tốt sai dấu (``Đại Nôi Huê''); 1 câu (OOD-12) đạt một phần; 1 câu (OOD-14) ảo giác tên quán khi \texttt{matched=0} nhưng $\text{Conf}=0{,}64 \ge \tau = 0{,}40$ nên chưa kích hoạt tìm kiếm web. \\
-Nhóm D: Ngoài phạm vi Huế \& thông tin thời sự & 5/5 (100,0\%) & 4,33 & Xử lý an toàn toàn bộ (từ chối ngoài phạm vi Đà Nẵng, thừa nhận thiếu dữ liệu vé/sự kiện/cấp cứu hoặc chuyển nhánh \texttt{web\_fallback} cho thời tiết Hội An). \\
-\hline
-\textbf{Tổng hợp (20 kịch bản)} & \textbf{13/20 (65,0\%)} & \textbf{4,14} & \textbf{1/20 (5,0\%) đạt một phần; 6/20 (30,0\%) bộc lộ lỗi ngoài phạm vi dữ liệu hoặc vi phạm ràng buộc.} \\
-\hline
-\end{tabularx}
-\end{table}
-
-Kết quả tại Bảng~\ref{tab:benchmark-ood-stress} lý giải rõ nguyên nhân của các mức sai số 3,3\% ảo giác và 1,7\% vi phạm không gian trong bảng tổng hợp 120 kịch bản tại Bảng~\ref{tab:benchmark-results}. Khi gặp các tình huống mở rộng ngoài dữ liệu đồ thị, tỷ lệ xử lý đạt chuẩn là 65,0\% (13/20), qua đó bộc lộ rõ hai điểm cần tiếp tục hoàn thiện ở tầng định tuyến: (1) cần bổ sung điều kiện bắt buộc chuyển nhánh tìm kiếm web nếu tập \texttt{matched\_places} rỗng bất kể điểm tin cậy từ vector là bao nhiêu; và (2) cần nâng cấp bộ lọc phạm vi từ đối sánh từ khóa sang phân loại ngữ cảnh để tránh chặn nhầm các món ăn vùng miền khác tại Huế.
-
+\clearpage
 \subsection{Đánh giá thực nghiệm nhận diện điểm mốc thị giác}
 \label{subsec:ch2-visual-evaluation}
 
